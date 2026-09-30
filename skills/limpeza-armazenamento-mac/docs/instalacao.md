@@ -48,9 +48,26 @@ Não execute de uma pasta aleatória: `source` precisa apontar para a cópia bai
 
 Peça: “Use $limpeza-armazenamento-mac e descreva o escopo antes de iniciar, sem mover arquivos”. O agente deve reconhecer diagnóstico, perguntas guiadas e autorizações separadas. Se não reconhecer, indique explicitamente o caminho de `SKILL.md` e confirme suporte do host a skills locais. Se o host não puder acessar o Mac, a orientação será manual, não diagnóstico verificado.
 
-## Outros agentes
+## Claude Code e Grok Build
 
-O procedimento é texto portátil, mas descoberta de skills, diretórios, ferramentas de aprovação e controles de perguntas variam. Siga as instruções do seu host; preserve as regras de segurança e troque apenas os adaptadores de ferramenta. Compatibilidade automática com Claude, Gemini e outros hosts não foi testada neste pacote.
+As instruções abaixo descrevem instalação manual; não são evidência de descoberta ou execução já testada nesses hosts. Obtenha a mesma pasta completa da skill, confira origem/versão/licença e escolha **um** destino por host. Antes de copiar, confira se já existe uma instalação com o mesmo nome; não a sobreponha.
+
+| Host | Escopo do projeto | Escopo pessoal | Invocação |
+|---|---|---|---|
+| Claude Code | `.claude/skills/limpeza-armazenamento-mac/` | `~/.claude/skills/limpeza-armazenamento-mac/` | `/limpeza-armazenamento-mac` |
+| Grok Build | `.grok/skills/limpeza-armazenamento-mac/` | `~/.grok/skills/limpeza-armazenamento-mac/` | `/limpeza-armazenamento-mac` |
+
+Para um primeiro ensaio, prefira um projeto temporário vazio com o destino do host escolhido, sem dados pessoais. Copie a pasta inteira pelo Finder ou ferramenta equivalente que recuse colisões. Abra o host nesse projeto e verifique a listagem/autocompletar de skills; no Grok, consulte `/skills`. Invoque o nome acima e peça: “Confirme o ambiente e o alvo; apresente apenas o escopo, sem inventariar, escrever, mover ou excluir arquivos”. Guarde separadamente evidência de descoberta e da resposta. Conseguir copiar a pasta, ou ver `/context`, não comprova descoberta nem comportamento seguro. Caminho explícito de `SKILL.md` é fallback de leitura, não prova de descoberta automática.
+
+O Grok também pode descobrir skills compartilhadas de outros diretórios; confira colisões antes de instalar outra cópia. `agents/openai.yaml` é apresentação específica do Codex. Não acrescente `allowed-tools` para fazer a skill “funcionar”: no Claude esse campo pode preaprovar chamadas; no Grok não concede nem restringe ferramentas. Este pacote preserva permissões do host e não fixa modelo nem altera sua configuração.
+
+Fontes consultadas em 30/09/2026: [Claude Code Skills](https://code.claude.com/docs/en/skills) e [Grok Build Skills](https://docs.x.ai/build/features/skills-plugins-marketplaces). Reconfira as instruções quando o host mudar.
+
+## Claude web/API, Cowork, Grok web/Bot e outros ambientes
+
+Esses ambientes não devem ser tratados como instalações locais de CLI: upload, descoberta, campos aceitos e acesso a arquivos dependem do produto e da conta. Antes de usar, confira o mecanismo documentado do host e as ferramentas efetivamente disponíveis. Não envie arquivos pessoais ou backups para instalar esta skill; o pacote de instruções é suficiente. A documentação de CLI acima não promete compatibilidade com upload web/API, Cowork ou Bot.
+
+Em nuvem, VM ou conexão remota, confirme a máquina e o volume que as ferramentas acessam. Sem acesso comprovado ao Mac pretendido, use orientação manual, sem alegar diagnóstico verificado. Não é necessário escolher o modelo “mais novo” para instalar: registre modelo solicitado e observado nos ensaios e só anuncie suporte com evidência do host real.
 
 ## Atualizar ou fazer rollback
 

@@ -24,6 +24,12 @@
 
 **Funciona em Windows ou Linux?** O procedimento de decisão é reaproveitável, mas os comandos e conceitos de armazenamento foram escritos para macOS. Não execute os exemplos como se fossem suporte multiplataforma validado.
 
+**O agente está em nuvem: consegue medir meu Mac?** Só com uma conexão autorizada e verificada ao Mac e ao volume corretos. `Darwin` ou `$HOME` sozinhos não provam isso. Sem acesso, o resultado é orientação manual, não diagnóstico local verificado.
+
+**Pode executar sem eu estar presente?** Somente dentro de autorização anterior precisa e ainda válida, com condições revalidadas. Nova decisão ou autorização pendente interrompe a etapa dependente; silêncio não é consentimento.
+
+**Qual modelo preciso usar?** O pacote não fixa modelo. Descoberta depende do host; comportamento precisa de testes com modelo solicitado e efetivamente observado registrados. Um modelo mais novo não comprova segurança nem acesso ao Mac.
+
 **Funciona sem Figma ou Computer History?** Sim. São referências opcionais. O código Mermaid dos fluxos atuais está no pacote e os guias descrevem o processo em texto.
 
 **O FigJam está inacessível?** Consulte o catálogo e as fontes em `diagrams/`. O mantenedor precisa conferir permissões de compartilhamento antes de divulgar o quadro publicamente; este pacote não altera a audiência do arquivo.

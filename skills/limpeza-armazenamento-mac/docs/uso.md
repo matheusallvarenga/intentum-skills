@@ -12,6 +12,12 @@
 
 Uma meta em GB é opcional. Declare itens protegidos, pastas fora do escopo ou destinos preferidos quando souber; o agente não deve transformar a falta desses detalhes em um questionário extenso.
 
+## Primeiro: qual máquina e qual volume?
+
+O agente verifica a conexão, o sistema operacional e o alvo antes de medir. A presença de macOS/Darwin não basta: uma sessão pode estar em outro Mac ou em uma VM. Se o contexto já comprovar o alvo, ele prossegue sem repetir a pergunta. Se faltar evidência, pede somente a identificação ou seleção necessária. Sem acesso confirmado, entrega orientação manual e identifica dados informados por você; não apresenta o disco de um servidor como se fosse o seu Mac.
+
+Os exemplos com `$limpeza-armazenamento-mac` são do Codex; no Claude Code e Grok Build, use `/limpeza-armazenamento-mac`, conforme o [guia de instalação](instalacao.md).
+
 ## O agente pergunta menos porque investiga primeiro
 
 Fatos verificáveis — espaço, caminhos, datas e tamanho — vêm das ferramentas. Decisões — o que preservar, onde copiar e o que excluir — dependem de você. Uma pergunta deve mudar a próxima ação, conter uma recomendação fundamentada e mostrar alternativas compreensíveis.
@@ -36,6 +42,10 @@ O inventário deve mostrar caminho, tamanho, data, finalidade, cópias e limita�
 Um registro de decisão útil tem: assunto, escolha, escopo, evidência e estado. O registro de exclusão tem timestamp, caminhos, tamanho, aprovação, backup e resultado. Dados sensíveis não devem aparecer em exemplos públicos.
 
 Resultados válidos: diagnóstico sem remoção, execução parcial com pendências ou execução concluída e verificada. O delta de espaço é observado no mesmo volume e unidade; não se atribui toda variação à limpeza se houver downloads ou sincronização simultâneos.
+
+## Execução sem interação
+
+Uma tarefa headless ou em segundo plano pode usar uma autorização anterior precisa e ainda válida. A ausência de uma pessoa para responder não concede novas permissões. Se faltar decisão, backup válido ou autorização, o agente preserva os dados e registra uma pendência. Nem agendamento nem aprovação de agente revisor autorizam limpeza. Este pacote não cria agendamentos.
 
 ## Pausar e retomar
 

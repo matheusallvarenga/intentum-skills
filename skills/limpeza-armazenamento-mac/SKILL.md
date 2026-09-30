@@ -1,7 +1,9 @@
 ---
 name: limpeza-armazenamento-mac
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
+  author: "Matheus Allvarenga — INTENTUM"
+  short-description: "Diagnóstico do Mac e limpeza por lotes autorizados"
 description: Diagnostica armazenamento do Mac e guia decisões com perguntas curtas e opções recomendadas, investigando fatos antes de perguntar. Revisa arquivos grandes e backups e prepara limpeza segura com aprovação por lote, cópias verificadas e medição antes/depois. Use para disco cheio, revisão de Library e liberação de espaço no macOS.
 ---
 
@@ -11,12 +13,21 @@ Documentação para usuários: [README.md](README.md). Instalação, dúvidas, s
 
 Transforme a revisão de armazenamento em decisões verificáveis: medir → localizar → classificar → validar backup → aprovar → executar → medir novamente. Comece em modo somente leitura. Pedir diagnóstico ou invocar esta skill não autoriza exclusão, upload nem esvaziamento da Lixeira.
 
+## Confirmar ambiente e alvo antes de medir
+
+Antes de executar `df`, `du`, inventário de arquivos ou qualquer alteração, identifique com evidências disponíveis: host/agente, sistema operacional do executor, máquina pretendida, conexão local/remota e caminho/volume alvo. Use metadados da sessão/conector e consultas mínimas de identificação somente leitura quando necessário. `uname -s` pode informar Darwin, mas isso sozinho não demonstra que a sessão está no Mac do usuário; `$HOME` pode pertencer a uma VM, servidor ou contêiner. Não exponha números de série ou identificadores pessoais no relatório.
+
+- Vincule a ferramenta à máquina pretendida e o caminho ao volume montado correto; não deduza identidade apenas de nomes semelhantes. Se o contexto já comprovar essa relação, registre-a e prossiga sem perguntar novamente. Uma conexão remota autorizada ao Mac correto é válida quando a ferramenta executa nesse alvo.
+- Se faltar evidência material, faça uma pergunta curta sobre o alvo ou peça a seleção da conexão correta antes da medição. Não instale nem configure acesso remoto como efeito colateral. Não use consultas ao armazenamento do executor errado para preencher o diagnóstico.
+- Se não houver acesso ao Mac correto, o executor não for macOS ou a identidade/volume não puder ser confirmada, ofereça orientação manual. Identifique comandos como instruções ainda não executadas e dados fornecidos pelo usuário como tal; não alegue diagnóstico local verificado.
+- Registre a associação máquina/conexão/volume/caminho de referência durante a execução. Após reconexão, troca de ferramenta/host ou alteração do ponto de montagem, revalide a associação antes de continuar. Volume ausente não permite cair silenciosamente no disco raiz.
+
 ## Triagem guiada: investigar antes de perguntar
 
 Conduza a tarefa com pouca escrita do usuário, sem iniciar uma entrevista extensa nem exigir que ele conheça termos técnicos. Este protocolo incorpora investigação prévia, perguntas por dependência e atenção a decisões irreversíveis; funciona sem carregar outras skills ou iniciar agentes adicionais.
 
 1. Leia o pedido, contexto, restrições e autorizações já dadas. Mantenha na conversa um registro compacto de decisões: assunto, escolha, escopo, evidência e estado (resolvido, pendente ou adiado). Separe fatos observados, inferências, preferências e desconhecidos relevantes. Não grave memória ou preferências permanentes automaticamente.
-2. Descubra diretamente o que as ferramentas podem responder: espaço disponível, maiores diretórios, datas, uso e estado das cópias. Não pergunte esses fatos ao usuário. Se o acesso estiver bloqueado, explicite a limitação e peça somente a informação ou decisão necessária, sem solicitar segredos.
+2. Com ambiente e alvo confirmados, descubra diretamente o que as ferramentas podem responder: espaço disponível, maiores diretórios, datas, uso e estado das cópias. Não pergunte esses fatos ao usuário. Se o acesso estiver bloqueado, explicite a limitação e peça somente a informação ou decisão necessária, sem solicitar segredos.
 3. Pergunte apenas se a resposta alterar escopo, destino, risco, reversibilidade ou autorização da próxima ação. Priorize cópia única, exclusão irreversível, sincronização incerta, dependências e contradições materiais. Resolva destino antes de upload e valide backup antes de executar exclusão.
 4. Faça uma pergunta por vez, normalmente com duas ou três opções concretas. Coloque primeiro a opção recomendada, com o rótulo “Recomendado”, quando houver evidência suficiente; caso contrário, declare o que falta. Explique em uma frase por que a escolha importa e indique a consequência e reversibilidade de cada opção. Não esconda decisões independentes em uma única pergunta.
 5. Use controle estruturado disponível e apropriado à finalidade. No Codex, `request_user_input_async` permite opções para esclarecimento; use ferramenta de aprovação quando aplicável, sem tentar contornar permissões. Não use ferramenta restrita a esclarecimentos para obter autorização. Se não houver controle adequado, aceite resposta curta em texto, como o número da opção, desde que a escolha e seu escopo sejam inequívocos.
@@ -42,14 +53,16 @@ Exemplo após diagnóstico, não como pergunta obrigatória de abertura:
 | Excluir a origem | Backup validado e aprovação explícita do lote e da exclusão |
 | Esvaziar Lixeira | Inventário e backup de todo o conjunto afetado, com aprovação própria |
 
+Em modo sem interação humana (headless, tarefa em segundo plano ou agendada), não transforme ausência de resposta, permissões técnicas, aprovação de revisor ou início da tarefa em consentimento. Continue somente ações já cobertas por autorização precisa e ainda válida, após revalidar as condições. Se surgir decisão ou autorização nova, preserve o item, registre a pendência e pare a etapa dependente; continue trabalho independente permitido. Não desative prompts nem controles do host para contornar essa pendência.
+
 Apresente uma ação concreta e revisável antes de pedir aprovação. Reutilize autorização existente que cubra exatamente essa ação; aprovação de backup não vale para exclusão e aprovação interna de um agente nunca substitui a do usuário.
 
 ## Diagnosticar e localizar
 
 - Reaproveite objetivo e escopo já informados. Se faltar uma meta em GB, faça o inventário primeiro e proponha uma meta baseada nos candidatos; não invente uma exigência do sistema.
-- Registre data, volume e espaço livre/usado atual. Use `df -k "$HOME"` como linha de base. Compare com Ajustes do Sistema → Geral → Armazenamento quando a interface estiver disponível; categorias podem estar recalculando. Não some categorias da UI com diretórios do disco.
+- Registre data, volume e espaço livre/usado atual. Use `df -k "/caminho/alvo-confirmado"` como linha de base e confira o volume/ponto de montagem retornado. `df -k "$HOME"` só é apropriado quando o HOME desta conexão estiver confirmado como o caminho pretendido no Mac alvo; para outro volume, use seu caminho confirmado. Compare com Ajustes do Sistema → Geral → Armazenamento quando a interface estiver disponível; categorias podem estar recalculando. Não some categorias da UI com diretórios do disco.
 - Reproduza a navegação útil: Documentos → Arquivos Grandes → Mostrar no Finder para obter caminho e contexto → Navegador de Arquivos para detalhar os maiores diretórios. Revise Downloads e apps não suportados somente quando houver candidatos relevantes.
-- Priorize comandos locais somente leitura para medir caminhos identificados. Exemplo: `du -sk "$HOME/Downloads" "$HOME/Documents"`. Aprofunde um diretório por vez com `du -k -d 1 "/caminho/confirmado"`; evite varredura recursiva de todo o Mac. Não esconda erros de permissão nem interprete leitura parcial como tamanho zero.
+- Priorize comandos locais somente leitura para medir caminhos identificados. Exemplo, somente se o HOME já estiver confirmado no escopo: `du -sk "$HOME/Downloads" "$HOME/Documents"`. Aprofunde um diretório por vez com `du -k -d 1 "/caminho/confirmado"`; evite varredura recursiva de todo o Mac. Não esconda erros de permissão nem interprete leitura parcial como tamanho zero.
 - Em `Library`, identifique o aplicativo responsável antes de propor ação. Examine seletivamente Application Support, CloudStorage, Containers, Group Containers, Metadata e Caches conforme o consumo atual. Tamanho elevado não significa lixo.
 - Para candidatos, registre caminho absoluto, tamanho alocado, tamanho lógico quando relevante, datas de criação/modificação, finalidade, uso atual e cópias conhecidas. `stat -f 'size=%z birth=%SB modified=%Sm path=%N' -t '%Y-%m-%d %H:%M:%S' "/caminho/confirmado"` ajuda a verificar datas no macOS. “Último acesso” e data no nome não substituem data de criação.
 - Identifique sincronização e arquivos somente na nuvem antes de ler conteúdo, calcular hashes ou compactar: essas operações podem provocar downloads. Não siga links simbólicos para ampliar o escopo silenciosamente.
@@ -98,9 +111,9 @@ Entregue resultado compacto: espaço livre antes/depois, delta observado, itens 
 
 ## Manutenção e verificação do protocolo
 
-Em cada uso, atualize as medições e revalide caminhos, backups e autorizações. Mudanças de macOS, ferramentas, permissões ou política exigem revisão da parte afetada; não há agendamento automático. Após edição autorizada da skill, valide sua estrutura e revise estes cenários: diagnóstico sem mutação; fato descoberto sem pergunta; resposta curta inequívoca; silêncio sem aprovação; backup autorizado sem exclusão; upload incompleto; lote alterado após aprovação; Lixeira com itens fora do lote. Uma falha deve preservar os dados e produzir uma pendência concreta, não uma tentativa destrutiva alternativa.
+Em cada uso, atualize as medições e revalide caminhos, backups e autorizações. Mudanças de macOS, ferramentas, permissões ou política exigem revisão da parte afetada; não há agendamento automático. Após edição autorizada da skill, valide sua estrutura e revise [os cenários sintéticos](tests/scenarios.json), separando especificação de resultado executado. Inclua host incorreto, Darwin sem identidade, volume ausente e execução sem interação; além de: diagnóstico sem mutação; fato descoberto sem pergunta; resposta curta inequívoca; silêncio sem aprovação; backup autorizado sem exclusão; upload incompleto; lote alterado após aprovação; Lixeira com itens fora do lote. Uma falha deve preservar os dados e produzir uma pendência concreta, não uma tentativa destrutiva alternativa.
 
-Os diagramas no [FigJam](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs) são derivados desta fonte. A revisão 2 documenta a triagem guiada e as autorizações separadas; diagramas anteriores são históricos. Atualize a representação quando o procedimento mudar, mediante autorização; não existe sincronização automática.
+Os diagramas no [FigJam](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs) são derivados desta fonte. Consulte [o catálogo de diagramas](docs/diagramas.md) para identificar a revisão vigente e as anteriores históricas. Atualize a representação quando o procedimento mudar, mediante autorização; não existe sincronização automática.
 
 ## Histórico de origem
 

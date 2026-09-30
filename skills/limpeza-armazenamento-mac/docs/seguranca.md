@@ -10,6 +10,9 @@ A skill impõe um procedimento conservador: diagnóstico somente leitura, escopo
 
 | Risco | Resposta esperada |
 |---|---|
+| Máquina ou volume incorreto | Confirmar a ligação entre ferramenta e alvo antes de medir; revalidar após reconexão |
+| Ambiente sem acesso ao Mac | Oferecer orientação; não reportar workspace remoto como disco local |
+| Execução sem interação | Reutilizar apenas autorização precisa válida; pendência nova bloqueia a etapa dependente |
 | Única cópia útil | Preservar até existir cópia recuperável verificada |
 | Dados em Library | Identificar aplicação, uso e dependências; não apagar diretórios inteiros |
 | Pasta sincronizada | Verificar propagação da exclusão; considerar liberação da cópia local pelo serviço |
