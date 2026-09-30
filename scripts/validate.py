@@ -1,30 +1,124 @@
 #!/usr/bin/env python3
-"""Validate the public catalog without executing skills or external tools."""
+"""Validate catalog structure; deliberately not a general YAML or agent validator."""
 
+import argparse
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
+
+SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+VERSION = r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)"
+STATUSES = {"not-tested", "structural-only", "manual-verified", "automated-verified"}
 
 
-def validate(root):
-    errors = []
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def safe_path(root, path):
+    """Refuse symlinks before opening any catalog-controlled path."""
     try:
-        catalog = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError) as exc:
-        return [f"Cannot read catalog: {exc}"]
-    if catalog.get("schema_version") != 1:
+        parts = path.relative_to(root).parts
+        current = root
+        for part in parts:
+            current = current / part
+            if current.is_symlink():
+                return False
+        path.resolve().relative_to(root)
+        return True
+    except (ValueError, OSError, RuntimeError):
+        return False
+
+
+def read_text(root, path, errors):
+    if not safe_path(root, path):
+        errors.append(f"Unsafe path: {path.relative_to(root)}")
+        return None
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        errors.append(f"Cannot read {path.relative_to(root)}: {type(exc).__name__}")
+        return None
+
+
+def frontmatter(text, errors, slug):
+    """Accept the catalog's small mapping subset, refusing other YAML syntax."""
+    match = re.match(r"\A---\n(.*?)\n---(?:\n|$)", text, re.S)
+    if not match:
+        errors.append(f"Missing skill frontmatter: {slug}")
+        return {}
+    data = {}
+    metadata = False
+    for line in match.group(1).splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        item = re.fullmatch(r"(  )?([a-z][a-z0-9-]*):(?: (.*))?", line)
+        if not item:
+            errors.append(f"Unsupported frontmatter syntax: {slug}")
+            continue
+        indent, key, value = item.groups()
+        if not indent:
+            metadata = key == "metadata" and value is None
+            if metadata:
+                value = {}
+        elif not metadata:
+            errors.append(f"Unexpected frontmatter indentation: {slug}")
+            continue
+        target = data.setdefault("metadata", {}) if indent else data
+        if not isinstance(target, dict):
+            errors.append(f"Invalid metadata mapping: {slug}")
+            continue
+        if key in target:
+            errors.append(f"Duplicate frontmatter key: {slug}/{key}")
+            continue
+        if isinstance(value, str):
+            if value.startswith('"'):
+                try:
+                    value = json.loads(value)
+                except ValueError:
+                    value = None
+            elif value.startswith("'"):
+                value = value[1:-1].replace("''", "'") if value.endswith("'") else None
+            elif not value or re.search(r"[\[\]{}&*!|>\"']|: |\s#", value) or value in {"null", "true", "false", "~"}:
+                value = None
+        if not isinstance(value, dict) and not nonempty(value):
+            errors.append(f"Unsupported or empty frontmatter scalar: {slug}/{key}")
+        target[key] = value
+    return data
+
+
+def validate(root, publication=False):
+    root = Path(root).resolve()
+    errors = []
+    raw = read_text(root, root / "catalog.json", errors)
+    if raw is None:
+        return errors
+    try:
+        catalog = json.loads(raw)
+    except ValueError:
+        return errors + ["Invalid catalog JSON"]
+    if not isinstance(catalog, dict):
+        return errors + ["Catalog must be an object"]
+    if type(catalog.get("schema_version")) is not int or catalog["schema_version"] != 1:
         errors.append("Unsupported catalog schema_version")
+    if not nonempty(catalog.get("repository")):
+        errors.append("Missing repository")
     entries = catalog.get("resources")
     if not isinstance(entries, list):
         return errors + ["resources must be a list"]
+    if publication:
+        license_text = read_text(root, root / "LICENSE", errors)
+        if license_text is not None and not license_text.strip():
+            errors.append("Publication requires nonempty LICENSE")
     slugs = set()
     for entry in entries:
         if not isinstance(entry, dict):
             errors.append("Resource must be an object")
             continue
-        slug = entry.get("slug", "")
-        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        slug = entry.get("slug")
+        if not isinstance(slug, str) or not re.fullmatch(SLUG, slug):
             errors.append("Invalid resource slug")
             continue
         if slug in slugs:
@@ -34,76 +128,91 @@ def validate(root):
         if kind not in ("skill", "plugin"):
             errors.append(f"Invalid resource kind: {slug}")
             continue
+        if not nonempty(entry.get("description")):
+            errors.append(f"Missing description: {slug}")
+        license_id = entry.get("license")
+        if not nonempty(license_id):
+            errors.append(f"Missing license: {slug}")
+        elif publication and license_id.strip().upper() in {"PENDING", "UNKNOWN", "UNLICENSED", "TBD", "NONE"}:
+            errors.append(f"Publication requires decided license: {slug}")
         relative = entry.get("path")
-        if not isinstance(relative, str):
-            errors.append(f"Missing resource path: {slug}")
-            continue
-        folder = (root / relative).resolve()
-        expected = root / ("skills" if kind == "skill" else "plugins") / slug
-        if folder != expected.resolve() or not folder.is_relative_to(root.resolve()):
+        expected = f"{'skills' if kind == 'skill' else 'plugins'}/{slug}"
+        if relative != expected:
             errors.append(f"Resource path outside expected scope: {slug}")
             continue
+        folder = root / relative
+        if not safe_path(root, folder):
+            errors.append(f"Unsafe resource path: {slug}")
+            continue
+        contents = {}
         required = ["README.md", "VERSION"] + (["SKILL.md"] if kind == "skill" else [])
         for name in required:
-            if not (folder / name).is_file():
-                errors.append(f"Missing {relative}/{name}")
-        version = entry.get("version", "")
-        if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+            contents[name] = read_text(root, folder / name, errors)
+        version = entry.get("version")
+        if not isinstance(version, str) or not re.fullmatch(VERSION, version):
             errors.append(f"Invalid version: {slug}")
-        if (folder / "VERSION").is_file() and (folder / "VERSION").read_text().strip() != version:
+        if contents["VERSION"] is not None and contents["VERSION"].strip() != version:
             errors.append(f"VERSION mismatch: {slug}")
-        if kind == "skill" and (folder / "SKILL.md").is_file():
-            skill = (folder / "SKILL.md").read_text(encoding="utf-8")
-            front = re.match(r"\A---\n(.*?)\n---\n", skill, re.S)
-            if not front:
-                errors.append(f"Missing skill frontmatter: {slug}")
-            else:
-                header = front.group(1)
-                if not re.search(r"^name:\s*" + re.escape(slug) + r"\s*$", header, re.M):
-                    errors.append(f"Skill name mismatch: {slug}")
-                if not re.search(r"^description:\s*\S", header, re.M):
-                    errors.append(f"Missing description: {slug}")
-                if not re.search(r'^  version:\s*"' + re.escape(version) + r'"\s*$', header, re.M):
-                    errors.append(f"Metadata version mismatch: {slug}")
+        if kind == "skill" and contents["SKILL.md"] is not None:
+            header = frontmatter(contents["SKILL.md"], errors, slug)
+            if header.get("name") != slug:
+                errors.append(f"Skill name mismatch: {slug}")
+            if not nonempty(header.get("description")):
+                errors.append(f"Missing skill description: {slug}")
+            metadata = header.get("metadata")
+            if not isinstance(metadata, dict) or metadata.get("version") != version:
+                errors.append(f"Metadata version mismatch: {slug}")
         compatibility = entry.get("compatibility")
         if not isinstance(compatibility, dict) or not compatibility:
             errors.append(f"Missing compatibility evidence: {slug}")
         else:
             for host, info in compatibility.items():
-                if not isinstance(info, dict) or info.get("status") not in {
-                    "not-tested", "structural-only", "manual-verified", "automated-verified"
-                } or not info.get("evidence"):
+                if not re.fullmatch(SLUG, host) or not isinstance(info, dict):
                     errors.append(f"Invalid compatibility: {slug}/{host}")
-    for folder in (root / "skills").iterdir():
-        if folder.is_dir() and (folder / "SKILL.md").is_file() and folder.name not in slugs:
-            errors.append(f"Uncatalogued skill: {folder.name}")
+                elif not isinstance(info.get("status"), str) or info["status"] not in STATUSES or not nonempty(info.get("evidence")):
+                    errors.append(f"Invalid compatibility: {slug}/{host}")
+    skills = root / "skills"
+    if skills.is_dir() and safe_path(root, skills):
+        for folder in skills.iterdir():
+            if safe_path(root, folder) and folder.is_dir() and (folder / "SKILL.md").is_file() and folder.name not in slugs:
+                errors.append(f"Uncatalogued skill: {folder.name}")
     for file in root.rglob("*"):
-        if not file.is_file() or ".git" in file.relative_to(root).parts:
-            continue
         relative = file.relative_to(root)
-        if file.name == ".DS_Store" or "__pycache__" in relative.parts:
+        if ".git" in relative.parts or "__pycache__" in relative.parts or file.name == ".DS_Store":
+            continue
+        if not safe_path(root, file):
+            errors.append(f"Unsafe path: {relative}")
+            continue
+        if not file.is_file():
             continue
         if (file.name.startswith(".env") and file.name != ".env.example") or file.name == ".deletion_log":
             errors.append(f"Private operational file: {relative}")
         if file.suffix not in (".md", ".mmd", ".json", ".yaml", ".yml", ".py"):
             continue
-        text = file.read_text(encoding="utf-8")
+        text = read_text(root, file, errors)
+        if text is None:
+            continue
         if file.suffix != ".py" and re.search(r"/Users/[^/\s]+/|/home/[^/\s]+/|events\.jsonl", text):
             errors.append(f"Private path or recording reference: {relative}")
         if file.suffix == ".md":
-            # Ignore code examples; this checker verifies file targets, not generated anchors.
             prose = re.sub(r"```.*?```", "", text, flags=re.S)
             for link in re.findall(r"\]\(([^)]+)\)", prose):
                 if re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", link) or link.startswith("#"):
                     continue
-                target = link.split("#")[0].strip("<>")
-                if target and not (file.parent / target).exists():
+                target = unquote(link.split("#")[0].strip("<>"))
+                path = file.parent / target
+                if target and (Path(target).is_absolute() or not safe_path(root, path)):
+                    errors.append(f"Unsafe local link: {relative} -> {link}")
+                elif target and not path.exists():
                     errors.append(f"Broken local link: {relative} -> {link}")
     return errors
 
 
 if __name__ == "__main__":
-    findings = validate(Path(__file__).resolve().parents[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--publication", action="store_true", help="Also require decided resource licenses and root LICENSE; does not publish")
+    args = parser.parse_args()
+    findings = validate(Path(__file__).resolve().parents[1], publication=args.publication)
     for finding in findings:
         print(f"ERROR: {finding}")
     print(f"Catalog validation: {'FAIL' if findings else 'PASS'}")

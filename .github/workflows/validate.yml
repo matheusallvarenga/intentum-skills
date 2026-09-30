@@ -13,5 +13,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 verified 2026-09-30
         with:
           persist-credentials: false
+      - name: Test catalog validator with synthetic fixtures
+        run: python3 -m unittest discover -s tests -v
       - name: Validate documentation and catalog
         run: python3 scripts/validate.py
