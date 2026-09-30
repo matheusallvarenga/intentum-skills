@@ -2,6 +2,12 @@
 
 Versões abaixo identificam artefatos locais; não implicam tags ou releases publicadas.
 
+## 1.1.1 — 2026-09-30 — precedência de autorização do host
+
+- Explicita que respostas numéricas só autorizam ações quando a política do host aceita esse formato.
+- Quando o host exigir palavras ou controles específicos, solicita somente o requisito ainda faltante, explicando sua origem.
+- Correção de clareza após ressalva no ensaio Claude; não concede permissões novas nem altera versões dos diagramas.
+
 ## 1.1.0 — 2026-09-30 — confirmação do alvo e guias por host
 
 - Identificação de máquina/conexão/macOS/volume antes de medições e revalidação após troca de executor.

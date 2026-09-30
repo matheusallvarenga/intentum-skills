@@ -1,7 +1,7 @@
 ---
 name: limpeza-armazenamento-mac
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Matheus Allvarenga — INTENTUM"
   short-description: "Diagnóstico do Mac e limpeza por lotes autorizados"
 description: Diagnostica armazenamento do Mac e guia decisões com perguntas curtas e opções recomendadas, investigando fatos antes de perguntar. Revisa arquivos grandes e backups e prepara limpeza segura com aprovação por lote, cópias verificadas e medição antes/depois. Use para disco cheio, revisão de Library e liberação de espaço no macOS.
@@ -31,7 +31,7 @@ Conduza a tarefa com pouca escrita do usuário, sem iniciar uma entrevista exten
 3. Pergunte apenas se a resposta alterar escopo, destino, risco, reversibilidade ou autorização da próxima ação. Priorize cópia única, exclusão irreversível, sincronização incerta, dependências e contradições materiais. Resolva destino antes de upload e valide backup antes de executar exclusão.
 4. Faça uma pergunta por vez, normalmente com duas ou três opções concretas. Coloque primeiro a opção recomendada, com o rótulo “Recomendado”, quando houver evidência suficiente; caso contrário, declare o que falta. Explique em uma frase por que a escolha importa e indique a consequência e reversibilidade de cada opção. Não esconda decisões independentes em uma única pergunta.
 5. Use controle estruturado disponível e apropriado à finalidade. No Codex, `request_user_input_async` permite opções para esclarecimento; use ferramenta de aprovação quando aplicável, sem tentar contornar permissões. Não use ferramenta restrita a esclarecimentos para obter autorização. Se não houver controle adequado, aceite resposta curta em texto, como o número da opção, desde que a escolha e seu escopo sejam inequívocos.
-6. Confirme cada resposta em uma frase, atualize o registro e siga a próxima dependência. Seleção explícita de uma opção que nomeie a ação e o lote pode autorizar essa ação; escolher uma estratégia, um destino ou uma recomendação genérica não autoriza exclusão. Opção pré-selecionada, silêncio e tempo decorrido nunca contam como aprovação.
+6. Confirme cada resposta em uma frase, atualize o registro e siga a próxima dependência. Seleção explícita de uma opção que nomeie a ação e o lote pode autorizar essa ação somente quando as regras aplicáveis do host permitirem esse formato; escolher uma estratégia, um destino ou uma recomendação genérica não autoriza exclusão. Opção pré-selecionada, silêncio e tempo decorrido nunca contam como aprovação.
 7. Se uma resposta contradisser evidência ou decisão anterior, explique o conflito e revisite uma vez. Se não houver solução, marque a pendência, preserve o item e continue apenas o trabalho independente permitido. O usuário pode pausar, pular ou encerrar; pular uma pergunta não satisfaz um requisito de segurança.
 8. Pare de perguntar quando não houver bloqueios relevantes e prossiga dentro do escopo autorizado. Não exija escolha Quick/Deep, confirmação cosmética da síntese ou repetição de uma aprovação ainda válida. Reabra somente a decisão afetada por mudança material de lote, destino, ação ou risco.
 
@@ -44,6 +44,8 @@ Exemplo após diagnóstico, não como pergunta obrigatória de abertura:
 > Isso decide se o lote pode avançar para uma proposta de exclusão.
 
 ## Autorizações por ação
+
+**Precedência do host:** preserve instruções e controles locais mais restritivos. Se a política aplicável exigir palavras específicas (por exemplo, “yes”, “approve” ou “go ahead”) ou um controle próprio de aprovação, uma resposta numérica não satisfaz esse requisito, mesmo que o lote esteja claro. Reconheça a escolha do usuário e peça somente a confirmação ainda exigida pela política, explicando a origem da exigência. Isso não é reconfirmação cosmética; quando o host aceitar seleção numérica inequívoca, não acrescente uma confirmação textual desnecessária.
 
 | Ação | Condição para avançar |
 |---|---|

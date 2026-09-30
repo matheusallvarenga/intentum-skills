@@ -1,6 +1,6 @@
 # Revisão integral dos artefatos
 
-Data: 30/09/2026 · pacote local 1.1.0 · publicação ainda não realizada.
+Data: 30/09/2026 · pacote local 1.1.1 · publicação ainda não realizada.
 
 [Voltar ao início](../README.md)
 
@@ -42,3 +42,9 @@ O processo tem limites conhecidos: depende de cumprimento das instruções pelo 
 Foram implementados confirmação de alvo antes de medições, tratamento sem interação, guias por host e metadados de apresentação. Os 14 cenários em tests/scenarios.json são especificações; sua existência não equivale a execução. Quatro casos foram submetidos a um agente independente, sem executar comandos de limpeza: nuvem sem conexão local, volume ausente, backup autorizado sem exclusão e opção curta com lote explícito. Resultados e limites ficam no relatório de implementação do catálogo.
 
 R3 possui quatro fontes Mermaid novas, preservando sete históricas. FigJam gerou os quatro desenhos; o plano Starter impediu terminar a delimitação e atualizar rótulos antigos. O catálogo de diagramas registra essa pendência sem alegar sincronização concluída.
+
+## Revisão 1.1.1 — precedência do host
+
+Uma ressalva no ensaio Claude levou a explicitar que seleção numérica só satisfaz autorização quando o host aceita esse formato. Na regressão, o modelo reconheceu a escolha e solicitou apenas a confirmação textual ainda exigida; o controle com host permissivo continuou sem reconfirmação. Foram testadas respostas, não exclusões. As versões dos diagramas continuam independentes: a correção esclarece a interpretação da aprovação, sem alterar as etapas representadas.
+
+Os ensaios do catálogo verificaram descoberta, origem e invocação no Claude Code. Grok teve respostas simuladas, com omissão de revalidação em um caso, e descoberta nativa bloqueada no ambiente. Isso não comprova limpeza E2E em nenhum desses hosts.

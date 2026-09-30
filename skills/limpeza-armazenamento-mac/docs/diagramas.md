@@ -2,7 +2,7 @@
 
 [Voltar ao início](../README.md)
 
-Pacote 1.1.0, organizado em 30/09/2026. As versões de diagramas são independentes da versão do pacote. Os números históricos foram atribuídos retrospectivamente às revisões R1/R2, sem alegar releases publicadas.
+Pacote 1.1.1, organizado em 30/09/2026. As versões de diagramas são independentes da versão do pacote. Os números históricos foram atribuídos retrospectivamente às revisões R1/R2, sem alegar releases publicadas.
 
 ## Navegação e limites
 

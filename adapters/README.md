@@ -7,8 +7,8 @@ O objetivo do catálogo é atender os agentes usados pela INTENTUM sem confundir
 | Codex | Skill criada e validada estruturalmente; exemplo de instalação por cópia testado | Host de referência; diagnóstico/limpeza E2E por usuário ainda precisa ser validado |
 | ChatGPT | Não testado | Orientação textual possível se o ambiente fornecer acesso apropriado; não presumir acesso ao Mac |
 | Claude | Não testado | Verificar mecanismo de skills, ferramentas e permissões da instalação escolhida |
-| Claude Code | Não testado | Adaptar controles de perguntas/aprovação e descoberta conforme ambiente real |
-| Grok | Não testado | Não presumir execução local, plugins ou MCP |
+| Claude Code | Descoberta, origem e invocação verificadas; respostas sintéticas revisadas em Opus 5.5 | Verificação manual limitada à carga e às respostas; limpeza E2E não testada |
+| Grok | Ensaios textuais com ressalva; descoberta nativa bloqueada no ambiente | Não promover como executor operacional validado |
 | Grok Bot | Não testado | Confirmar runtime, ferramentas e identidade da instalação |
 | Hermes | Não testado | Confirmar carregamento de skills, perfil e ferramentas autorizadas |
 
@@ -22,7 +22,7 @@ Use um PR por adaptação. Atualize o catálogo somente com o nível realmente o
 
 ## Revisão de adequação
 
-A [revisão cruzada Grok, Claude Code e Codex](../docs/reviews/cross-agent-2026-09-30.md) registra achados, diferenças documentadas e melhorias propostas. Parecer documental não altera os estados de compatibilidade acima.
+A [revisão cruzada Grok, Claude Code e Codex](../docs/reviews/cross-agent-2026-09-30.md) registra achados, diferenças documentadas e melhorias propostas. Parecer documental isolado não promove compatibilidade. A [rodada de gate](../docs/reviews/gate-2026-09-30.md) registra as evidências adicionais e as limitações que sustentam os estados atuais.
 
 ## Ensaio temporário sem sobreposição
 

@@ -1,6 +1,6 @@
 # Grok Build, web e Bot
 
-ITM-ADP-GR · v1.0.0 · 30/09/2026. Guia documental; descoberta e comportamento desta skill ainda não comprovados neste host.
+ITM-ADP-GR · v1.1.0 · 30/09/2026. Respostas textuais ensaiadas; descoberta e invocação nativas continuam bloqueadas no ambiente testado. Consulte o [gate e seus limites](../docs/reviews/gate-2026-09-30.md).
 
 ## Escolha a superfície
 
@@ -26,3 +26,9 @@ No Build, `allowed-tools` não concede nem restringe ferramentas e `model` no fr
 Ao criar uma skill, siga o [fluxo de autoria](../docs/authoring.md) e confirme leitura do AGENTS.md. A [visão oficial do Build](https://docs.x.ai/build/overview) informa modelos e capacidades atuais; registre data, CLI, provedor e modelo efetivamente observado. Não fixe um modelo no pacote universal nem altere o modelo global para esconder uma limitação do teste.
 
 Web/Bot podem usar a orientação textual quando o acesso local estiver ausente. Nesse caso, devolva passos para o usuário e limites observados, sem afirmar execução. Não habilite acesso remoto automaticamente.
+
+## Confiança e sandbox no ensaio
+
+A cópia temporária por si só não concede confiança ao projeto. No ensaio CLI 1.0.44, `inspect` reconheceu o projeto Git, mas não listou sua skill enquanto `projectTrusted` era falso. Não altere o registro pessoal de confiança automaticamente: ele abrange recursos além de skills. A autorização deve delimitar o projeto e a revogação posterior.
+
+O sandbox somente leitura também falhou antes da sessão ao resolver um socket Docker simbólico. Nenhuma configuração Docker foi alterada para contornar o erro. O ensaio textual sem ferramentas é evidência separada; não fecha o gate de descoberta/invocação.

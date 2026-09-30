@@ -1,6 +1,6 @@
 # Claude Code e outras superfícies Claude
 
-ITM-ADP-CC · v1.0.0 · 30/09/2026. Guia documental; descoberta e comportamento desta skill ainda não comprovados neste host.
+ITM-ADP-CC · v1.1.0 · 30/09/2026. Descoberta e invocação verificadas no ensaio CLI 2.1.285 com Opus 5.5; respostas sintéticas revisadas, sem execução de limpeza E2E. Consulte o [gate e seus limites](../docs/reviews/gate-2026-09-30.md).
 
 ## Escolha a superfície
 
@@ -27,6 +27,6 @@ Para autoria, este catálogo fornece `CLAUDE.md` com importação `@AGENTS.md`, 
 
 ## Modelos e manutenção
 
-Antes do ensaio, confira a [configuração oficial de modelos](https://code.claude.com/docs/en/model-config) e a disponibilidade na sua conta. Registre modelo solicitado e observado; divergência fica explícita. Uma revisão feita por modelo anterior não comprova o comportamento do atual. A discrepância de runtime registrada na [revisão inicial](../docs/reviews/cross-agent-2026-09-30.md) continua pendente até novo teste verificável.
+Antes do ensaio, confira a [configuração oficial de modelos](https://code.claude.com/docs/en/model-config) e a disponibilidade na sua conta. Registre modelo solicitado e observado; divergência fica explícita. Uma revisão feita por modelo anterior não comprova o comportamento do atual. A revisão inicial teve discrepância de runtime; a nova rodada selecionou o binário por processo e confirmou Opus 5.5 no registro de uso. Isso não altera nem corrige automaticamente instalações globais.
 
 Não faça upload nem instalação global como consequência deste guia. A licença e a publicação continuam decisões reservadas ao mantenedor.

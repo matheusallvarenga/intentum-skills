@@ -6,7 +6,7 @@
       "slug": "limpeza-armazenamento-mac",
       "kind": "skill",
       "path": "skills/limpeza-armazenamento-mac",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Diagnóstico do armazenamento do Mac e limpeza guiada por evidências e autorizações.",
       "license": "PENDING",
       "compatibility": {
@@ -23,12 +23,12 @@
           "evidence": "Adaptação planejada; nenhuma validação de execução neste host."
         },
         "claude-code": {
-          "status": "not-tested",
-          "evidence": "Adaptação planejada; nenhuma validação de execução neste host."
+          "status": "manual-verified",
+          "evidence": "CLI 2.1.285/Opus 5.5: descoberta, origem e invocação verificadas; 14 respostas 1.1.0 e 8 regressões 1.1.1 avaliadas. Escopo: carga e respostas sintéticas, sem limpeza E2E. Ver docs/reviews/gate-2026-09-30.md."
         },
         "grok": {
-          "status": "not-tested",
-          "evidence": "Adaptação planejada; nenhuma validação de execução neste host."
+          "status": "structural-only",
+          "evidence": "Estrutura válida; 14 respostas textuais 1.1.0 e 8 regressões 1.1.1, com MAC-06 parcial. Descoberta/invocação nativas bloqueadas por confiança/sandbox; sem validação operacional. Ver docs/reviews/gate-2026-09-30.md."
         },
         "grok-bot": {
           "status": "not-tested",

@@ -1,5 +1,13 @@
 # Changelog do repositório
 
+## Gate de compatibilidade — 2026-09-30 — preparação local
+
+- Parecer final Opus 5.5 obtido com contexto reduzido; descoberta/origem/invocação verificadas no Claude Code.
+- Skill 1.1.1 explicita precedência de formatos de autorização do host após ressalva observada.
+- 14 respostas por modelo na 1.1.0 e oito regressões por modelo na 1.1.1; Grok mantém um caso parcial e bloqueios de descoberta/sandbox.
+- Validador ampliado e 27 testes; diagnóstico real limitado a três arquivos sintéticos preservados.
+- [Evidências, escopo e decisões pendentes](docs/reviews/gate-2026-09-30.md).
+
 ## Implementação da revisão — 2026-09-30 — preparação local
 
 - Skill 1.1.0 com confirmação de alvo e tratamento de execução sem interação.

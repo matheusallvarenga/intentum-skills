@@ -65,3 +65,7 @@ O FigJam gerou quatro desenhos, mas o limite Starter interrompeu o acabamento. F
 4. Mantenedor decidir licença, autenticação e publicação separadamente. O check `--publication` deve continuar falhando enquanto a licença for PENDING e LICENSE estiver ausente.
 
 Não houve limpeza real, envio de backups pessoais, push ou release. Compatibilidade no catálogo não foi promovida com base nos pareceres ou nos ensaios textuais.
+
+## Continuação autorizada
+
+Os itens 2–4 foram retomados em [ITM-GATE-001](gate-2026-09-30.md). Este relatório preserva o estado histórico da implementação 1.1.0; resultados e correção 1.1.1 estão na continuação.
