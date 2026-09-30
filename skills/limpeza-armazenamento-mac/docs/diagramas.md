@@ -2,28 +2,32 @@
 
 [Voltar ao início](../README.md)
 
-Pacote 1.0.1, organizado em 30/09/2026. As versões de diagramas são independentes da versão do pacote. Os números históricos foram atribuídos retrospectivamente às revisões R1/R2, sem alegar releases publicadas.
+Pacote 1.1.0, organizado em 30/09/2026. As versões de diagramas são independentes da versão do pacote. Os números históricos foram atribuídos retrospectivamente às revisões R1/R2, sem alegar releases publicadas.
 
 ## Navegação e limites
 
-No FigJam, a linha superior contém quatro seções ATUAIS e a inferior três HISTÓRICAS. Cada seção delimita seu desenho, título, ID, versão, status e data. Azul claro identifica a revisão atual; cinza identifica histórico, também sinalizado em texto. Os links abaixo apontam diretamente para as seções.
+R3 é a revisão local atual. As quatro fontes abaixo incluem confirmação de alvo e evidências por host. O quadro FigJam recebeu R3, mas o limite de chamadas do plano Starter impediu finalizar a delimitação dos novos fluxos e atualizar os rótulos ATUAL dos desenhos R2. **Use o status deste catálogo; os rótulos R2 no quadro estão desatualizados.** As seções R1/R2 preservadas continuam delimitadas. Os novos links de fluxograma levam ao primeiro nó, não a uma seção finalizada. A sequência R3 possui seção gerada, ainda sem conferência visual final.
 
 | ID | Versão | Status | Assunto | FigJam | Fonte portátil |
 |---|---|---|---|---|---|
 | MAC-F01 | 1.0.0 | Histórico R1 | Processo operacional e triagem | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-630) | [Mermaid](../diagrams/MAC-F01-v1.0.0.mmd) |
 | MAC-F02 | 1.0.0 | Histórico R1 | Autorizações e segurança | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-633) | [Mermaid](../diagrams/MAC-F02-v1.0.0.mmd) |
 | MAC-F03 | 1.0.0 | Histórico R1 | Manutenção e validação | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-636) | [Mermaid](../diagrams/MAC-F03-v1.0.0.mmd) |
-| MAC-F01 | 2.0.0 | Atual R2 | Processo operacional e triagem | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-639) | [Mermaid](../diagrams/MAC-F01-v2.0.0.mmd) |
-| MAC-F02 | 2.0.0 | Atual R2 | Autorizações e segurança | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-642) | [Mermaid](../diagrams/MAC-F02-v2.0.0.mmd) |
-| MAC-F03 | 2.0.0 | Atual R2 | Manutenção e validação | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-645) | [Mermaid](../diagrams/MAC-F03-v2.0.0.mmd) |
-| MAC-S01 | 1.0.0 | Atual R2 | Sequência de limpeza autorizada | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-648) | [Mermaid](../diagrams/MAC-S01-v1.0.0.mmd) |
+| MAC-F01 | 2.0.0 | Histórico R2 | Processo operacional e triagem | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-639) | [Mermaid](../diagrams/MAC-F01-v2.0.0.mmd) |
+| MAC-F02 | 2.0.0 | Histórico R2 | Autorizações e segurança | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-642) | [Mermaid](../diagrams/MAC-F02-v2.0.0.mmd) |
+| MAC-F03 | 2.0.0 | Histórico R2 | Manutenção e validação | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-645) | [Mermaid](../diagrams/MAC-F03-v2.0.0.mmd) |
+| MAC-S01 | 1.0.0 | Histórico R2 | Sequência de limpeza autorizada | [Abrir seção](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=11-648) | [Mermaid](../diagrams/MAC-S01-v1.0.0.mmd) |
+| MAC-F01 | 2.1.0 | Atual R3 | Processo com confirmação do alvo | [Nó inicial; delimitação pendente](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=13-631) | [Mermaid](../diagrams/MAC-F01-v2.1.0.mmd) |
+| MAC-F02 | 2.1.0 | Atual R3 | Autorizações e execução sem interação | [Nó inicial; delimitação pendente](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=14-744) | [Mermaid](../diagrams/MAC-F02-v2.1.0.mmd) |
+| MAC-F03 | 2.1.0 | Atual R3 | Manutenção com ensaios por host | [Nó inicial; delimitação pendente](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=15-857) | [Mermaid](../diagrams/MAC-F03-v2.1.0.mmd) |
+| MAC-S01 | 1.1.0 | Atual R3 | Sequência com executor e Mac alvo | [Seção gerada](https://www.figma.com/board/9vks5g4Jz6U3VWx2XpEJrs?node-id=16-944) | [Mermaid](../diagrams/MAC-S01-v1.1.0.mmd) |
 
 ## Escopo de cada desenho
 
 - **MAC-F01:** caminho operacional e perguntas por dependência. Resume a preparação de backup; consulte MAC-F02 para os requisitos de ação.
 - **MAC-F02:** condições de backup, autorização, capacidade, sincronização e Lixeira. Uma falha preserva o item; aprovação não substitui verificação.
 - **MAC-F03:** revisão por uso ou mudança. Não descreve agendamento automático nem obriga nova aprovação para uma ação já autorizada.
-- **MAC-S01:** interação entre usuário, agente, Mac e destino. Mostra somente o caminho com decisões resolvidas, backup novo validado e exclusão aprovada. Adiar uma decisão bloqueante interrompe esse caminho. Lixeira global, erros e cópia existente são tratados pelos fluxos e pelo SKILL.md.
+- **MAC-S01:** interação entre usuário, agente, Mac e destino. Mostra somente o caminho com alvo confirmado, decisões resolvidas, backup novo validado e exclusão aprovada. Se a identidade do alvo não for comprovada, esse caminho não inicia. Adiar uma decisão bloqueante interrompe esse caminho. Lixeira global, erros e cópia existente são tratados pelos fluxos e pelo SKILL.md.
 
 ## Acesso e representação
 
@@ -31,10 +35,11 @@ A fonte de verdade operacional é [SKILL.md](../SKILL.md). FigJam e Mermaid são
 
 O acesso público ao quadro não foi habilitado nem testado anonimamente. Antes de publicar links, verifique a audiência desejada. GitHub ou outro leitor com Mermaid pode renderizar os blocos abaixo; em leitores sem suporte, abra o arquivo .mmd no visualizador de sua preferência. Nenhum serviço externo é necessário para ler os guias.
 
-## Fluxos atuais
+## Fluxos atuais — R3
 
-### MAC-F01 v2.0.0 — Processo operacional e triagem
+### MAC-F01 v2.1.0 — Processo operacional e alvo
 
+<!-- BEGIN DIAGRAM MAC-F01 v2.1.0 -->
 ```mermaid
 flowchart TD
     n4x262(["Pedido do usuário"])
@@ -57,7 +62,10 @@ flowchart TD
     n4x313["Registrar e medir novamente"]
     n4x316(["Relatório e decisões pendentes"])
     n4x262 --> n4x265
-    n4x265 --> n4x268
+    n4x265 --> hostCheck["Verificar máquina, macOS e volume alvo"]
+    hostCheck --> hostKnown{"Alvo confirmado por evidências?"}
+    hostKnown -->|"Não"| guidance["Orientar e registrar limite sem medir o Mac"]
+    hostKnown -->|"Sim"| n4x268
     n4x268 --> n4x271
     n4x271 -->|"Sim"| n4x274
     n4x274 --> n4x277
@@ -77,9 +85,11 @@ flowchart TD
     n4x310 --> n4x313
     n4x313 --> n4x316
 ```
+<!-- END DIAGRAM MAC-F01 v2.1.0 -->
 
-### MAC-F02 v2.0.0 — Autorizações e segurança
+### MAC-F02 v2.1.0 — Autorizações e segurança
 
+<!-- BEGIN DIAGRAM MAC-F02 v2.1.0 -->
 ```mermaid
 flowchart TD
     n5x360(["Lote identificado"])
@@ -89,7 +99,7 @@ flowchart TD
     n5x372{"Cópia existente suficiente?"}
     n5x375["Propor backup e destino"]
     n5x378{"Escritas e destino autorizados?"}
-    n5x381(["Aguardar decisão"])
+    n5x381(["Registrar pendência; sem interação, não presumir consentimento"])
     n5x384{"Capacidade suficiente?"}
     n5x387["Criar ou transferir backup"]
     n5x390["Verificar integridade e recuperação"]
@@ -100,7 +110,9 @@ flowchart TD
     n5x405["Reconferir escopo antes da ação"]
     n5x408{"Sem mudança material?"}
     n5x411["Executar e registrar resultado"]
-    n5x360 --> n5x363
+    n5x360 --> targetCheck{"Máquina e volume confirmados?"}
+    targetCheck -->|"Não"| n5x369
+    targetCheck -->|"Sim"| n5x363
     n5x363 --> n5x366
     n5x366 -->|"Não"| n5x369
     n5x366 -->|"Sim"| n5x372
@@ -124,14 +136,16 @@ flowchart TD
     n5x408 -->|"Não"| n5x369
     n5x408 -->|"Sim"| n5x411
 ```
+<!-- END DIAGRAM MAC-F02 v2.1.0 -->
 
-### MAC-F03 v2.0.0 — Manutenção e validação
+### MAC-F03 v2.1.0 — Manutenção e validação
 
+<!-- BEGIN DIAGRAM MAC-F03 v2.1.0 -->
 ```mermaid
 flowchart LR
     n6x465(["Nova execução ou mudança"])
     n6x468{"Qual mudança?"}
-    n6x471["Atualizar fatos e medições"]
+    n6x471["Confirmar máquina e volume; atualizar fatos"]
     n6x474["Revalidar decisões e autorizações"]
     n6x477(["Executar protocolo guiado"])
     n6x480["Revisar trecho afetado"]
@@ -155,40 +169,42 @@ flowchart LR
     n6x486 -->|"Não"| n6x489
     n6x486 -->|"Sim"| n6x492
     n6x492 --> n6x495
-    n6x495 --> n6x498
+    n6x495 --> hostTests["Ensaiar descoberta e cenários sintéticos por host"]
+    hostTests --> evidence["Registrar modelo, CLI, permissões e limites"]
+    evidence --> n6x498
     n6x498 --> n6x501
     n6x501 -->|"Não"| n6x480
     n6x501 -->|"Sim"| n6x504
     n6x504 --> n6x507
 ```
+<!-- END DIAGRAM MAC-F03 v2.1.0 -->
 
-### MAC-S01 v1.0.0 — Sequência de limpeza autorizada
+### MAC-S01 v1.1.0 — Sequência com alvo confirmado
 
+<!-- BEGIN DIAGRAM MAC-S01 v1.1.0 -->
 ```mermaid
 sequenceDiagram
-    title Caminho com backup novo e exclusão aprovada
+    title MAC-S01 v1.1.0 - Alvo confirmado, backup novo e exclusão autorizada
     participant Usuario
     participant Agente
-    participant Mac
-    participant DestinoBackup
-    Usuario->>Agente: Solicitar diagnóstico e orientação
-    Agente->>Mac: Medir e investigar arquivos
-    Mac-->>Agente: Fatos e limitações
-    Agente->>Usuario: Se necessário, perguntar com opções
-    Usuario-->>Agente: Escolher ou adiar decisão
-    Agente->>Agente: Registrar e resolver bloqueios
-    Agente->>Usuario: Propor backup, conteúdo e destino
-    Usuario-->>Agente: Autorizar criação ou transferência
-    Agente->>DestinoBackup: Criar cópia após conferir capacidade
-    DestinoBackup-->>Agente: Informar conclusão da cópia
-    Agente->>DestinoBackup: Verificar integridade e recuperação
-    DestinoBackup-->>Agente: Evidências de validação
-    Agente->>Usuario: Apresentar lote e pedir exclusão
-    Usuario-->>Agente: Aprovar exclusão do lote
-    Agente->>Mac: Reconferir lote e uso atual
-    Mac-->>Agente: Confirmar escopo sem mudanças
-    Agente->>Mac: Executar exclusão e registrar
-    Agente->>Mac: Medir e verificar resultado
-    Mac-->>Agente: Estado final e espaço observado
-    Agente-->>Usuario: Relatório, decisões e pendências
+    participant Host
+    participant MacAlvo
+    participant Backup
+    Usuario->>Agente: Pedir diagnóstico
+    Agente->>Host: Verificar runtime e máquina
+    Host-->>Agente: Evidências do Mac e volume alvo
+    Agente->>MacAlvo: Medir somente o alvo confirmado
+    MacAlvo-->>Agente: Inventário e limitações
+    Agente->>Usuario: Resolver decisões e propor backup
+    Usuario-->>Agente: Autorizar conteúdo e destino
+    Agente->>Backup: Criar cópia autorizada
+    Agente->>Backup: Validar integridade e recuperação
+    Backup-->>Agente: Evidências de recuperação
+    Agente->>Usuario: Apresentar lote e exclusão
+    Usuario-->>Agente: Aprovar ação e lote
+    Agente->>MacAlvo: Reconferir alvo, lote e uso
+    Agente->>MacAlvo: Executar somente ação aprovada
+    MacAlvo-->>Agente: Estado final e medição
+    Agente-->>Usuario: Resultado e pendências
 ```
+<!-- END DIAGRAM MAC-S01 v1.1.0 -->

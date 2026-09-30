@@ -4,6 +4,8 @@ Identificador: ITM-REV-001 · versão 1.0.0 · data 30/09/2026.
 Objeto: catálogo no commit `ce2ce71` e skill limpeza-armazenamento-mac 1.0.1.
 Estado: pareceres consolidados e verificados pelo Codex; recomendações ainda não implementadas. Revisão com Claude mais recente permanece bloqueada pelo runtime.
 
+> Registro histórico da revisão inicial. A implementação autorizada, os novos testes e as pendências estão em [ITM-REV-002](implementation-2026-09-30.md).
+
 ## Mandato
 
 Analisar consumo da skill e autoria de novas unidades para o catálogo, com documentação oficial atual, respeito às diferenças de host e revisão posterior pelo Codex. A tarefa não autoriza limpeza de dados, mudança de licença, configuração global ou publicação.

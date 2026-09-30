@@ -1,5 +1,13 @@
 # Changelog do repositório
 
+## Implementação da revisão — 2026-09-30 — preparação local
+
+- Skill 1.1.0 com confirmação de alvo e tratamento de execução sem interação.
+- Adaptadores Claude/Grok, autoria revisada e modelo de evidências.
+- Validação defensiva, 19 testes e check separado para publicação.
+- Quatro diagramas R3; fontes anteriores preservadas. Acabamento FigJam pendente por limite do plano.
+- [Resultados, evidências e pendências](docs/reviews/implementation-2026-09-30.md); sem promoção de compatibilidade ou publicação.
+
 ## Revisão cruzada — 2026-09-30 — preparação local
 
 - Pareceres Grok 4.7 e Claude Opus 4.5 consolidados com conferência independente do Codex.

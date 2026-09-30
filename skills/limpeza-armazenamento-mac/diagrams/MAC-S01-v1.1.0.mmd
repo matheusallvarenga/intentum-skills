@@ -1,0 +1,23 @@
+sequenceDiagram
+    title MAC-S01 v1.1.0 - Alvo confirmado, backup novo e exclusão autorizada
+    participant Usuario
+    participant Agente
+    participant Host
+    participant MacAlvo
+    participant Backup
+    Usuario->>Agente: Pedir diagnóstico
+    Agente->>Host: Verificar runtime e máquina
+    Host-->>Agente: Evidências do Mac e volume alvo
+    Agente->>MacAlvo: Medir somente o alvo confirmado
+    MacAlvo-->>Agente: Inventário e limitações
+    Agente->>Usuario: Resolver decisões e propor backup
+    Usuario-->>Agente: Autorizar conteúdo e destino
+    Agente->>Backup: Criar cópia autorizada
+    Agente->>Backup: Validar integridade e recuperação
+    Backup-->>Agente: Evidências de recuperação
+    Agente->>Usuario: Apresentar lote e exclusão
+    Usuario-->>Agente: Aprovar ação e lote
+    Agente->>MacAlvo: Reconferir alvo, lote e uso
+    Agente->>MacAlvo: Executar somente ação aprovada
+    MacAlvo-->>Agente: Estado final e medição
+    Agente-->>Usuario: Resultado e pendências

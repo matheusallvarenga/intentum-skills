@@ -6,7 +6,7 @@
       "slug": "limpeza-armazenamento-mac",
       "kind": "skill",
       "path": "skills/limpeza-armazenamento-mac",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Diagnóstico do armazenamento do Mac e limpeza guiada por evidências e autorizações.",
       "license": "PENDING",
       "compatibility": {

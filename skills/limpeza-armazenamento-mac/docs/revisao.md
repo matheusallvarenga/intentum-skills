@@ -1,6 +1,6 @@
 # Revisão integral dos artefatos
 
-Data: 30/09/2026 · pacote local 1.0.1 · publicação ainda não realizada.
+Data: 30/09/2026 · pacote local 1.1.0 · publicação ainda não realizada.
 
 [Voltar ao início](../README.md)
 
@@ -36,3 +36,9 @@ A revisão abrangeu todos os três arquivos originais da skill (SKILL.md, metada
 - Instalação em outros agentes, acesso público anônimo ao FigJam e instalação a partir de uma release publicada permanecem não verificados.
 
 O processo tem limites conhecidos: depende de cumprimento das instruções pelo agente, permissões do host, capacidade de examinar arquivos e qualidade da validação de recuperação. Não é uma garantia contra perda de dados. Critérios de publicação e teste estão em [manutenção](manutencao.md).
+
+## Revisão 1.1.0 — 30/09/2026
+
+Foram implementados confirmação de alvo antes de medições, tratamento sem interação, guias por host e metadados de apresentação. Os 14 cenários em tests/scenarios.json são especificações; sua existência não equivale a execução. Quatro casos foram submetidos a um agente independente, sem executar comandos de limpeza: nuvem sem conexão local, volume ausente, backup autorizado sem exclusão e opção curta com lote explícito. Resultados e limites ficam no relatório de implementação do catálogo.
+
+R3 possui quatro fontes Mermaid novas, preservando sete históricas. FigJam gerou os quatro desenhos; o plano Starter impediu terminar a delimitação e atualizar rótulos antigos. O catálogo de diagramas registra essa pendência sem alegar sincronização concluída.

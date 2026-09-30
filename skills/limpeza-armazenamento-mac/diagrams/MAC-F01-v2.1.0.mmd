@@ -1,0 +1,43 @@
+flowchart TD
+    n4x262(["Pedido do usuário"])
+    n4x265["Ler contexto e autorizações"]
+    n4x268["Medir e investigar fatos"]
+    n4x271{"Decisão relevante pendente?"}
+    n4x274["Uma pergunta com opções"]
+    n4x277{"Resposta explícita recebida?"}
+    n4x280(["Aguardar sem presumir aprovação"])
+    n4x283["Registrar escolha e escopo"]
+    n4x286["Apresentar lote e riscos"]
+    n4x289{"Somente diagnóstico?"}
+    n4x292(["Entregar inventário e plano"])
+    n4x295["Validar ou preparar backup autorizado"]
+    n4x298{"Backup válido e exclusão aprovada?"}
+    n4x301(["Preservar item e relatar"])
+    n4x304["Reconferir lote e uso"]
+    n4x307{"Escopo permanece válido?"}
+    n4x310["Executar somente o aprovado"]
+    n4x313["Registrar e medir novamente"]
+    n4x316(["Relatório e decisões pendentes"])
+    n4x262 --> n4x265
+    n4x265 --> hostCheck["Verificar máquina, macOS e volume alvo"]
+    hostCheck --> hostKnown{"Alvo confirmado por evidências?"}
+    hostKnown -->|"Não"| guidance["Orientar e registrar limite sem medir o Mac"]
+    hostKnown -->|"Sim"| n4x268
+    n4x268 --> n4x271
+    n4x271 -->|"Sim"| n4x274
+    n4x274 --> n4x277
+    n4x277 -->|"Não"| n4x280
+    n4x277 -->|"Sim"| n4x283
+    n4x283 --> n4x268
+    n4x271 -->|"Não"| n4x286
+    n4x286 --> n4x289
+    n4x289 -->|"Sim"| n4x292
+    n4x289 -->|"Não"| n4x295
+    n4x295 --> n4x298
+    n4x298 -->|"Não"| n4x301
+    n4x298 -->|"Sim"| n4x304
+    n4x304 --> n4x307
+    n4x307 -->|"Não"| n4x301
+    n4x307 -->|"Sim"| n4x310
+    n4x310 --> n4x313
+    n4x313 --> n4x316

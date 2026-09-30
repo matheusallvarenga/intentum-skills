@@ -2,6 +2,15 @@
 
 Versões abaixo identificam artefatos locais; não implicam tags ou releases publicadas.
 
+## 1.1.0 — 2026-09-30 — confirmação do alvo e guias por host
+
+- Identificação de máquina/conexão/macOS/volume antes de medições e revalidação após troca de executor.
+- Orientação manual quando faltar acesso ao alvo; execuções sem interação não inferem nova autorização.
+- Guias autocontidos para Claude Code e Grok Build e limites de ambientes de nuvem.
+- Metadados de apresentação comuns; 14 cenários de comportamento especificados, sem alegar execução integral.
+- Fluxos MAC-F01/F02/F03 v2.1.0 e sequência MAC-S01 v1.1.0, com histórico preservado.
+- Versão MINOR: amplia tratamento explícito de ambientes mantendo a intenção e autorizações do protocolo existente.
+
 ## 1.0.1 — 2026-09-30 — revisão editorial INTENTUM
 
 - Apresentação alinhada a Clareza → Conhecimento → Atitude.

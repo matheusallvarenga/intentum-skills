@@ -24,7 +24,7 @@ Essa organização é uma aplicação editorial ao catálogo. Cada procedimento 
 
 | Recurso | Finalidade | Estado |
 |---|---|---|
-| [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.0.1; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
+| [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.1.0; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
 
 > Use $limpeza-armazenamento-mac para diagnosticar meu armazenamento. Não mova nem exclua arquivos nesta etapa.
 
@@ -48,6 +48,8 @@ Uma skill instrui o agente; não substitui permissões do host, sandbox ou aprov
 ## Para usuários e contribuidores
 
 - [Compatibilidade por agente](adapters/README.md)
+- [Autoria e revisão por agentes](docs/authoring.md)
+- [Validação e testes](docs/validation.md)
 - [Governança e decisões](docs/governance.md)
 - [Papel no ecossistema INTENTUM](docs/ecosystem.md)
 - [Comunicação e critérios editoriais](docs/brand-application.md)
