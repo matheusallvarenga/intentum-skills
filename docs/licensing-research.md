@@ -1,6 +1,6 @@
 # Pesquisa de licenciamento — proposta para decisão
 
-Data da consulta: 30/09/2026. Estado: **proposta, não adotada**. Este documento não concede licença ao repositório. Orientação prática de projeto, não parecer jurídico.
+Data da consulta: 30/09/2026. Estado histórico da pesquisa: **proposta**. A recomendação foi posteriormente aprovada em 30/09/2026; consulte a [decisão e implementação](reviews/licensing-2026-09-30.md). O texto normativo adotado está em LICENSE; esta pesquisa não o substitui. Orientação prática de projeto, não parecer jurídico.
 
 ## Recomendação
 

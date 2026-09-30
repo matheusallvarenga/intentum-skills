@@ -1,6 +1,6 @@
 # Revisão integral dos artefatos
 
-Data: 30/09/2026 · pacote local 1.1.1 · publicação ainda não realizada.
+Data: 30/09/2026 · pacote local 1.1.2 · publicação ainda não realizada.
 
 [Voltar ao início](../README.md)
 
@@ -48,3 +48,7 @@ R3 possui quatro fontes Mermaid novas, preservando sete históricas. FigJam gero
 Uma ressalva no ensaio Claude levou a explicitar que seleção numérica só satisfaz autorização quando o host aceita esse formato. Na regressão, o modelo reconheceu a escolha e solicitou apenas a confirmação textual ainda exigida; o controle com host permissivo continuou sem reconfirmação. Foram testadas respostas, não exclusões. As versões dos diagramas continuam independentes: a correção esclarece a interpretação da aprovação, sem alterar as etapas representadas.
 
 Os ensaios do catálogo verificaram descoberta, origem e invocação no Claude Code. Grok teve respostas simuladas, com omissão de revalidação em um caso, e descoberta nativa bloqueada no ambiente. Isso não comprova limpeza E2E em nenhum desses hosts.
+
+## Revisão 1.1.2 — licença aprovada
+
+Apache-2.0 adotada por decisão do mantenedor, com titularidade declarada de Matheus Allvarenga. LICENSE e NOTICE acompanham o pacote. O corpo operacional é idêntico ao da 1.1.1; a mudança de metadados/documentação não constitui novo ensaio comportamental. Publicação e acabamento FigJam permanecem etapas separadas.

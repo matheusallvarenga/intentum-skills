@@ -12,7 +12,7 @@ Informe: versão do pacote, host/agente e versão, macOS, objetivo, passos para 
 
 Explique o problema real, a mudança mínima, o risco e como verificar o comportamento. Preserve o modelo de autorizações, o modo somente leitura inicial e os limites de privacidade. Novos atalhos não podem transformar silêncio em consentimento. Mudanças em política de exclusão exigem revisão explícita.
 
-Uma contribuição deve atualizar os documentos e diagramas afetados, o changelog e os cenários de validação. Não adicione outra dependência ou orquestração sem benefício demonstrável. Revise a licença adotada pelo repositório antes de enviar contribuições; ela ainda não foi definida neste pacote local.
+Uma contribuição deve atualizar os documentos e diagramas afetados, o changelog e os cenários de validação. Não adicione outra dependência ou orquestração sem benefício demonstrável. Contribuições originais para este pacote seguem [Apache-2.0](LICENSE), salvo acordo explícito diferente aceito pelo mantenedor. Confirme seus direitos de contribuição e preserve fonte, licença e avisos de qualquer material de terceiros.
 
 ## Apoiar sem contribuir com código
 

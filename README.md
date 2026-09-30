@@ -24,7 +24,7 @@ Essa organização é uma aplicação editorial ao catálogo. Cada procedimento 
 
 | Recurso | Finalidade | Estado |
 |---|---|---|
-| [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.1.1; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
+| [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.1.2; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
 
 > Use $limpeza-armazenamento-mac para diagnosticar meu armazenamento. Não mova nem exclua arquivos nesta etapa.
 
@@ -64,4 +64,4 @@ Usou uma skill e conseguiu avançar? Conte o que funcionou e o que precisa melho
 
 ## Licença
 
-Decisão do mantenedor pendente. A visibilidade pública não deve ser apresentada como concessão de uma licença de reutilização. Não importamos skills/plugins de terceiros em lote; cada inclusão exige revisão de licença, origem e dados privados.
+O conteúdo original deste catálogo é distribuído sob [Apache-2.0](LICENSE), com titularidade declarada de Matheus Allvarenga e [avisos de autoria](NOTICE). A licença permite uso comercial e derivados fechados, cumpridas suas condições; não concede endosso nem autorização geral de uso da marca INTENTUM. Materiais de terceiros preservam termos e avisos próprios. A inclusão de novos recursos exige revisão de origem, licença e dados privados. A adoção da licença não significa que uma release já foi publicada.

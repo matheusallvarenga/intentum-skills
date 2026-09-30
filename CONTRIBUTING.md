@@ -20,4 +20,4 @@ Use [Issues](https://github.com/matheusallvarenga/intentum-skills/issues) e info
 
 Melhorar um exemplo ou esclarecer uma pergunta já ajuda. Uma estrela é opcional, nunca condição para suporte. Não solicite avaliações artificiais nem copie estatísticas de outros projetos.
 
-A política de licença está pendente de decisão do mantenedor; não importe material de terceiros até verificar seus termos e compatibilidade.
+Contribuições originais intencionalmente enviadas para inclusão são recebidas sob [Apache-2.0](LICENSE), salvo acordo explícito diferente aceito pelo mantenedor. Envie apenas material que você tenha direito de contribuir; identifique conteúdo de terceiros, fonte, revisão, licença e avisos. Não há cessão de direitos ou exigência de estrelas como condição para contribuir.

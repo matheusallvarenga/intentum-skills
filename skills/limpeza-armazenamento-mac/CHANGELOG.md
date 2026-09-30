@@ -2,6 +2,12 @@
 
 Versões abaixo identificam artefatos locais; não implicam tags ou releases publicadas.
 
+## 1.1.2 — 2026-09-30 — licença aprovada
+
+- Apache-2.0 adotada com titularidade declarada de Matheus Allvarenga.
+- LICENSE e NOTICE incluídos no pacote, com metadados e contribuição coerentes.
+- Corpo operacional e diagramas preservados; evidências comportamentais anteriores continuam identificadas pelas versões testadas.
+
 ## 1.1.1 — 2026-09-30 — precedência de autorização do host
 
 - Explicita que respostas numéricas só autorizam ações quando a política do host aceita esse formato.

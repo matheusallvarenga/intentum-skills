@@ -19,7 +19,7 @@ O workflow de CI executa esses dois comandos. A licença `PENDING` é aceita no 
 python3 scripts/validate.py --publication
 ```
 
-Esse comando retorna erro enquanto qualquer recurso estiver sem licença definida, com marcador `PENDING`, `UNKNOWN`, `UNLICENSED`, `TBD` ou `NONE`, ou enquanto não houver `LICENSE` não vazio na raiz. Não publica nada, não escolhe licença e não muda autenticação. O estado atual com licença pendente deve falhar nessa verificação; isso não é regressão.
+Esse comando retorna erro enquanto qualquer recurso estiver sem licença definida, com marcador `PENDING`, `UNKNOWN`, `UNLICENSED`, `TBD` ou `NONE`, ou enquanto não houver `LICENSE` não vazio na raiz. Não publica nada, não escolhe licença e não muda autenticação. Uma unidade com licença pendente deve falhar nessa verificação; isso não é regressão. O catálogo atual adotou Apache-2.0 por decisão do mantenedor, registrada no relatório de licenciamento.
 
 A verificação não valida identificadores/expressões SPDX, titularidade, compatibilidade jurídica entre licenças nem correspondência legal do texto em `LICENSE`. A revisão de proveniência e a decisão do mantenedor continuam necessárias. Passar no comando não concede autorização de publicação; um futuro workflow de release deverá chamá-lo explicitamente.
 

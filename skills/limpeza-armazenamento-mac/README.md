@@ -6,7 +6,7 @@ Skill em português para um agente de IA diagnosticar armazenamento do macOS, re
 
 Na abordagem INTENTUM™, **clareza** significa identificar o que ocupa o disco; **conhecimento**, compreender finalidade, riscos e recuperação; **atitude**, executar somente o lote autorizado e verificar o resultado. Você mantém o controle das decisões durante todo o processo.
 
-**Versão do pacote: 1.1.1 · preparação local para publicação · 30/09/2026.** Não representa uma release já publicada. Autor: Matheus Allvarenga / INTENTUM.
+**Versão do pacote: 1.1.2 · preparação local para publicação · 30/09/2026.** Não representa uma release já publicada. Autor: Matheus Allvarenga / INTENTUM.
 
 [Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Issues](https://github.com/matheusallvarenga/intentum-skills/issues)
 
@@ -79,4 +79,4 @@ Não há solicitação de estrelas durante a limpeza, requisito de avaliação p
 
 ## Licença e publicação
 
-A licença deve ser definida ou confirmada pelo mantenedor no repositório oficial antes da distribuição. Este pacote não declara uma licença por conta própria e aponta somente ao repositório confirmado pelo mantenedor. Os links do FigJam podem exigir acesso; a documentação local explica os fluxos sem depender desse acesso.
+Conteúdo original sob [Apache-2.0](LICENSE), com titularidade declarada de Matheus Allvarenga e [avisos](NOTICE). Preserve esses arquivos ao redistribuir a pasta e respeite termos próprios de materiais de terceiros. A licença não concede endosso da marca INTENTUM. A versão local ainda não representa uma release publicada. Os links do FigJam podem exigir acesso; a documentação local explica os fluxos sem depender desse acesso.

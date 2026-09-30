@@ -1,5 +1,12 @@
 # Changelog do repositório
 
+## Licença aprovada — 2026-09-30 — preparação local
+
+- Apache-2.0 para conteúdo original; titular Matheus Allvarenga.
+- LICENSE/NOTICE na raiz e no pacote 1.1.2; documentação e metadados atualizados.
+- Confiança Grok autorizada somente para projeto sintético com sandbox funcional, backup e revogação; nenhuma confiança ampla concedida.
+- [Decisão e limites](docs/reviews/licensing-2026-09-30.md); push/release não autorizados por essa decisão.
+
 ## Gate de compatibilidade — 2026-09-30 — preparação local
 
 - Parecer final Opus 5.5 obtido com contexto reduzido; descoberta/origem/invocação verificadas no Claude Code.
