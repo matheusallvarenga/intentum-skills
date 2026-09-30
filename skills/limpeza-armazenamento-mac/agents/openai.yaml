@@ -1,0 +1,4 @@
+interface:
+  display_name: "Limpeza de armazenamento do Mac"
+  short_description: "Diagnóstico de disco e limpeza com backups verificados"
+  default_prompt: "Use $limpeza-armazenamento-mac para revisar meu armazenamento, identificar arquivos grandes e propor uma limpeza segura com backups e aprovação antes de excluir."

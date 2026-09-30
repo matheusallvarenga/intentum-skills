@@ -1,0 +1,29 @@
+flowchart LR
+    n3x192(["Nova execução ou mudança"])
+    n3x195{"O que mudou?"}
+    n3x198["Refazer inventário e medições"]
+    n3x201["Revalidar destino e backups"]
+    n3x204(["Retomar fluxo operacional"])
+    n3x207["Revisar comandos e permissões"]
+    n3x210["Revisar regras e aprovações"]
+    n3x213["Propor atualização da skill"]
+    n3x216{"Atualização autorizada?"}
+    n3x219(["Registrar pendência"])
+    n3x222["Atualizar fonte da skill"]
+    n3x225["Validar estrutura e cenários"]
+    n3x228["Alinhar diagramas derivados"]
+    n3x231(["Disponível para próximo uso"])
+    n3x192 --> n3x195
+    n3x195 -->|"Arquivos ou disco"| n3x198
+    n3x198 --> n3x201
+    n3x201 --> n3x204
+    n3x195 -->|"macOS ou ferramentas"| n3x207
+    n3x195 -->|"Política ou procedimento"| n3x210
+    n3x207 --> n3x213
+    n3x210 --> n3x213
+    n3x213 --> n3x216
+    n3x216 -->|"Não"| n3x219
+    n3x216 -->|"Sim"| n3x222
+    n3x222 --> n3x225
+    n3x225 --> n3x228
+    n3x228 --> n3x231

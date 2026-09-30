@@ -1,0 +1,21 @@
+# Local/system state
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Private operational artifacts
+.private/
+backups/
+.deletion_log
+*.zip
+*.tar.gz
+# Local agent state, not distributable configuration
+.codex/
+.claude/
+.remember/

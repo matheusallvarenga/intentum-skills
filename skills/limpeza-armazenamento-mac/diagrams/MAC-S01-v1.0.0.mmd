@@ -1,0 +1,26 @@
+sequenceDiagram
+    title Caminho com backup novo e exclusão aprovada
+    participant Usuario
+    participant Agente
+    participant Mac
+    participant DestinoBackup
+    Usuario->>Agente: Solicitar diagnóstico e orientação
+    Agente->>Mac: Medir e investigar arquivos
+    Mac-->>Agente: Fatos e limitações
+    Agente->>Usuario: Se necessário, perguntar com opções
+    Usuario-->>Agente: Escolher ou adiar decisão
+    Agente->>Agente: Registrar e resolver bloqueios
+    Agente->>Usuario: Propor backup, conteúdo e destino
+    Usuario-->>Agente: Autorizar criação ou transferência
+    Agente->>DestinoBackup: Criar cópia após conferir capacidade
+    DestinoBackup-->>Agente: Informar conclusão da cópia
+    Agente->>DestinoBackup: Verificar integridade e recuperação
+    DestinoBackup-->>Agente: Evidências de validação
+    Agente->>Usuario: Apresentar lote e pedir exclusão
+    Usuario-->>Agente: Aprovar exclusão do lote
+    Agente->>Mac: Reconferir lote e uso atual
+    Mac-->>Agente: Confirmar escopo sem mudanças
+    Agente->>Mac: Executar exclusão e registrar
+    Agente->>Mac: Medir e verificar resultado
+    Mac-->>Agente: Estado final e espaço observado
+    Agente-->>Usuario: Relatório, decisões e pendências

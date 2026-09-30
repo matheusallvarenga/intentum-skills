@@ -1,0 +1,29 @@
+name: Problema em uma skill ou plugin
+description: Relate comportamento inesperado sem dados pessoais.
+title: "[bug] "
+body:
+  - type: input
+    id: resource
+    attributes:
+      label: Recurso e versão
+      placeholder: limpeza-armazenamento-mac 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Host, versão e sistema operacional
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Passos, esperado e observado
+      description: Anonimize caminhos. Não anexe tokens, backups ou logs brutos.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impacto e estado atual
+      description: Diga se houve alteração de dados, sem publicar esses dados.

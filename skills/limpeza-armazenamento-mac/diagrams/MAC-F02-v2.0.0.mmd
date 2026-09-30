@@ -1,0 +1,42 @@
+flowchart TD
+    n5x360(["Lote identificado"])
+    n5x363["Verificar uso e sincronização"]
+    n5x366{"Risco compreendido?"}
+    n5x369(["Preservar e investigar"])
+    n5x372{"Cópia existente suficiente?"}
+    n5x375["Propor backup e destino"]
+    n5x378{"Escritas e destino autorizados?"}
+    n5x381(["Aguardar decisão"])
+    n5x384{"Capacidade suficiente?"}
+    n5x387["Criar ou transferir backup"]
+    n5x390["Verificar integridade e recuperação"]
+    n5x393{"Backup validado?"}
+    n5x396{"Esvaziar Lixeira?"}
+    n5x399["Inventariar e proteger todo conteúdo"]
+    n5x402{"Ação e conjunto aprovados?"}
+    n5x405["Reconferir escopo antes da ação"]
+    n5x408{"Sem mudança material?"}
+    n5x411["Executar e registrar resultado"]
+    n5x360 --> n5x363
+    n5x363 --> n5x366
+    n5x366 -->|"Não"| n5x369
+    n5x366 -->|"Sim"| n5x372
+    n5x372 -->|"Não"| n5x375
+    n5x375 --> n5x378
+    n5x378 -->|"Não"| n5x381
+    n5x378 -->|"Sim"| n5x384
+    n5x384 -->|"Não"| n5x369
+    n5x384 -->|"Sim"| n5x387
+    n5x372 -->|"Sim"| n5x390
+    n5x387 --> n5x390
+    n5x390 --> n5x393
+    n5x393 -->|"Não"| n5x369
+    n5x393 -->|"Sim"| n5x396
+    n5x396 -->|"Sim"| n5x399
+    n5x399 --> n5x402
+    n5x396 -->|"Não"| n5x402
+    n5x402 -->|"Não"| n5x381
+    n5x402 -->|"Sim"| n5x405
+    n5x405 --> n5x408
+    n5x408 -->|"Não"| n5x369
+    n5x408 -->|"Sim"| n5x411

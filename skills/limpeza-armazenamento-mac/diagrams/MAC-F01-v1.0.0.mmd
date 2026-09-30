@@ -1,0 +1,39 @@
+flowchart TD
+    n1x3(["Solicitar diagnóstico"])
+    n1x6["Confirmar objetivo e escopo"]
+    n1x9["Medir espaço atual"]
+    n1x12["Localizar arquivos grandes"]
+    n1x15["Identificar uso e riscos"]
+    n1x18["Propor lote e reversão"]
+    n1x21{"Continuar além do diagnóstico?"}
+    n1x24(["Entregar inventário e plano"])
+    n1x27["Preparar backup autorizado"]
+    n1x30{"Cópia recuperável validada?"}
+    n1x33(["Preservar origem e relatar"])
+    n1x36{"Usuário aprovou o lote?"}
+    n1x39(["Aguardar decisão"])
+    n1x42["Reconferir caminhos e uso"]
+    n1x45{"Houve mudança material?"}
+    n1x48["Executar somente o aprovado"]
+    n1x51["Registrar ações e resultados"]
+    n1x54["Medir e verificar aplicativos"]
+    n1x57(["Entregar relatório e pendências"])
+    n1x3 --> n1x6
+    n1x6 --> n1x9
+    n1x9 --> n1x12
+    n1x12 --> n1x15
+    n1x15 --> n1x18
+    n1x18 --> n1x21
+    n1x21 -->|"Não"| n1x24
+    n1x21 -->|"Sim"| n1x27
+    n1x27 --> n1x30
+    n1x30 -->|"Não"| n1x33
+    n1x30 -->|"Sim"| n1x36
+    n1x36 -->|"Não"| n1x39
+    n1x36 -->|"Sim"| n1x42
+    n1x42 --> n1x45
+    n1x45 -->|"Sim"| n1x33
+    n1x45 -->|"Não"| n1x48
+    n1x48 --> n1x51
+    n1x51 --> n1x54
+    n1x54 --> n1x57

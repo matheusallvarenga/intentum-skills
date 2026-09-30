@@ -1,0 +1,17 @@
+# Como contribuir
+
+Leia os princípios do README e a documentação da unidade afetada. Para uma nova skill, proponha o problema, o público e a diferença em relação às existentes antes de adicionar dependências ou cópias de conteúdo.
+
+## Mudança mínima verificável
+
+Inclua instruções, exemplos, versão e limites. Atualize `catalog.json` e rode `python3 scripts/validate.py`. Testes devem usar ambiente isolado e dados sintéticos. Use commits convencionais e PR com problema, mudança, validação e riscos. Não marque todos os agentes como compatíveis com base em um teste em apenas um host.
+
+## Reportar
+
+Use [Issues](https://github.com/matheusallvarenga/intentum-skills/issues) e informe unidade/versão, host/versão, esperado, observado e passos anonimizados. Não inclua arquivos pessoais, logs brutos, tokens ou screenshots com dados sensíveis. Para segurança, leia SECURITY.md.
+
+## Apoiar
+
+Melhorar um exemplo ou esclarecer uma pergunta já ajuda. Uma estrela é opcional, nunca condição para suporte. Não solicite avaliações artificiais nem copie estatísticas de outros projetos.
+
+A política de licença está pendente de decisão do mantenedor; não importe material de terceiros até verificar seus termos e compatibilidade.

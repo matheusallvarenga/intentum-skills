@@ -1,0 +1,38 @@
+flowchart TD
+    n2x98(["Candidato à exclusão"])
+    n2x101{"Finalidade e uso conhecidos?"}
+    n2x104(["Preservar e investigar"])
+    n2x107{"Pasta sincronizada?"}
+    n2x110["Verificar efeito na nuvem"]
+    n2x113["Verificar destino e capacidade"]
+    n2x116["Validar backup e recuperação"]
+    n2x119{"Integridade comprovada?"}
+    n2x122["Destacar arquivos recentes"]
+    n2x125{"Ação e lote aprovados?"}
+    n2x128(["Aguardar aprovação"])
+    n2x131{"Esvaziar Lixeira?"}
+    n2x134["Reconferir e executar lote"]
+    n2x137["Inventariar todo conteúdo"]
+    n2x140{"Backup e aprovação completos?"}
+    n2x143["Confirmar término e registrar"]
+    n2x146(["Medir resultado observado"])
+    n2x98 --> n2x101
+    n2x101 -->|"Não"| n2x104
+    n2x101 -->|"Sim"| n2x107
+    n2x107 -->|"Sim"| n2x110
+    n2x107 -->|"Não"| n2x113
+    n2x110 --> n2x113
+    n2x113 --> n2x116
+    n2x116 --> n2x119
+    n2x119 -->|"Não"| n2x104
+    n2x119 -->|"Sim"| n2x122
+    n2x122 --> n2x125
+    n2x125 -->|"Não"| n2x128
+    n2x125 -->|"Sim"| n2x131
+    n2x131 -->|"Não"| n2x134
+    n2x131 -->|"Sim"| n2x137
+    n2x137 --> n2x140
+    n2x140 -->|"Não"| n2x104
+    n2x140 -->|"Sim"| n2x134
+    n2x134 --> n2x143
+    n2x143 --> n2x146

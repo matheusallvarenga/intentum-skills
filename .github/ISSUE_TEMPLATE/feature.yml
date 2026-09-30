@@ -1,0 +1,16 @@
+name: Melhoria ou novo recurso
+description: Proponha uma mudança com finalidade e limites claros.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema precisa resolver?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta, público e agentes envolvidos
+      description: Distinga capacidade desejada de compatibilidade já testada.
+    validations:
+      required: true
