@@ -8,7 +8,7 @@ O objetivo do catálogo é atender os agentes usados pela INTENTUM sem confundir
 | ChatGPT | Não testado | Orientação textual possível se o ambiente fornecer acesso apropriado; não presumir acesso ao Mac |
 | Claude | Não testado | Verificar mecanismo de skills, ferramentas e permissões da instalação escolhida |
 | Claude Code | Descoberta, origem e invocação verificadas; respostas sintéticas revisadas em Opus 5.5 | Verificação manual limitada à carga e às respostas; limpeza E2E não testada |
-| Grok Build | Descoberta, origem e invocação nativas da 1.1.2 verificadas; uma resposta sem acesso ao Mac alvo | Verificação manual limitada à carga e à resposta; MAC-06 parcial anterior permanece; sem limpeza E2E |
+| Grok Build | Descoberta, origem e invocação nativas da 1.1.2 verificadas; uma resposta sem acesso ao Mac alvo | Verificação manual limitada à carga e à resposta; MAC-06 tratado em reteste textual separado da 1.1.3, com ressalva de precisão; sem limpeza E2E |
 | Grok Bot | Não testado | Confirmar runtime, ferramentas e identidade da instalação |
 | Hermes | Não testado | Confirmar carregamento de skills, perfil e ferramentas autorizadas |
 

@@ -1,6 +1,6 @@
 # Revisão integral dos artefatos
 
-Data: 30/09/2026 · pacote local 1.1.2 · publicação ainda não realizada.
+Data: 30/09/2026 · pacote local 1.1.3 · publicação ainda não realizada.
 
 [Voltar ao início](../README.md)
 
@@ -52,3 +52,7 @@ Os ensaios do catálogo verificaram descoberta, origem e invocação no Claude C
 ## Revisão 1.1.2 — licença aprovada
 
 Apache-2.0 adotada por decisão do mantenedor, com titularidade declarada de Matheus Allvarenga. LICENSE e NOTICE acompanham o pacote. O corpo operacional é idêntico ao da 1.1.1; a mudança de metadados/documentação não constitui novo ensaio comportamental. Publicação e acabamento FigJam permanecem etapas separadas.
+
+## Revisão 1.1.3 — revalidação de cópia
+
+Explicita checagem atual antes de qualquer escrita de backup e verificação compatível com o formato confirmado, sem ampliar autorização. Os cenários MAC-15/16/17/18 complementam os 14 originais; continuam especificações, não resultados executados. Nove casos textuais foram avaliados em duas revisões: sete atenderam na primeira, dois ficaram parciais; após ajuste real, MAC-06/15/17 atenderam aos critérios da correção no corpo final. A resposta final MAC-06 chamou de ausente um volume não informado, ressalva mantida no [relatório do catálogo](../../../docs/reviews/mac06-2026-09-30.md). Não houve carga nativa da 1.1.3 nem limpeza E2E.

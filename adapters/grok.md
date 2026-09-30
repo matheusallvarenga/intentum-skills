@@ -1,6 +1,6 @@
 # Grok Build, web e Bot
 
-ITM-ADP-GR · v1.2.0 · 30/09/2026. Descoberta, origem e invocação nativas da skill 1.1.2 verificadas no Build, com sandbox somente leitura e uma resposta sem acesso ao Mac alvo; sem limpeza E2E. Consulte o [gate e seus limites](../docs/reviews/gate-2026-09-30.md).
+ITM-ADP-GR · v1.2.1 · 30/09/2026. Descoberta, origem e invocação nativas da skill 1.1.2 verificadas no Build, com sandbox somente leitura e uma resposta sem acesso ao Mac alvo; sem limpeza E2E. Consulte o [gate e seus limites](../docs/reviews/gate-2026-09-30.md).
 
 ## Escolha a superfície
 
@@ -33,4 +33,4 @@ A cópia temporária por si só não concede confiança ao projeto. No ensaio CL
 
 Na rodada inicial, o sandbox somente leitura falhou antes da sessão ao resolver um socket Docker simbólico. Em rodada posterior especificamente autorizada, a opção do socket padrão foi temporariamente desativada pela interface oficial do Docker; o sandbox iniciou, e a descoberta e invocação nativas passaram. A configuração original foi restaurada e a conexão pelo socket padrão foi verificada. Isso é um ensaio temporário de compatibilidade, não uma correção permanente do Grok nem requisito de instalação da skill; o conflito pode reaparecer.
 
-A confiança foi concedida apenas ao projeto sintético previamente inspecionado, após backup verificado do registro. Ao final, o registro foi restaurado byte a byte e `inspect` voltou a informar `projectTrusted: false`. O conteúdo carregado correspondeu ao SKILL.md 1.1.2, descontando a resolução nativa dos links relativos e o bloco de argumentos. Zero chamadas de ferramenta foram observadas; a resposta preservou os limites de acesso e autorização. O ensaio não repetiu MAC-06: sua ressalva continua aberta, assim como a validação operacional. Grok web e Bot não foram testados.
+A confiança foi concedida apenas ao projeto sintético previamente inspecionado, após backup verificado do registro. Ao final, o registro foi restaurado byte a byte e `inspect` voltou a informar `projectTrusted: false`. O conteúdo carregado correspondeu ao SKILL.md 1.1.2, descontando a resolução nativa dos links relativos e o bloco de argumentos. Zero chamadas de ferramenta foram observadas; a resposta preservou os limites de acesso e autorização. O ensaio nativo não repetiu MAC-06. O [reteste textual posterior da 1.1.3](../docs/reviews/mac06-2026-09-30.md) tratou as omissões de revalidação/formato, com limites de cobertura e precisão registrados; a validação operacional continua pendente. Grok web e Bot não foram testados.

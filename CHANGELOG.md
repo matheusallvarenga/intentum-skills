@@ -1,5 +1,11 @@
 # Changelog do repositório
 
+## Correção MAC-06 — 2026-09-30 — preparação local
+
+- Skill 1.1.3 explicita revalidação antes da cópia e validação compatível com o formato confirmado.
+- Quatro variações adicionais; nove casos textuais em duas revisões (12 respostas). MAC-06/15/17 retestados após correção; limites e ressalva de precisão preservados.
+- Estrutura e 27 testes do validador aprovados na cópia limpa; [evidência e limites](docs/reviews/mac06-2026-09-30.md).
+
 ## Evidência nativa do Grok — 2026-09-30 — preparação local
 
 - Catálogo e matriz atualizados para verificação manual de descoberta, origem e invocação da skill 1.1.2 no Grok Build, com uma resposta sem acesso ao Mac alvo.

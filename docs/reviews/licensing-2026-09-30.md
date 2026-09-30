@@ -1,6 +1,6 @@
 # Decisão de licença e confiança temporária
 
-ITM-LIC-001 · versão 1.1.0 · 30/09/2026 · pacote 1.1.2.
+ITM-LIC-001 · versão 1.1.1 · 30/09/2026 · pacote 1.1.2.
 
 ## Decisão do mantenedor
 
@@ -38,4 +38,4 @@ Na cópia limpa candidata, os 27 testes, a validação estrutural e `--publicati
 
 Após autorização específica para alteração temporária do socket padrão Docker, o sandbox somente leitura iniciou com sucesso. O projeto sintético foi inspecionado, o registro de confiança recebeu backup verificado, e a confiança foi concedida somente a esse projeto para descoberta e invocação da skill 1.1.2. Ao final, o registro original foi restaurado byte a byte e a consulta nativa confirmou projeto não confiável. A opção Docker foi reativada e a conexão pelo socket padrão original foi verificada.
 
-O [ensaio nativo posterior](gate-2026-09-30.md#ensaio-nativo-posterior-do-grok--pacote-112) detalha evidência, modelo, escopo e limites. MAC-06 não foi repetido; sua ressalva permanece. Nenhuma confiança permanente, mudança de credencial ou publicação foi realizada por essa etapa.
+O [ensaio nativo posterior](gate-2026-09-30.md#ensaio-nativo-posterior-do-grok--pacote-112) detalha evidência, modelo, escopo e limites. MAC-06 não foi repetido naquela etapa; o tratamento posterior das omissões está em [ITM-GATE-002](mac06-2026-09-30.md). Nenhuma confiança permanente, mudança de credencial ou publicação foi realizada por essa etapa.

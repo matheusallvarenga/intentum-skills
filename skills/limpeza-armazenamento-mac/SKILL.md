@@ -2,7 +2,7 @@
 name: limpeza-armazenamento-mac
 license: Apache-2.0
 metadata:
-  version: "1.1.2"
+  version: "1.1.3"
   author: "Matheus Allvarenga — INTENTUM"
   short-description: "Diagnóstico do Mac e limpeza por lotes autorizados"
 description: Diagnostica armazenamento do Mac e guia decisões com perguntas curtas e opções recomendadas, investigando fatos antes de perguntar. Revisa arquivos grandes e backups e prepara limpeza segura com aprovação por lote, cópias verificadas e medição antes/depois. Use para disco cheio, revisão de Library e liberação de espaço no macOS.
@@ -87,10 +87,14 @@ Não inferir duplicidade por nome ou idade. Compare conteúdo/metadados adequado
 
 Apresente tabela curta com: caminho, tamanho, ação proposta, ganho estimado, risco, evidência do backup e reversão. Não conte diretório e seus filhos duas vezes. Diferencie ganho estimado de ganho medido; mover para a Lixeira ou para outra pasta do mesmo volume não libera espaço por si só.
 
+Antes de criar, copiar, extrair ou enviar um backup, inclusive ao retomar uma ação já autorizada, confira e registre evidências atuais de: máquina/conexão e volumes corretos; caminhos e conteúdo do lote ainda cobertos pela autorização; destino montado e resolvido sem redirecionamento inesperado; capacidade suficiente; permissões e ausência de sobrescrita não autorizada. Faça essa revalidação antes da primeira escrita. Uma anotação anterior como “capacidade verificada” ou “escopo inalterado” não substitui a checagem atual. Se faltar acesso ou uma condição falhar, suspenda a escrita e informe a pendência; não declare cópia executada. Se tudo permanecer válido, prossiga sem pedir novamente a mesma autorização.
+
+Escolha a verificação pelo tipo real da operação e pelo formato confirmado: numa cópia comum de arquivos ou diretórios, compare inventário, tamanhos e conteúdo/metadados relevantes entre origem e destino; use hashes em arquivos locais quando adequado. Inventário, tamanho e metadados sozinhos não comprovam igualdade de conteúdo: compare também os bytes ou hashes dos arquivos locais cobertos pela verificação e informe qualquer cobertura parcial. Para um arquivo compactado, use a ferramenta compatível com seu formato; `tar -tzf` aplica-se ao backup tar.gz confirmado, não a diretórios, ZIP ou formato desconhecido. Ao propor essa listagem, explicite que ela não comprova recuperação; valide restauração representativa quando necessária, em destino autorizado e sem sobrescrever originais. Se o formato não estiver estabelecido, identifique-o antes de prescrever o comando, sem transformar uma autorização de cópia em autorização de compactação. Conferir a cópia não autoriza remover a origem.
+
 Antes de operações destrutivas:
 
 1. Mostre lista exata do lote com tamanhos e destaque arquivos criados há menos de sete dias; criação desconhecida exige cautela equivalente.
-2. Identifique uma cópia existente ou apresente a criação de backup `tar.gz`, com conteúdo, destino, capacidade, impacto e duração estimada. Obtenha autorização para as novas escritas ou transferências antes de fazê-las. Prepare a cópia autorizada e valide com `tar -tzf`, conforme a política local; mantenha o backup fora do lote e da Lixeira. Um arquivo pré-existente pode atender somente se o conteúdo, a atualidade e a integridade cobrirem o lote. Listar o arquivo não comprova recuperação: extraia e confira itens representativos quando necessário, com autorização para o destino da extração e sem sobrescrever originais.
+2. Identifique uma cópia existente ou apresente a criação de backup `tar.gz`, com conteúdo, destino, capacidade, impacto e duração estimada. Obtenha autorização para as novas escritas ou transferências antes de fazê-las. Quando o backup autorizado for tar.gz, valide com `tar -tzf`, conforme a política local; mantenha o backup fora do lote e da Lixeira. Um arquivo pré-existente pode atender somente se o conteúdo, a atualidade e a integridade cobrirem o lote. Listar o arquivo não comprova recuperação: extraia e confira itens representativos quando necessário, com autorização para o destino da extração e sem sobrescrever originais.
 3. Se o disco estiver apertado, proponha destino externo com capacidade verificada. Não duplique arquivos grandes no volume quase cheio nem contorne a exigência de backup; pare a etapa destrutiva se não houver cópia segura.
 4. Para transferência ao Drive, confirme conta e pasta escolhidas. `99-backups` é precedente histórico, não destino automaticamente autorizado. Upload precisa estar no escopo aprovado. Não exponha nem envie credenciais sem autorização específica.
 5. Diferencie: upload iniciado, progresso, conclusão informada pelo serviço, arquivo remoto conferido e recuperação validada. Antes de remover a origem, confira arquivo remoto, tamanho, versão e integridade por checksum disponível ou recuperação e comparação. Badge de conclusão sozinho não valida o conteúdo.

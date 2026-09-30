@@ -6,7 +6,7 @@
       "slug": "limpeza-armazenamento-mac",
       "kind": "skill",
       "path": "skills/limpeza-armazenamento-mac",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "Diagnóstico do armazenamento do Mac e limpeza guiada por evidências e autorizações.",
       "license": "Apache-2.0",
       "compatibility": {
@@ -28,7 +28,7 @@
         },
         "grok": {
           "status": "manual-verified",
-          "evidence": "CLI 1.0.44/grok-4.7-build: descoberta, origem e invocação nativas da 1.1.2 verificadas com sandbox read-only e uma resposta sem acesso ao Mac alvo; zero chamadas de ferramenta. Confiança revogada e Docker restaurado. MAC-06 parcial anterior permanece; sem limpeza E2E. Ver docs/reviews/gate-2026-09-30.md."
+          "evidence": "CLI 1.0.44/grok-4.7-build: carga nativa da 1.1.2 e uma resposta sem acesso ao Mac verificadas; confiança revogada. Na 1.1.3, nove casos textuais em duas revisões; MAC-06/15/17 retestados no corpo final, sem ferramentas, com ressalva de precisão no MAC-06. Não comprova carga nativa 1.1.3 nem limpeza E2E. Ver docs/reviews/gate-2026-09-30.md e docs/reviews/mac06-2026-09-30.md."
         },
         "grok-bot": {
           "status": "not-tested",

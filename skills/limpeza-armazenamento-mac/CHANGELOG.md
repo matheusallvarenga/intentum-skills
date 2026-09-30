@@ -2,6 +2,13 @@
 
 Versões abaixo identificam artefatos locais; não implicam tags ou releases publicadas.
 
+## 1.1.3 — 2026-09-30 — revalidação de cópia e formato
+
+- Explicita verificações atuais antes de qualquer escrita de backup, inclusive retomadas já autorizadas, sem reconfirmação cosmética.
+- Distingue validação de cópia comum e arquivo compactado; tar -tzf somente para tar.gz confirmado.
+- Acrescenta quatro variações sintéticas de formato e destino; resultados de execução registrados separadamente.
+- Não amplia permissões nem implica limpeza E2E; diagramas mantêm versões independentes.
+
 ## 1.1.2 — 2026-09-30 — licença aprovada
 
 - Apache-2.0 adotada com titularidade declarada de Matheus Allvarenga.
