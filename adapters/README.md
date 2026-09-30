@@ -20,4 +20,8 @@ Documente: host/versão, localização de instalação, como carrega instruçõe
 
 Use um PR por adaptação. Atualize o catálogo somente com o nível realmente observado: `not-tested`, `structural-only`, `manual-verified` ou `automated-verified`, descrevendo exatamente o que foi verificado e em qual ambiente.
 
+## Revisão de adequação
+
+A [revisão cruzada Grok, Claude Code e Codex](../docs/reviews/cross-agent-2026-09-30.md) registra achados, diferenças documentadas e melhorias propostas. Parecer documental não altera os estados de compatibilidade acima.
+
 [Voltar](../README.md)

@@ -1,5 +1,11 @@
 # Changelog do repositório
 
+## Revisão cruzada — 2026-09-30 — preparação local
+
+- Pareceres Grok 4.7 e Claude Opus 4.5 consolidados com conferência independente do Codex.
+- Falsos positivos e limitações de runtime explicitados; tentativa Opus 5.5 recusada pelo serviço.
+- Propostas de adaptação, autoria e testes documentadas; nenhum status de compatibilidade promovido.
+
 ## Comunicação INTENTUM — 2026-09-30 — preparação local
 
 - Pacote limpeza-armazenamento-mac atualizado para 1.0.1 por revisão editorial.
