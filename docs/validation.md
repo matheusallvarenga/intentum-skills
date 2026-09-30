@@ -1,6 +1,6 @@
 # Validação do catálogo
 
-Identificador: ITM-VAL-001 · versão 1.0.0 · 30/09/2026.
+Identificador: ITM-VAL-001 · versão 1.1.0 · 30/09/2026.
 
 O validador usa Python 3.9+ e biblioteca padrão. Ele lê o catálogo e documentos; não executa skills, não chama modelos e não realiza limpeza.
 
@@ -11,7 +11,7 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate.py
 ```
 
-O workflow de CI executa esses dois comandos. A licença `PENDING` é aceita no desenvolvimento. Os testes usam diretórios temporários e dados sintéticos, incluindo casos válidos, tipos incorretos, arquivos ausentes, versões divergentes, links inválidos, caminhos externos, links simbólicos e licença pendente. A remoção automática se limita aos diretórios temporários criados pelo próprio teste.
+O workflow de CI executa esses dois comandos. A licença `PENDING` é aceita no desenvolvimento. Os 27 testes usam diretórios temporários e dados sintéticos, incluindo casos válidos, tipos incorretos, arquivos ausentes, versões divergentes, links inválidos ou com capitalização incorreta, caminhos externos, links simbólicos, privacidade e licença pendente. As asserções de rejeição conferem a mensagem pertinente, não apenas a presença de algum erro. A remoção automática se limita aos diretórios temporários criados pelo próprio teste.
 
 ## Verificação adicional para publicação
 
@@ -29,14 +29,14 @@ A verificação não valida identificadores/expressões SPDX, titularidade, comp
 - Pasta exatamente `skills/<slug>` ou `plugins/<slug>`, sem caminhos absolutos, aliases por `..` ou links simbólicos. Links simbólicos são recusados mesmo quando apontam para dentro do catálogo.
 - `README.md` e `VERSION` em cada recurso; `SKILL.md` adicional para skills. Isso é convenção deste catálogo, não requisito universal dos hosts.
 - Versão `MAJOR.MINOR.PATCH` consistente entre catálogo, `VERSION` e `metadata.version`. Pré-releases ainda não são aceitas.
-- Nome e descrição no frontmatter, estados conhecidos de compatibilidade e evidências declaradas.
-- Links locais Markdown inline existentes e contidos no repositório; padrões conhecidos de caminhos pessoais e arquivos operacionais privados.
+- Nome e descrição no frontmatter, estados conhecidos de compatibilidade e evidências declaradas. Conforme a [especificação Agent Skills](https://agentskills.io/specification), nome com até 64 caracteres, descrição com até 1.024 e campo opcional `compatibility` com até 500; não há política adicional de palavras reservadas neste catálogo.
+- Links locais Markdown inline existentes, com capitalização exata em cada componente e contidos no repositório; padrões conhecidos de caminhos pessoais e arquivos operacionais privados.
 
 Plugins ainda não possuem contrato de manifesto executável neste catálogo; esta verificação exige apenas a estrutura documental. Cada futuro plugin precisa de verificação própria do host.
 
 ## Frontmatter: subconjunto deliberado de YAML
 
-A biblioteca padrão do Python não contém parser YAML. Para manter a instalação simples, o validador aceita apenas um subconjunto explícito: mapeamento de campos na raiz, um mapeamento `metadata` com dois espaços de indentação e escalares em uma linha. Aceita texto simples, strings entre aspas simples e strings entre aspas duplas compatíveis com JSON. Chaves repetidas, blocos multilinha, listas, aliases, tags e sintaxes não suportadas são recusados.
+A biblioteca padrão do Python não contém parser YAML. Para manter a instalação simples, o validador aceita apenas um subconjunto explícito: mapeamento de campos na raiz, um mapeamento `metadata` com dois espaços de indentação e strings em uma linha. Aceita texto simples inequívoco, strings entre aspas simples com escape duplicado e strings entre aspas duplas compatíveis com JSON. Chaves repetidas, blocos multilinha, listas, aliases, tags, indicadores inválidos sem aspas e sintaxes não suportadas são recusados. Escalares que parecem números, datas, booleanos ou nulos devem estar entre aspas, inclusive dentro de `metadata`; o contrato exige strings, sem conversão implícita de tipos.
 
 Isso **não é validação completa de YAML**, nem tenta aceitar todo frontmatter válido para todos os agentes. Para a convenção deste catálogo, mantenha `description` em uma linha e versões entre aspas. Quando houver necessidade real de formatos adicionais, adote um parser seguro como dependência explícita, com versão e testes, em vez de ampliar expressões regulares indefinidamente.
 
@@ -44,6 +44,12 @@ Quando disponível no ambiente de autoria, execute também `quick_validate.py` d
 
 ## Limites da evidência
 
-O scanner Markdown não é um parser CommonMark completo: ignora blocos cercados por três crases, anchors e URLs remotas; não verifica imagens HTML, links por referência ou disponibilidade de FigJam. A busca de caminhos privados é heurística, não detector completo de segredos. A recusa de symlinks pressupõe checkout estável; não é sandbox para conteúdo alterado simultaneamente por adversário.
+O scanner cobre textos `.md`, `.mmd`, `.json`, `.yaml`, `.yml`, `.py`, `.txt`, `.sh`, `.toml`, `.csv`, arquivos sem extensão e `.env.example`. Python e testes não têm exceção: as referências privadas sintéticas usadas nos testes são montadas em partes somente durante a execução. Caminhos pessoais reconhecidos são recusados mesmo sem uma barra final; instruções genéricas como `~/.agents/skills` continuam permitidas. `.env.example` pode existir, mas seu conteúdo também é inspecionado. Arquivos `.env*` restantes, `.deletion_log`, `.log`, `.jsonl`, `.zip`, `.tar.gz`, `.pem` e `.key` são recusados no catálogo documental atual, mesmo com conteúdo sintético; se um recurso futuro precisar distribuí-los legitimamente, revise explicitamente esse contrato com testes e proveniência.
+
+A busca de caminhos privados é uma heurística textual, não detector completo de segredos: não interpreta código, escapes arbitrários, conteúdo binário ou todos os formatos de nome de usuário. Extensões fora da lista não têm conteúdo inspecionado. Não presuma que passar significa ausência de dados privados; revisão humana e inspeção do diff continuam necessárias.
+
+O comando inspeciona a **árvore de trabalho**, incluindo arquivos ignorados pelo Git, não o índice/stage nem apenas arquivos que serão publicados. `.git`, `__pycache__` e `.DS_Store` são exclusões operacionais explícitas; outros diretórios de estado não são excluídos automaticamente. Assim, logs privados gerados localmente podem produzir uma falha legítima mesmo quando não estão no commit. Para avaliar o artefato versionado, execute também sobre um checkout/exportação limpo do commit pretendido e registre esse escopo; isso não altera nem concede aprovação ao conteúdo da árvore original.
+
+O scanner Markdown não é um parser CommonMark completo: ignora blocos cercados por três crases, anchors e URLs remotas; não verifica imagens HTML, links por referência ou disponibilidade de FigJam. A recusa de symlinks pressupõe checkout estável; não é sandbox para conteúdo alterado simultaneamente por adversário.
 
 O resultado estrutural não comprova descoberta, invocação, modelo efetivo, segurança comportamental ou execução em um Mac. Esses ensaios devem ser registrados por host com dados sintéticos antes de promover compatibilidade. Consulte a [revisão cruzada](reviews/cross-agent-2026-09-30.md) para os cenários e a distinção entre parecer e execução.

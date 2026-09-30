@@ -11,6 +11,41 @@ from urllib.parse import unquote
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 VERSION = r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)"
 STATUSES = {"not-tested", "structural-only", "manual-verified", "automated-verified"}
+TEXT_SUFFIXES = {".md", ".mmd", ".json", ".yaml", ".yml", ".py", ".txt", ".sh", ".toml", ".csv"}
+OPERATIONAL_SUFFIXES = (".log", ".jsonl", ".zip", ".tar.gz", ".pem", ".key")
+PRIVATE_REFERENCE = re.compile(r"/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*(?=/|\s|$|[\"'`)\]])|events\.jsonl")
+
+
+def exact_case_exists(path):
+    """Check directory entry spelling even on case-insensitive filesystems."""
+    current = Path(path.anchor)
+    try:
+        for part in path.parts[1:]:
+            if part == "..":
+                current = current.parent
+                continue
+            if part not in {entry.name for entry in current.iterdir()}:
+                return False
+            current = current / part
+        return current.exists()
+    except OSError:
+        return False
+
+
+def plain_string(value):
+    """Restrict plain scalars to unambiguous text, not YAML implicit types."""
+    if not value or value[0] in "@`%#?:,-" or value.endswith(":"):
+        return False
+    if re.search(r"[\[\]{}&*!|>\"']|: |\s#", value):
+        return False
+    if value.lower() in {"null", "true", "false", "yes", "no", "on", "off", "~", ".nan", ".inf", "+.inf", "-.inf"}:
+        return False
+    # Numeric and date-like values must be quoted; versions such as 1.1.0 remain text.
+    if re.fullmatch(r"[+-]?(?:\d[\d_]*(?:\.[\d_]*)?|\.[\d_]+)(?:[eE][+-]?\d+)?", value):
+        return False
+    if re.match(r"^[+-]?0[xob][0-9a-fA-F_]+$|^\d{4}-\d\d-\d\d(?:$|[Tt ])|^\d+(?::\d+)+(?:\.\d+)?$", value):
+        return False
+    return True
 
 
 def nonempty(value):
@@ -74,14 +109,15 @@ def frontmatter(text, errors, slug):
             errors.append(f"Duplicate frontmatter key: {slug}/{key}")
             continue
         if isinstance(value, str):
+            value = value.rstrip()
             if value.startswith('"'):
                 try:
                     value = json.loads(value)
                 except ValueError:
                     value = None
             elif value.startswith("'"):
-                value = value[1:-1].replace("''", "'") if value.endswith("'") else None
-            elif not value or re.search(r"[\[\]{}&*!|>\"']|: |\s#", value) or value in {"null", "true", "false", "~"}:
+                value = value[1:-1].replace("''", "'") if re.fullmatch(r"'(?:[^']|'')*'", value) else None
+            elif not plain_string(value):
                 value = None
         if not isinstance(value, dict) and not nonempty(value):
             errors.append(f"Unsupported or empty frontmatter scalar: {slug}/{key}")
@@ -157,8 +193,14 @@ def validate(root, publication=False):
             header = frontmatter(contents["SKILL.md"], errors, slug)
             if header.get("name") != slug:
                 errors.append(f"Skill name mismatch: {slug}")
+            if len(slug) > 64:
+                errors.append(f"Skill name exceeds 64 characters: {slug}")
             if not nonempty(header.get("description")):
                 errors.append(f"Missing skill description: {slug}")
+            elif len(header["description"]) > 1024:
+                errors.append(f"Skill description exceeds 1024 characters: {slug}")
+            if "compatibility" in header and (not nonempty(header["compatibility"]) or len(header["compatibility"]) > 500):
+                errors.append(f"Skill compatibility must be text of 1-500 characters: {slug}")
             metadata = header.get("metadata")
             if not isinstance(metadata, dict) or metadata.get("version") != version:
                 errors.append(f"Metadata version mismatch: {slug}")
@@ -185,14 +227,15 @@ def validate(root, publication=False):
             continue
         if not file.is_file():
             continue
-        if (file.name.startswith(".env") and file.name != ".env.example") or file.name == ".deletion_log":
+        if (file.name.startswith(".env") and file.name != ".env.example") or file.name == ".deletion_log" or file.name.lower().endswith(OPERATIONAL_SUFFIXES):
             errors.append(f"Private operational file: {relative}")
-        if file.suffix not in (".md", ".mmd", ".json", ".yaml", ".yml", ".py"):
+            continue
+        if file.suffix.lower() not in TEXT_SUFFIXES and file.suffix and file.name != ".env.example":
             continue
         text = read_text(root, file, errors)
         if text is None:
             continue
-        if file.suffix != ".py" and re.search(r"/Users/[^/\s]+/|/home/[^/\s]+/|events\.jsonl", text):
+        if PRIVATE_REFERENCE.search(text):
             errors.append(f"Private path or recording reference: {relative}")
         if file.suffix == ".md":
             prose = re.sub(r"```.*?```", "", text, flags=re.S)
@@ -203,7 +246,7 @@ def validate(root, publication=False):
                 path = file.parent / target
                 if target and (Path(target).is_absolute() or not safe_path(root, path)):
                     errors.append(f"Unsafe local link: {relative} -> {link}")
-                elif target and not path.exists():
+                elif target and not exact_case_exists(path):
                     errors.append(f"Broken local link: {relative} -> {link}")
     return errors
 

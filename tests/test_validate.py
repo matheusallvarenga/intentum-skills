@@ -51,23 +51,26 @@ class CatalogValidationTests(unittest.TestCase):
         self.assert_rejected("Missing license", publication=True)
 
     def test_catalog_shapes_fail_without_crashing(self):
-        for value in ([], None, 3, {"schema_version": True, "resources": []}, {"resources": 1}, {"resources": [None]}):
+        cases = [(value, "Catalog must be an object") for value in ([], None, 3)]
+        cases += [({"schema_version": True, "resources": []}, "Unsupported catalog schema_version"), ({"resources": 1}, "resources must be a list"), ({"resources": [None]}, "Resource must be an object")]
+        for value, expected in cases:
             with self.subTest(value=value):
                 self.catalog = value
                 self.write_catalog()
-                self.assertTrue(MODULE.validate(self.root))
+                self.assert_rejected(expected)
 
     def test_invalid_json(self):
         (self.root / "catalog.json").write_text("{")
         self.assert_rejected("Invalid catalog JSON")
 
     def test_wrong_field_types(self):
-        for field in ("slug", "kind", "path", "version", "description", "license", "compatibility"):
+        messages = {"slug": "Invalid resource slug", "kind": "Invalid resource kind", "path": "outside expected scope", "version": "Invalid version", "description": "Missing description", "license": "Missing license", "compatibility": "Missing compatibility evidence"}
+        for field, expected in messages.items():
             with self.subTest(field=field):
                 old = self.entry[field]
                 self.entry[field] = []
                 self.write_catalog()
-                self.assertTrue(MODULE.validate(self.root))
+                self.assert_rejected(expected)
                 self.entry[field] = old
 
     def test_compatibility_types_and_empty_evidence(self):
@@ -137,8 +140,87 @@ class CatalogValidationTests(unittest.TestCase):
         self.assert_rejected("UnicodeDecodeError")
 
     def test_private_operational_files(self):
-        (self.root / ".env").write_text("SYNTHETIC_FIXTURE=1")
-        self.assert_rejected("Private operational file")
+        for name in (".env", ".env.local", ".deletion_log", "capture.log", "capture." + "jsonl", "backup.zip", "backup.tar.gz", "cert.pem", "private.key", "BACKUP.ZIP"):
+            with self.subTest(name=name):
+                file = self.root / name
+                file.write_text("SYNTHETIC_FIXTURE=1")
+                self.assert_rejected(f"Private operational file: {name}")
+                file.unlink()
+
+    def test_private_references_in_all_supported_text_types(self):
+        # Build synthetic references at runtime: no scanner exemption for tests.
+        references = ["/" + "Users/example", "/" + "Users/example/file", "/" + "home/example", "events" + ".jsonl"]
+        for suffix in (".md", ".mmd", ".json", ".yaml", ".yml", ".py", ".txt", ".sh", ".toml", ".csv", ""):
+            for reference in references:
+                with self.subTest(suffix=suffix, reference=reference):
+                    file = self.root / ("fixture" + suffix)
+                    file.write_text(reference)
+                    self.assert_rejected(f"Private path or recording reference: {file.name}")
+                    file.unlink()
+
+    def test_env_example_is_scanned_but_generic_install_paths_allowed(self):
+        file = self.root / ".env.example"
+        file.write_text("EXAMPLE=placeholder\n# Install ~/.agents/skills or ~/projects\n")
+        self.assertEqual(MODULE.validate(self.root), [])
+        file.write_text("# " + "/" + "Users/example")
+        self.assert_rejected("Private path or recording reference: .env.example")
+
+    def test_plain_frontmatter_invalid_indicators_and_types(self):
+        path = self.skill / "SKILL.md"
+        original = path.read_text()
+        for value in ("@bad", "`bad", "%bad", "- bad", "? bad", "bad:", "123", "1.5", "1e3", "True", "FALSE ", "yes", "NULL", "0x10", ".Inf", "2026-09-30", "12:30", "'bad'quote'"):
+            with self.subTest(value=value):
+                path.write_text(original.replace("description: Synthetic skill", "description: " + value))
+                self.assert_rejected("Unsupported or empty frontmatter scalar: example/description")
+
+    def test_metadata_requires_string_scalars(self):
+        path = self.skill / "SKILL.md"
+        path.write_text(path.read_text().replace('  version: "1.0.0"', '  version: "1.0.0"\n  author: 123'))
+        self.assert_rejected("Unsupported or empty frontmatter scalar: example/author")
+
+    def test_quoted_strings_keep_valid_indicator_and_type_text(self):
+        path = self.skill / "SKILL.md"
+        original = path.read_text()
+        for value in ('"123"', "'True'", '"@text"', "'it''s text'"):
+            path.write_text(original.replace("description: Synthetic skill", "description: " + value))
+            self.assertEqual(MODULE.validate(self.root), [])
+
+    def test_local_links_require_exact_filename_and_directory_case(self):
+        (self.skill / "Docs").mkdir()
+        (self.skill / "Docs/Guide.md").write_text("Synthetic")
+        readme = self.skill / "README.md"
+        for link in ("skill.md", "docs/Guide.md", "Docs/guide.md", "Docs/%67uide.md"):
+            readme.write_text(f"[wrong]({link})")
+            self.assert_rejected(f"Broken local link: skills/example/README.md -> {link}")
+        readme.write_text("[correct](Docs/Guide.md) [parent](Docs/../SKILL.md)")
+        self.assertEqual(MODULE.validate(self.root), [])
+
+    def test_frontmatter_specification_length_limits(self):
+        path = self.skill / "SKILL.md"
+        original = path.read_text()
+        for value, limit, message in (("description", 1024, "Skill description exceeds 1024"), ("compatibility", 500, "Skill compatibility must be text of 1-500")):
+            valid = original.replace("description: Synthetic skill", "description: " + "x" * limit) if value == "description" else original.replace("\n---\n#", "\ncompatibility: " + "x" * limit + "\n---\n#")
+            path.write_text(valid)
+            self.assertEqual(MODULE.validate(self.root), [])
+            path.write_text(valid.replace("x" * limit, "x" * (limit + 1)))
+            self.assert_rejected(message)
+
+    def test_skill_name_length_limit(self):
+        for length in (64, 65):
+            slug = "s" * length
+            target = self.root / "skills" / slug
+            self.skill.rename(target)
+            self.skill = target
+            self.entry.update(slug=slug, path="skills/" + slug)
+            self.write_catalog()
+            path = self.skill / "SKILL.md"
+            text = path.read_text()
+            text = MODULE.re.sub(r"name: .*", "name: " + slug, text)
+            path.write_text(text)
+            if length == 64:
+                self.assertEqual(MODULE.validate(self.root), [])
+            else:
+                self.assert_rejected("Skill name exceeds 64 characters")
 
     def test_uncatalogued_skill(self):
         other = self.root / "skills/other"
