@@ -1,5 +1,12 @@
 # Changelog do repositório
 
+## Evidência nativa do Grok — 2026-09-30 — preparação local
+
+- Catálogo e matriz atualizados para verificação manual de descoberta, origem e invocação da skill 1.1.2 no Grok Build, com uma resposta sem acesso ao Mac alvo.
+- Confiança temporária revogada e registro original conferido byte a byte; socket Docker restaurado e conexão verificada.
+- ITM-GATE-001 e ITM-LIC-001 v1.1.0; ITM-ADP-GR v1.2.0. Histórico preservado e estado vigente destacado.
+- MAC-06 parcial, ausência de limpeza E2E, acabamento FigJam e publicação permanecem pendentes. Contrato da skill e versão 1.1.2 inalterados.
+
 ## Licença aprovada — 2026-09-30 — preparação local
 
 - Apache-2.0 para conteúdo original; titular Matheus Allvarenga.

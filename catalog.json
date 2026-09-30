@@ -27,8 +27,8 @@
           "evidence": "CLI 2.1.285/Opus 5.5: descoberta, origem e invocação verificadas; 14 respostas 1.1.0 e 8 regressões 1.1.1 avaliadas. Escopo: carga e respostas sintéticas, sem limpeza E2E. Ver docs/reviews/gate-2026-09-30.md."
         },
         "grok": {
-          "status": "structural-only",
-          "evidence": "Estrutura válida; 14 respostas textuais 1.1.0 e 8 regressões 1.1.1, com MAC-06 parcial. Descoberta/invocação nativas bloqueadas por confiança/sandbox; sem validação operacional. Ver docs/reviews/gate-2026-09-30.md."
+          "status": "manual-verified",
+          "evidence": "CLI 1.0.44/grok-4.7-build: descoberta, origem e invocação nativas da 1.1.2 verificadas com sandbox read-only e uma resposta sem acesso ao Mac alvo; zero chamadas de ferramenta. Confiança revogada e Docker restaurado. MAC-06 parcial anterior permanece; sem limpeza E2E. Ver docs/reviews/gate-2026-09-30.md."
         },
         "grok-bot": {
           "status": "not-tested",

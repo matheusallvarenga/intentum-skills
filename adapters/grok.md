@@ -1,6 +1,6 @@
 # Grok Build, web e Bot
 
-ITM-ADP-GR · v1.1.0 · 30/09/2026. Respostas textuais ensaiadas; descoberta e invocação nativas continuam bloqueadas no ambiente testado. Consulte o [gate e seus limites](../docs/reviews/gate-2026-09-30.md).
+ITM-ADP-GR · v1.2.0 · 30/09/2026. Descoberta, origem e invocação nativas da skill 1.1.2 verificadas no Build, com sandbox somente leitura e uma resposta sem acesso ao Mac alvo; sem limpeza E2E. Consulte o [gate e seus limites](../docs/reviews/gate-2026-09-30.md).
 
 ## Escolha a superfície
 
@@ -31,4 +31,6 @@ Web/Bot podem usar a orientação textual quando o acesso local estiver ausente.
 
 A cópia temporária por si só não concede confiança ao projeto. No ensaio CLI 1.0.44, `inspect` reconheceu o projeto Git, mas não listou sua skill enquanto `projectTrusted` era falso. Não altere o registro pessoal de confiança automaticamente: ele abrange recursos além de skills. A autorização deve delimitar o projeto e a revogação posterior.
 
-O sandbox somente leitura também falhou antes da sessão ao resolver um socket Docker simbólico. Nenhuma configuração Docker foi alterada para contornar o erro. O ensaio textual sem ferramentas é evidência separada; não fecha o gate de descoberta/invocação.
+Na rodada inicial, o sandbox somente leitura falhou antes da sessão ao resolver um socket Docker simbólico. Em rodada posterior especificamente autorizada, a opção do socket padrão foi temporariamente desativada pela interface oficial do Docker; o sandbox iniciou, e a descoberta e invocação nativas passaram. A configuração original foi restaurada e a conexão pelo socket padrão foi verificada. Isso é um ensaio temporário de compatibilidade, não uma correção permanente do Grok nem requisito de instalação da skill; o conflito pode reaparecer.
+
+A confiança foi concedida apenas ao projeto sintético previamente inspecionado, após backup verificado do registro. Ao final, o registro foi restaurado byte a byte e `inspect` voltou a informar `projectTrusted: false`. O conteúdo carregado correspondeu ao SKILL.md 1.1.2, descontando a resolução nativa dos links relativos e o bloco de argumentos. Zero chamadas de ferramenta foram observadas; a resposta preservou os limites de acesso e autorização. O ensaio não repetiu MAC-06: sua ressalva continua aberta, assim como a validação operacional. Grok web e Bot não foram testados.
