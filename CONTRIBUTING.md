@@ -8,6 +8,10 @@ Use o [guia de comunicação](docs/brand-application.md): contexto, diagnóstico
 
 Inclua instruções, exemplos, versão e limites. Atualize `catalog.json` e rode `python3 scripts/validate.py`. Testes devem usar ambiente isolado e dados sintéticos. Use commits convencionais e PR com problema, mudança, validação e riscos. Não marque todos os agentes como compatíveis com base em um teste em apenas um host.
 
+## Autoria por Grok, Claude ou Codex
+
+Siga o [fluxo de autoria e revisão](docs/authoring.md): autor → testes sintéticos → revisão Codex → decisão humana de publicação. Use o [modelo de evidências](templates/compatibility-evidence.md) e o [guia do host](adapters/README.md). Confirme que AGENTS.md foi carregado e registre o modelo efetivamente usado; uma revisão documental não promove compatibilidade.
+
 ## Reportar
 
 Use [Issues](https://github.com/matheusallvarenga/intentum-skills/issues) e informe unidade/versão, host/versão, esperado, observado e passos anonimizados. Não inclua arquivos pessoais, logs brutos, tokens ou screenshots com dados sensíveis. Para segurança, leia SECURITY.md.
