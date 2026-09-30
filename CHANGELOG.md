@@ -1,5 +1,13 @@
 # Changelog do repositório
 
+## Comunicação INTENTUM — 2026-09-30 — preparação local
+
+- Pacote limpeza-armazenamento-mac atualizado para 1.0.1 por revisão editorial.
+- Apresentação e navegação alinhadas à sequência Clareza → Conhecimento → Atitude.
+- Guia editorial e mapa do ecossistema, com fontes, limites públicos e manutenção.
+- Aplicação contextual dos registros metodológico, didático e prático, preservando terminologia técnica.
+- Nenhuma importação do acervo privado, alteração de licença ou integração automática entre hosts.
+
 ## Bootstrap — 2026-09-30 — preparação local
 
 - Estrutura de catálogo para skills, plugins e adaptação por agente.

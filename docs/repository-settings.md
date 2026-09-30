@@ -21,3 +21,7 @@ A habilitação remota e a publicação são verificadas no relatório de entreg
 ## Operação de configuração realizada
 
 Descrição, oito tópicos e Discussions habilitadas foram confirmados por consulta REST após a alteração. Uma consulta GraphQL intermediária retornou HTTP 401, mas a consulta REST posterior confirmou o estado remoto. Nenhuma mudança de visibilidade, branch protection, licença ou política de merge foi executada.
+
+## Revisão editorial proposta — 30/09/2026
+
+Nova descrição: “Skills e plugins da INTENTUM para transformar intenção em execução com IA, clareza e controle humano.” Esta revisão está apenas documentada localmente; não foi aplicada à configuração remota.

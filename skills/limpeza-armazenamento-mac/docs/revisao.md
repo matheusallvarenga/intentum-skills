@@ -1,6 +1,6 @@
 # Revisão integral dos artefatos
 
-Data: 30/09/2026 · pacote local 1.0.0 · publicação ainda não realizada.
+Data: 30/09/2026 · pacote local 1.0.1 · publicação ainda não realizada.
 
 [Voltar ao início](../README.md)
 

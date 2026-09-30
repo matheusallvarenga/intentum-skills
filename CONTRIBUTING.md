@@ -2,6 +2,8 @@
 
 Leia os princípios do README e a documentação da unidade afetada. Para uma nova skill, proponha o problema, o público e a diferença em relação às existentes antes de adicionar dependências ou cópias de conteúdo.
 
+Use o [guia de comunicação](docs/brand-application.md): contexto, diagnóstico, próximo passo e verificação. Escreva para quem precisa concluir uma tarefa. Explique jargões, preserve os nomes reais dos comandos e mantenha afirmações de compatibilidade vinculadas a evidências.
+
 ## Mudança mínima verificável
 
 Inclua instruções, exemplos, versão e limites. Atualize `catalog.json` e rode `python3 scripts/validate.py`. Testes devem usar ambiente isolado e dados sintéticos. Use commits convencionais e PR com problema, mudança, validação e riscos. Não marque todos os agentes como compatíveis com base em um teste em apenas um host.

@@ -1,16 +1,30 @@
-# INTENTUM Skills
+# INTENTUM™ Skills
 
-**Procedimentos claros para ampliar o trabalho com IA — com contexto, intenção e controle humano.**
+**Intenção clara. Execução orientada. Resultados verificáveis.**
 
-Repositório de Matheus Allvarenga / INTENTUM para skills, plugins e recursos de operação, produtividade e desenvolvimento usados no INTENTUM InfinityOS e em iniciativas profissionais e pessoais.
+Catálogo da INTENTUM™ para transformar objetivos em procedimentos de trabalho com IA. Cada skill reúne instruções reutilizáveis, critérios de decisão e formas de verificar a entrega. O usuário mantém o governo das ações sobre seus dados e sistemas.
 
-A direção do projeto é apoiar Codex, ChatGPT, Claude, Claude Code, Grok, Grok Bot e Hermes. Isso é o escopo do catálogo, **não uma afirmação de compatibilidade já testada com todos eles**.
+Criado e mantido por **Matheus Allvarenga**, o repositório reúne recursos para o INTENTUM InfinityOS e para iniciativas profissionais e pessoais. A estrutura contempla skills, plugins e adaptações por agente; o inventário abaixo mostra o que já está disponível.
+
+A expansão prevista contempla Codex, ChatGPT, Claude, Claude Code, Grok, Grok Bot e Hermes. Consulte a [matriz de compatibilidade](adapters/README.md) para distinguir o que foi verificado do que ainda precisa de adaptação e teste.
+
+## Clareza → Conhecimento → Atitude
+
+A sequência do Método ITM™ orienta a experiência deste catálogo:
+
+| Etapa | O que fazer aqui | Evidência esperada |
+|---|---|---|
+| Clareza | Escolher o objetivo e conferir o escopo da skill | Problema, limites e decisões identificados |
+| Conhecimento | Entender requisitos, riscos e procedimento | Instruções acessíveis e critérios de verificação |
+| Atitude | Executar o próximo passo autorizado e revisar o resultado | Entrega registrada, limites e pendências explícitos |
+
+Essa organização é uma aplicação editorial ao catálogo. Cada procedimento mantém suas próprias verificações de segurança.
 
 ## Comece com uma skill
 
 | Recurso | Finalidade | Estado |
 |---|---|---|
-| [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.0.0; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
+| [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.0.1; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
 
 > Use $limpeza-armazenamento-mac para diagnosticar meu armazenamento. Não mova nem exclua arquivos nesta etapa.
 
@@ -35,6 +49,8 @@ Uma skill instrui o agente; não substitui permissões do host, sandbox ou aprov
 
 - [Compatibilidade por agente](adapters/README.md)
 - [Governança e decisões](docs/governance.md)
+- [Papel no ecossistema INTENTUM](docs/ecosystem.md)
+- [Comunicação e critérios editoriais](docs/brand-application.md)
 - [Contribuir](CONTRIBUTING.md)
 - [Segurança](SECURITY.md)
 - [Changelog](CHANGELOG.md)
@@ -42,7 +58,7 @@ Uma skill instrui o agente; não substitui permissões do host, sandbox ou aprov
 
 ## Apoie o projeto
 
-Se um recurso ajudou você a trabalhar com mais clareza ou segurança, considere dar uma **estrela neste repositório**: [intentum-skills](https://github.com/matheusallvarenga/intentum-skills). Relatos de problemas, melhorias de documentação e exemplos anonimizados também são contribuições valiosas. O uso e o suporte não dependem de estrelas ou avaliações positivas.
+Usou uma skill e conseguiu avançar? Conte o que funcionou e o que precisa melhorar. Você também pode dar uma **estrela no [intentum-skills](https://github.com/matheusallvarenga/intentum-skills)** para ajudar outras pessoas a encontrar o catálogo. O uso e o suporte não dependem de estrelas ou avaliações positivas.
 
 ## Licença
 

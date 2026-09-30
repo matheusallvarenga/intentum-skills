@@ -1,10 +1,12 @@
 # Limpeza de armazenamento do Mac
 
-**Descubra o que ocupa espaço e decida o que fazer, com orientação e controle.**
+**Entenda o que ocupa espaço. Escolha o próximo passo com evidências.**
 
 Skill em português para um agente de IA diagnosticar armazenamento do macOS, revisar arquivos grandes e backups e conduzir uma limpeza por lotes autorizados. O agente investiga os fatos; você responde apenas às decisões relevantes, com opções recomendadas e consequências claras.
 
-**Versão do pacote: 1.0.0 · preparação local para publicação · 30/09/2026.** Não representa uma release já publicada. Autor: Matheus Allvarenga / INTENTUM.
+Na abordagem INTENTUM™, **clareza** significa identificar o que ocupa o disco; **conhecimento**, compreender finalidade, riscos e recuperação; **atitude**, executar somente o lote autorizado e verificar o resultado. Você mantém o controle das decisões durante todo o processo.
+
+**Versão do pacote: 1.0.1 · preparação local para publicação · 30/09/2026.** Não representa uma release já publicada. Autor: Matheus Allvarenga / INTENTUM.
 
 [Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Issues](https://github.com/matheusallvarenga/intentum-skills/issues)
 

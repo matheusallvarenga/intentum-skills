@@ -2,6 +2,12 @@
 
 Versões abaixo identificam artefatos locais; não implicam tags ou releases publicadas.
 
+## 1.0.1 — 2026-09-30 — revisão editorial INTENTUM
+
+- Apresentação alinhada a Clareza → Conhecimento → Atitude.
+- Metadados e catálogo documental atualizados; protocolo operacional preservado.
+- Diagramas mantêm suas versões independentes, sem mudança de fluxo.
+
 ## 1.0.0 — 2026-09-30 — preparação inicial para publicação
 
 - Empacotamento do protocolo guiado desenvolvido na revisão R2.

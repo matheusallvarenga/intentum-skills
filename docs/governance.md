@@ -16,4 +16,6 @@ Políticas de exclusão, persistência, upload, permissões, telemetria e escopo
 
 ## Atendimento e experiência
 
+A [comunicação do catálogo](brand-application.md) aplica a voz INTENTUM ao contexto técnico: diagnosticar antes de recomendar, orientar a decisão e comprovar a entrega. O [mapa do ecossistema](ecosystem.md) delimita o papel deste repositório. Decisões de marca permanecem no Cognitive OS; não sincronizar acervos privados nem assumir que a existência de um documento significa sua aprovação ou execução.
+
 Dúvidas de uso ficam nos guias ou canal de discussão disponível; bugs em issues. Priorize erros de dados/autorizações. Não existe SLA inicial prometido. Estrelas são voluntárias e não determinam prioridade de suporte. Não adicionar bots de solicitação de avaliações.

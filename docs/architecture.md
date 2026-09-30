@@ -1,12 +1,19 @@
 # Arquitetura do catálogo
 
+O [papel no ecossistema](ecosystem.md) orienta a separação de responsabilidades. A identidade e a marca têm fonte canônica no Cognitive OS; o catálogo distribui unidades autocontidas. Seu guia editorial é uma aplicação contextual, não uma segunda fonte da identidade.
+
 ## Unidades
 
 Uma skill contém `SKILL.md`, `VERSION`, README e recursos que sustentem seu uso. O manifesto global contém slug, tipo, caminho, versão, descrição, licença e compatibilidade. Um plugin acrescenta integrações específicas e não deve ocultar permissões. Adaptadores explicam diferenças entre hosts; não duplique o procedimento principal em sete cópias divergentes.
 
+## ITM-A01 v1.0.1 — Estrutura do catálogo
+
+Escopo: unidades documentais e validação. Estado: proposta implementada localmente, sem implicar integração entre hosts. Revisão de 30/09/2026: termo “autocontidas” explicita organização, sem prometer compatibilidade.
+
+<!-- BEGIN DIAGRAM ITM-A01 v1.0.1 -->
 ```mermaid
 flowchart TD
-    catalog["catalog.json"] --> skills["Skills portáteis"]
+    catalog["catalog.json"] --> skills["Skills autocontidas"]
     catalog --> plugins["Plugins futuros"]
     skills --> contract["SKILL.md: procedimento"]
     skills --> userDocs["README e guias"]
@@ -15,6 +22,7 @@ flowchart TD
     checks["Validação local e CI"] --> catalog
     checks --> userDocs
 ```
+<!-- END DIAGRAM ITM-A01 v1.0.1 -->
 
 ## Primeira unidade
 

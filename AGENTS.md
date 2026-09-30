@@ -6,6 +6,8 @@ Leia o README e os arquivos da unidade afetada antes de editar. `catalog.json` �
 
 ## Implementação
 
+Para apresentação, documentação e suporte, siga `docs/brand-application.md`. O Cognitive OS continua sendo a fonte canônica de identidade/marca; este catálogo mantém apenas uma aplicação editorial ao seu contexto público. Não importar biografia privada ou promover propostas históricas a fatos atuais. Termos técnicos literais necessários à instalação permanecem permitidos. Evidência e autorizações prevalecem sobre retórica de marca.
+
 - Não copie automaticamente configurações, skills, plugins ou memórias do diretório pessoal do mantenedor.
 - Nunca comite `.env`, credenciais, gravações, backups pessoais, logs reais ou caminhos privados.
 - Skills ficam em `skills/<slug>/`; recursos externos específicos de host ficam em plugins/adapters com escopo claro.
