@@ -1,0 +1,24 @@
+%% MAC-S01 v1.2.0 | R4 | 2026-10-01 | Somente caminho com condições satisfeitas
+sequenceDiagram
+    title MAC-S01 v1.2.0 - Cópia comum nova e exclusão autorizada
+    participant Usuario
+    participant Agente
+    participant MacAlvo
+    participant Backup
+    Usuario->>Agente: Pedir diagnóstico
+    Agente->>MacAlvo: Confirmar máquina, conexão e volume
+    MacAlvo-->>Agente: Alvo confirmado e inventário autorizado
+    Agente->>Usuario: Resolver decisões e propor cópia
+    Usuario-->>Agente: Autorizar operação, conteúdo e destino
+    Agente->>MacAlvo: Revalidar alvo, lote e caminhos
+    Agente->>Backup: Conferir montagem, resolução, capacidade e permissões
+    Backup-->>Agente: Condições atuais válidas, sem sobrescrita
+    Agente->>Backup: Criar somente a cópia autorizada
+    Agente->>Backup: Comparar inventário e bytes ou hashes locais
+    Backup-->>Agente: Evidências conferidas de integridade e recuperação
+    Agente->>Usuario: Apresentar lote, riscos e pedir exclusão
+    Usuario-->>Agente: Autorizar exclusão exata conforme host
+    Agente->>MacAlvo: Revalidar alvo, lote e uso antes da ação aprovada
+    Agente->>MacAlvo: Executar somente exclusão aprovada
+    MacAlvo-->>Agente: Estado final e nova medição
+    Agente-->>Usuario: Relatar execução, medição e pendências

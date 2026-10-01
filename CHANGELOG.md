@@ -1,5 +1,10 @@
 # Changelog do repositório
 
+## Diagramas R4 — 2026-10-01 — preparação local
+
+- Pacote documental 1.1.4, três novas fontes versionadas, histórico preservado e plano de acabamento remoto.
+- FigJam ainda informa limite Starter; nenhuma edição remota nem publicação nesta rodada.
+
 ## Correção MAC-06 — 2026-09-30 — preparação local
 
 - Skill 1.1.3 explicita revalidação antes da cópia e validação compatível com o formato confirmado.

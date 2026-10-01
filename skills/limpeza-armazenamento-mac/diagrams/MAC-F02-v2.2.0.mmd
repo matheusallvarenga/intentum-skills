@@ -1,0 +1,61 @@
+%% MAC-F02 v2.2.0 | R4 | 2026-10-01 | Autorizações e verificação de backup
+flowchart TD
+    batch(["Lote identificado"])
+    target{"Máquina, conexão e volume confirmados?"}
+    stop(["Preservar e registrar bloqueio"])
+    inspect["Verificar uso, sincronização e risco"]
+    known{"Risco compreendido?"}
+    existing{"Cópia existente candidata?"}
+    plan["Propor operação, conteúdo e destino"]
+    approved{"Escritas e destino autorizados?"}
+    pending(["Registrar pendência; silêncio não autoriza"])
+    preflight["Revalidar alvo, lote, destino montado, resolução, capacidade, permissões e sobrescrita"]
+    ready{"Condições atuais válidas?"}
+    write["Executar somente escrita autorizada"]
+    format{"Tipo e formato confirmados?"}
+    identify["Identificar formato sem presumir tar.gz"]
+    files["Cópia comum: inventário, tamanhos e bytes ou hashes locais"]
+    archive["Compactado: ferramenta compatível; listar não comprova recuperação"]
+    recovery["Conferir cobertura e recuperação; nova extração exige autorização e revalidação"]
+    valid{"Backup válido cobre todo o lote?"}
+    action{"Ação pretendida?"}
+    copyDone(["Entregar cópia verificada e preservar origem"])
+    trash["Inventariar e validar backup de todo o conjunto da Lixeira"]
+    deleteApproved{"Ação exata e conjunto aprovados conforme host?"}
+    recheck["Reconferir alvo, lote, uso e sincronização antes da ação"]
+    unchanged{"Sem mudança material?"}
+    execute["Executar apenas ação aprovada; registrar e medir"]
+    batch --> target
+    target -->|"Não"| stop
+    target -->|"Sim"| inspect
+    inspect --> known
+    known -->|"Não"| stop
+    known -->|"Sim"| existing
+    existing -->|"Não"| plan
+    plan --> approved
+    approved -->|"Não"| pending
+    approved -->|"Sim"| preflight
+    preflight --> ready
+    ready -->|"Não ou desconhecido"| stop
+    ready -->|"Sim"| write
+    write --> format
+    existing -->|"Sim"| format
+    format -->|"Desconhecido"| identify
+    identify -->|"Identificado"| format
+    identify -->|"Não confirmável"| stop
+    format -->|"Cópia comum"| files
+    format -->|"Compactado confirmado"| archive
+    files --> recovery
+    archive --> recovery
+    recovery --> valid
+    valid -->|"Não"| stop
+    valid -->|"Sim"| action
+    action -->|"Somente backup"| copyDone
+    action -->|"Excluir origem"| deleteApproved
+    action -->|"Esvaziar Lixeira"| trash
+    trash --> deleteApproved
+    deleteApproved -->|"Não"| pending
+    deleteApproved -->|"Sim"| recheck
+    recheck --> unchanged
+    unchanged -->|"Não"| stop
+    unchanged -->|"Sim"| execute

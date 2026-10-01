@@ -6,7 +6,7 @@ Skill em português para um agente de IA diagnosticar armazenamento do macOS, re
 
 Na abordagem INTENTUM™, **clareza** significa identificar o que ocupa o disco; **conhecimento**, compreender finalidade, riscos e recuperação; **atitude**, executar somente o lote autorizado e verificar o resultado. Você mantém o controle das decisões durante todo o processo.
 
-**Versão do pacote: 1.1.3 · preparação local para publicação · 30/09/2026.** Não representa uma release já publicada. Autor: Matheus Allvarenga / INTENTUM.
+**Versão do pacote: 1.1.4 · preparação local para publicação · 01/10/2026.** Não representa uma release já publicada. Autor: Matheus Allvarenga / INTENTUM.
 
 [Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Issues](https://github.com/matheusallvarenga/intentum-skills/issues)
 

@@ -24,7 +24,7 @@ Essa organização é uma aplicação editorial ao catálogo. Cada procedimento 
 
 | Recurso | Finalidade | Estado |
 |---|---|---|
-| [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.1.3; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
+| [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.1.4; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
 
 > Use $limpeza-armazenamento-mac para diagnosticar meu armazenamento. Não mova nem exclua arquivos nesta etapa.
 

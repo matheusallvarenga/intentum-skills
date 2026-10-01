@@ -1,6 +1,6 @@
 # Revisão integral dos artefatos
 
-Data: 30/09/2026 · pacote local 1.1.3 · publicação ainda não realizada.
+Data: 01/10/2026 · pacote local 1.1.4 · publicação ainda não realizada.
 
 [Voltar ao início](../README.md)
 
@@ -56,3 +56,11 @@ Apache-2.0 adotada por decisão do mantenedor, com titularidade declarada de Mat
 ## Revisão 1.1.3 — revalidação de cópia
 
 Explicita checagem atual antes de qualquer escrita de backup e verificação compatível com o formato confirmado, sem ampliar autorização. Os cenários MAC-15/16/17/18 complementam os 14 originais; continuam especificações, não resultados executados. Nove casos textuais foram avaliados em duas revisões: sete atenderam na primeira, dois ficaram parciais; após ajuste real, MAC-06/15/17 atenderam aos critérios da correção no corpo final. A resposta final MAC-06 chamou de ausente um volume não informado, ressalva mantida no [relatório do catálogo](../../../docs/reviews/mac06-2026-09-30.md). Não houve carga nativa da 1.1.3 nem limpeza E2E.
+
+## Revisão 1.1.4 — 01/10/2026 — diagramas R4
+
+Três fontes locais novas representam o contrato operacional da 1.1.3 sem alterá-lo. MAC-F02 passa a distinguir tipo de cópia, validação de conteúdo, revalidação antes de escrita e entrega somente de backup sem excluir origem. MAC-S01 explicita revalidação de origem/destino e mantém exclusão como autorização separada. A sequência trata somente cópia comum e condições satisfeitas; falhas seguem MAC-F02. As versões históricas permanecem preservadas.
+
+Foi lida a sequência R3 no FigJam. A chamada seguinte encontrou limite Starter, portanto R4 não foi enviada e a delimitação remota continua pendente. A revisão textual das fontes não equivale a revisão visual do quadro nem a teste operacional. Resultados comportamentais anteriores permanecem associados às versões efetivamente testadas.
+
+Validação desta revisão: estrutura, check de publicação e frontmatter aprovados em exportação limpa; quatro blocos do catálogo idênticos às fontes correspondentes e corpo operacional idêntico à 1.1.3. Checagens estáticas de referências de nós/participantes passaram; renderização Mermaid e revisão visual R4 continuam não verificadas. O scanner da árvore de trabalho recusou seis registros privados ignorados em `.remember`, preservados e excluídos da exportação.

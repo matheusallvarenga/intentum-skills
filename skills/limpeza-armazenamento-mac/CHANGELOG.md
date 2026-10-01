@@ -2,6 +2,12 @@
 
 Versões abaixo identificam artefatos locais; não implicam tags ou releases publicadas.
 
+## 1.1.4 — 2026-10-01 — alinhamento documental R4
+
+- MAC-F01/F02 v2.2.0 e MAC-S01 v1.2.0 explicitam a revalidação de cópia e a verificação por formato; MAC-F03 permanece v2.1.0.
+- Fontes R1/R2/R3 preservadas; catálogo distingue revisão local de acabamento remoto ainda bloqueado pelo limite do FigJam.
+- Corpo operacional idêntico à 1.1.3; mudança documental não constitui novo ensaio comportamental nem carga nativa.
+
 ## 1.1.3 — 2026-09-30 — revalidação de cópia e formato
 
 - Explicita verificações atuais antes de qualquer escrita de backup, inclusive retomadas já autorizadas, sem reconfirmação cosmética.
