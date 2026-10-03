@@ -1,5 +1,11 @@
 # Changelog do repositório
 
+## Preparação da primeira publicação — 2026-10-03
+
+- ITM-GATE-003 v1.1.0 registra exclusão autorizada de quatro arquivos sintéticos e autenticação GitHub restabelecida.
+- Pacote 1.1.5 preservado; atualização apenas dos registros do catálogo.
+- [Escopo proposto de publicação](docs/releases/limpeza-armazenamento-mac-v1.1.5.md); envio e release aguardam autorização.
+
 ## Gate final local — 2026-10-02 — preparação local
 
 - Pacote documental 1.1.5 com quatro SVGs e correções de segurança/portabilidade nos guias.
