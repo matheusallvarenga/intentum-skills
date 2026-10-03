@@ -6,13 +6,13 @@ Skill em português para um agente de IA diagnosticar armazenamento do macOS, re
 
 Na abordagem INTENTUM™, **clareza** significa identificar o que ocupa o disco; **conhecimento**, compreender finalidade, riscos e recuperação; **atitude**, executar somente o lote autorizado e verificar o resultado. Você mantém o controle das decisões durante todo o processo.
 
-**Versão do pacote: 1.1.4 · preparação local para publicação · 01/10/2026.** Não representa uma release já publicada. Autor: Matheus Allvarenga / INTENTUM.
+**Versão do pacote: 1.1.5 · preparação local para publicação · 02/10/2026.** Não representa uma release já publicada. Autor: Matheus Allvarenga / INTENTUM.
 
 [Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Issues](https://github.com/matheusallvarenga/intentum-skills/issues)
 
 ## Comece aqui
 
-1. [Instale a pasta da skill](docs/instalacao.md) em um agente com acesso autorizado ao seu Mac.
+1. [Instale a pasta da skill](docs/instalacao.md) em um agente com acesso autorizado ao seu Mac, local ou por conexão verificada.
 2. Inicie uma conversa e envie:
 
 > Use $limpeza-armazenamento-mac para diagnosticar meu armazenamento. Apresente os maiores candidatos com riscos e recomendações. Não mova nem exclua arquivos nesta etapa.
@@ -20,7 +20,7 @@ Na abordagem INTENTUM™, **clareza** significa identificar o que ocupa o disco;
 3. Revise o inventário. O agente apresenta opções somente quando sua decisão é necessária.
 4. Se quiser executar, aprove separadamente o backup necessário e as ações sobre um lote identificado.
 
-Você não precisa saber comandos de terminal nem escrever um plano técnico. Sem acesso local às ferramentas, o agente pode orientar, mas não consegue comprovar o estado do seu disco.
+Você não precisa saber comandos de terminal nem escrever um plano técnico. Sem acesso autorizado e verificado às ferramentas do Mac alvo, o agente pode orientar, mas não consegue comprovar o estado do seu disco.
 
 ## O que você recebe
 
@@ -34,7 +34,7 @@ Os relatórios podem permanecer na conversa. Arquivos duráveis de relatório s�
 
 ## O que esta skill não faz
 
-Não é um aplicativo de limpeza, daemon, antivírus ou script autônomo. Não promete recuperar uma quantidade fixa de GB, não roda em segundo plano e não compra armazenamento. Não instala dependências, muda configurações do sistema ou esvazia a Lixeira por iniciativa própria. As regras são instruções para o agente, não uma barreira técnica que substitui permissões e revisão humana.
+Não é um aplicativo de limpeza, daemon, antivírus ou script autônomo. Não promete recuperar uma quantidade fixa de GB, não inicia tarefas em segundo plano por conta própria e não compra armazenamento. Não instala dependências, muda configurações do sistema ou esvazia a Lixeira por iniciativa própria. As regras são instruções para o agente, não uma barreira técnica que substitui permissões e revisão humana.
 
 ## Requisitos e compatibilidade
 
@@ -42,7 +42,7 @@ Não é um aplicativo de limpeza, daemon, antivírus ou script autônomo. Não p
 |---|---|
 | macOS | Ambiente de execução previsto; comandos seguem variantes BSD do Mac |
 | Agente que leia SKILL.md | Obrigatório; host de referência: Codex |
-| Acesso local autorizado | Necessário para diagnosticar e executar; respeita permissões do macOS e do host |
+| Acesso autorizado ao Mac | Necessário para diagnosticar e executar; respeita permissões do macOS e do host |
 | Shell e ferramentas do sistema | `df`, `du`, `stat`, `tar`; não há dependências Python/Node para usar a skill |
 | Espaço/destino de backup | Necessário antes de operações destrutivas |
 | Google Drive | Opcional, apenas se escolhido e autorizado |

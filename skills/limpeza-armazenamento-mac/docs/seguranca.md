@@ -25,7 +25,9 @@ A skill impõe um procedimento conservador: diagnóstico somente leitura, escopo
 
 ## O que prova um backup
 
-`tar -tzf` verifica a leitura/listagem do arquivo, mas não demonstra por si só restauração funcional, atualidade ou cobertura do lote. Verifique conteúdo, versão e integridade, e teste recuperação proporcional ao tipo de dado. Extrações devem ocorrer em destino autorizado, sem sobrescrever a origem. Hashes não comprovam que o aplicativo voltará a funcionar; perfis e bancos podem precisar de verificações funcionais.
+Para um arquivo tar.gz confirmado, `tar -tzf` verifica sua leitura/listagem, mas não demonstra por si só restauração funcional, atualidade ou cobertura do lote. Verifique conteúdo, versão e integridade, e teste recuperação proporcional ao tipo de dado. Extrações devem ocorrer em destino autorizado, sem sobrescrever a origem. Hashes não comprovam que o aplicativo voltará a funcionar; perfis e bancos podem precisar de verificações funcionais.
+
+Numa cópia comum, confira inventário, tamanhos e conteúdo por bytes ou hashes dos arquivos locais cobertos; informe cobertura parcial. ZIP exige ferramenta compatível com ZIP. Antes de qualquer nova escrita, revalide alvo, lote, destino montado e resolvido, capacidade, permissões e ausência de sobrescrita não autorizada.
 
 Transferência iniciada, progresso, conclusão reportada, integridade e recuperação são estados diferentes. Não remova a origem por existir apenas um badge de conclusão. Mantenha manifestos, exports e instruções que sejam necessários à recuperação.
 

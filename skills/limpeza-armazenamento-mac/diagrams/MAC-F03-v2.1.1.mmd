@@ -1,0 +1,35 @@
+%% MAC-F03 v2.1.1 | R4 | 2026-10-02 | Orientação vertical
+flowchart TD
+    n6x465(["Nova execução ou mudança"])
+    n6x468{"Qual mudança?"}
+    n6x471["Confirmar máquina e volume; atualizar fatos"]
+    n6x474["Revalidar decisões e autorizações"]
+    n6x477(["Executar protocolo guiado"])
+    n6x480["Revisar trecho afetado"]
+    n6x483["Propor correção delimitada"]
+    n6x486{"Edição autorizada?"}
+    n6x489(["Registrar pendência"])
+    n6x492["Atualizar skill principal"]
+    n6x495["Validar estrutura"]
+    n6x498["Revisar cenários de segurança"]
+    n6x501{"Regras coerentes?"}
+    n6x504["Atualizar diagramas autorizados"]
+    n6x507(["Revisão pronta para uso"])
+    n6x465 --> n6x468
+    n6x468 -->|"Nova execução"| n6x471
+    n6x471 --> n6x474
+    n6x474 --> n6x477
+    n6x468 -->|"Ferramentas ou política"| n6x480
+    n6x468 -->|"Falha de comportamento"| n6x480
+    n6x480 --> n6x483
+    n6x483 --> n6x486
+    n6x486 -->|"Não"| n6x489
+    n6x486 -->|"Sim"| n6x492
+    n6x492 --> n6x495
+    n6x495 --> hostTests["Ensaiar descoberta e cenários sintéticos por host"]
+    hostTests --> evidence["Registrar modelo, CLI, permissões e limites"]
+    evidence --> n6x498
+    n6x498 --> n6x501
+    n6x501 -->|"Não"| n6x480
+    n6x501 -->|"Sim"| n6x504
+    n6x504 --> n6x507

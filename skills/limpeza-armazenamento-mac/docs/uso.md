@@ -22,7 +22,7 @@ Os exemplos com `$limpeza-armazenamento-mac` são do Codex; no Claude Code e Gro
 
 Fatos verificáveis — espaço, caminhos, datas e tamanho — vêm das ferramentas. Decisões — o que preservar, onde copiar e o que excluir — dependem de você. Uma pergunta deve mudar a próxima ação, conter uma recomendação fundamentada e mostrar alternativas compreensíveis.
 
-Você pode selecionar uma opção, responder com o número correspondente, pedir explicação ou adiar. Um número só autoriza uma ação quando a opção apresentada especifica claramente a operação e o conjunto afetado. Silêncio, opção pré-selecionada ou escolher “priorizar backups antigos” não autorizam exclusão.
+Você pode selecionar uma opção, responder com o número correspondente, pedir explicação ou adiar. Um número só autoriza uma ação quando a opção apresentada especifica claramente a operação e o conjunto afetado e as regras do host aceitam esse formato. Se o host exigir palavras específicas ou um controle de aprovação, o agente deve solicitar somente esse requisito adicional. Silêncio, opção pré-selecionada ou escolher “priorizar backups antigos” não autorizam exclusão.
 
 ## Autorizações distintas
 

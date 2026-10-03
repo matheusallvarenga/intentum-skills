@@ -38,6 +38,6 @@
 
 **O agente insiste em perguntas já respondidas:** indique a decisão e o escopo anteriores. A regra é reutilizar aprovação válida, reabrindo apenas o que mudou. Reporte o caso com versão e trecho anonimizado.
 
-**Uma resposta numérica aprova exclusão?** Somente se selecionar explicitamente uma opção que nomeie a exclusão e o lote concreto. Escolher “opção recomendada” de forma genérica não amplia o escopo.
+**Uma resposta numérica aprova exclusão?** Somente se selecionar explicitamente uma opção que nomeie a exclusão e o lote concreto e as regras do host aceitarem esse formato. Palavras específicas ou controles de aprovação exigidos pelo host continuam obrigatórios. Escolher “opção recomendada” de forma genérica não amplia o escopo.
 
 **Preciso dar estrela para usar ou obter suporte?** Não. É um apoio voluntário, solicitado apenas na documentação; não altera funcionalidades nem atendimento.

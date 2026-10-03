@@ -2,6 +2,13 @@
 
 Versões abaixo identificam artefatos locais; não implicam tags ou releases publicadas.
 
+## 1.1.5 — 2026-10-02 — revisão e distribuição local
+
+- Quatro SVGs portáteis revisados; MAC-F02 v2.2.1 explicita cobertura integral antes de esvaziar a Lixeira e MAC-F03 v2.1.1 usa orientação vertical.
+- Guias corrigem precedência de aprovação do host, acesso remoto e validação por formato; links internos preservam a instalação autocontida.
+- Evidências nativas do Codex 1.1.4 e ensaios de backup/recuperação registrados com limites; não houve limpeza destrutiva E2E.
+- Corpo operacional preservado; FigJam e publicação seguem etapas separadas.
+
 ## 1.1.4 — 2026-10-01 — alinhamento documental R4
 
 - MAC-F01/F02 v2.2.0 e MAC-S01 v1.2.0 explicitam a revalidação de cópia e a verificação por formato; MAC-F03 permanece v2.1.0.

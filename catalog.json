@@ -6,13 +6,13 @@
       "slug": "limpeza-armazenamento-mac",
       "kind": "skill",
       "path": "skills/limpeza-armazenamento-mac",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "description": "Diagnóstico do armazenamento do Mac e limpeza guiada por evidências e autorizações.",
       "license": "Apache-2.0",
       "compatibility": {
         "codex": {
-          "status": "structural-only",
-          "evidence": "SKILL.md validado; cópia de instalação testada em diretório temporário; sem limpeza destrutiva E2E."
+          "status": "manual-verified",
+          "evidence": "CLI 0.154.0/gpt-6-astra: descoberta e carga nativa explícita da 1.1.4 verificadas; diagnóstico de quatro arquivos sintéticos por ferramenta restrita, sem mutação. 1.1.5 documental preserva o corpo operacional; ativação implícita e limpeza destrutiva E2E não testadas. Ver docs/reviews/final-2026-10-02.md."
         },
         "chatgpt": {
           "status": "not-tested",

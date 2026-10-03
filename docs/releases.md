@@ -9,7 +9,7 @@
 7. Após publicação autorizada, verifique CI, links, renderização, download e instalação a partir do GitHub.
 8. Registre limitações e instruções de atualização/rollback.
 
-Sugestão de tag por unidade: `limpeza-armazenamento-mac-v1.1.4`. É convenção proposta, não tag criada. Apache-2.0 foi aprovada; push e release ainda exigem autorização separada.
+Sugestão de tag por unidade: `limpeza-armazenamento-mac-v1.1.5`. É convenção proposta, não tag criada. Apache-2.0 foi aprovada; push e release ainda exigem autorização separada.
 
 ## Validação local do bootstrap
 

@@ -4,7 +4,7 @@ O objetivo do catálogo é atender os agentes usados pela INTENTUM sem confundir
 
 | Agente | Evidência neste repositório | Como tratar inicialmente |
 |---|---|---|
-| Codex | Skill criada e validada estruturalmente; exemplo de instalação por cópia testado | Host de referência; diagnóstico/limpeza E2E por usuário ainda precisa ser validado |
+| Codex | CLI 0.154.0: descoberta e carga explícita da 1.1.4; diagnóstico sintético por ferramenta restrita | [Verificação manual delimitada](../docs/reviews/final-2026-10-02.md); sem ativação implícita ou limpeza destrutiva E2E |
 | ChatGPT | Não testado | Orientação textual possível se o ambiente fornecer acesso apropriado; não presumir acesso ao Mac |
 | Claude | Não testado | Verificar mecanismo de skills, ferramentas e permissões da instalação escolhida |
 | Claude Code | Descoberta, origem e invocação verificadas; respostas sintéticas revisadas em Opus 5.5 | Verificação manual limitada à carga e às respostas; limpeza E2E não testada |

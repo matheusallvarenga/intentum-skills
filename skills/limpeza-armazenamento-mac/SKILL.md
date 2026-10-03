@@ -2,7 +2,7 @@
 name: limpeza-armazenamento-mac
 license: Apache-2.0
 metadata:
-  version: "1.1.4"
+  version: "1.1.5"
   author: "Matheus Allvarenga — INTENTUM"
   short-description: "Diagnóstico do Mac e limpeza por lotes autorizados"
 description: Diagnostica armazenamento do Mac e guia decisões com perguntas curtas e opções recomendadas, investigando fatos antes de perguntar. Revisa arquivos grandes e backups e prepara limpeza segura com aprovação por lote, cópias verificadas e medição antes/depois. Use para disco cheio, revisão de Library e liberação de espaço no macOS.

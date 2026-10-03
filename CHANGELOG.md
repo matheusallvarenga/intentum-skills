@@ -1,5 +1,12 @@
 # Changelog do repositório
 
+## Gate final local — 2026-10-02 — preparação local
+
+- Pacote documental 1.1.5 com quatro SVGs e correções de segurança/portabilidade nos guias.
+- Codex promovido a verificação manual delimitada: carga explícita nativa 1.1.4 e diagnóstico sintético restrito, sem limpeza destrutiva E2E.
+- Doze verificações de mecanismos de backup/recuperação e revisão visual independente; [evidências e limites](docs/reviews/final-2026-10-02.md).
+- Publicação e acabamento FigJam permanecem pendentes.
+
 ## Diagramas R4 — 2026-10-01 — preparação local
 
 - Pacote documental 1.1.4, três novas fontes versionadas, histórico preservado e plano de acabamento remoto.
