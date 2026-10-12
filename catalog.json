@@ -39,6 +39,44 @@
           "evidence": "Adaptação planejada; nenhuma validação de execução neste host."
         }
       }
+    },
+    {
+      "slug": "video-downloader",
+      "kind": "skill",
+      "path": "skills/video-downloader",
+      "version": "2.2.0",
+      "description": "Download público de vídeo, áudio, galeria ou live, com pergunta só quando falta decisão.",
+      "license": "Apache-2.0",
+      "compatibility": {
+        "codex": {
+          "status": "not-tested",
+          "evidence": "Pacote 2.2.0 preparado em 2026-10-11. A auditoria do comando dl em 2026-09-30 foi na instalação local, antes deste protocolo e antes desta pasta. Nenhum host carregou esta unidade."
+        },
+        "chatgpt": {
+          "status": "not-tested",
+          "evidence": "Nenhuma validação de execução neste host."
+        },
+        "claude": {
+          "status": "not-tested",
+          "evidence": "Nenhuma validação de execução neste host."
+        },
+        "claude-code": {
+          "status": "not-tested",
+          "evidence": "Pacote 2.2.0 preparado em 2026-10-11. A auditoria do comando dl em 2026-09-30 foi na instalação local, antes deste protocolo e antes desta pasta. Nenhum host carregou esta unidade."
+        },
+        "grok": {
+          "status": "not-tested",
+          "evidence": "A skill local foi usada em conversa. Isso não é carga desta pasta do catálogo. O protocolo 2.2.0 ainda não teve ensaio de descoberta."
+        },
+        "grok-bot": {
+          "status": "not-tested",
+          "evidence": "Nenhuma validação de execução neste host."
+        },
+        "hermes": {
+          "status": "not-tested",
+          "evidence": "Nenhuma validação de execução neste host."
+        }
+      }
     }
   ]
 }

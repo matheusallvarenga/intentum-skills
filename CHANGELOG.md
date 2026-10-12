@@ -1,5 +1,11 @@
 # Changelog do repositório
 
+## Video Downloader 2.2.0 — 2026-10-11 — publicação
+
+- Segunda unidade: `skills/video-downloader`, com protocolo de pergunta e o roteador `scripts/dl`.
+- Compatibilidade registrada como não testada neste pacote. A auditoria anterior do comando permanece na instalação local.
+- Publicação autorizada nesta versão, tag `video-downloader-v2.2.0`. Nenhum host carregou o pacote. Os hosts permanecem `not-tested`.
+
 ## Preparação da primeira publicação — 2026-10-03
 
 - ITM-GATE-003 v1.1.0 registra exclusão autorizada de quatro arquivos sintéticos e autenticação GitHub restabelecida.

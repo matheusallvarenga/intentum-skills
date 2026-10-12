@@ -1,0 +1,7 @@
+INTENTUM Skills — video-downloader
+Copyright 2026 Matheus Allvarenga
+
+Original content in this folder is licensed under the Apache License, Version 2.0.
+INTENTUM is the project brand. This notice does not grant endorsement or trademark rights.
+yt-dlp, gallery-dl, streamlink, ffmpeg and Deno are external dependencies and keep their own licenses.
+The script scripts/dl is original to this package. It does not vendor those programs.

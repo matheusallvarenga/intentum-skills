@@ -1,0 +1,40 @@
+{
+  "version": "2.2.0",
+  "cases": [
+    {
+      "id": "url-and-best",
+      "given": "URL e melhor qualidade",
+      "ask": [],
+      "run": "video-mkv-default-dir"
+    },
+    {
+      "id": "url-only",
+      "given": "URL sem modo",
+      "ask": ["modo"],
+      "recommended": "video-mkv"
+    },
+    {
+      "id": "no-url",
+      "given": "pedido sem link",
+      "ask": ["url"],
+      "run": null
+    },
+    {
+      "id": "other-dir",
+      "given": "pedido de outra pasta",
+      "ask": ["pasta"],
+      "recommended": "default-dir"
+    },
+    {
+      "id": "playlist",
+      "given": "URL de playlist sem autorizacao",
+      "ask": ["playlist"]
+    },
+    {
+      "id": "http-403",
+      "given": "403 em rede domestica",
+      "first": "ipv4",
+      "cookies": "somente com pedido explicito"
+    }
+  ]
+}

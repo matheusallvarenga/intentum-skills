@@ -11,6 +11,10 @@
 
 Sugestão de tag por unidade: `limpeza-armazenamento-mac-v1.1.5`. É convenção proposta, não tag criada. Apache-2.0 foi aprovada; push e release ainda exigem autorização separada.
 
+## Release desta unidade
+
+Tag `video-downloader-v2.2.0`: release publicada do Video Downloader 2.2.0. Notas em [video-downloader-v2.2.0](releases/video-downloader-v2.2.0.md). Hosts permanecem `not-tested`. Nenhum host carregou o pacote. Os motores externos não entram no ZIP.
+
 ## Validação local do bootstrap
 
 `python3 scripts/validate.py` passou. Cinco cenários negativos em cópias temporárias foram recusados: slug duplicado, caminho fora do escopo, versão divergente, ausência de evidência de compatibilidade e link local quebrado. A execução do workflow no GitHub ainda depende do primeiro push; não foi declarada como aprovada.

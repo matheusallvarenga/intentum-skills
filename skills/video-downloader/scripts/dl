@@ -1,0 +1,331 @@
+#!/bin/zsh
+# dl — local download router for this Mac.
+# Video: ~/.local/bin/yt-dlp. Galleries: gallery-dl. Other live streams: streamlink.
+# Does not read or write ~/.zshrc. Does not fall back from one engine to another.
+emulate -L zsh
+setopt no_unset
+
+YTDLP="${HOME}/.local/bin/yt-dlp"
+GALLERY="${HOME}/.local/bin/gallery-dl"
+STREAMLINK="${HOME}/.local/bin/streamlink"
+DEST="${HOME}/Movies/yt-downloaded-videos"
+# Same template as ~/.config/yt-dlp/config and the video-downloader skill.
+TEMPLATE='%(title)s [%(id)s].%(ext)s'
+
+usage() {
+  cat <<'EOF'
+Uso:
+  dl URL [opções do yt-dlp]
+  dl --gallery URL [opções do gallery-dl]
+  dl --live URL [qualidade] [opções do streamlink]
+  dl --live-from-start URL [opções do yt-dlp]
+  dl --cookies NAVEGADOR URL
+
+Destino dos vídeos: ~/Movies/yt-downloaded-videos/Título [id].ext
+Vídeo: melhor trilha + áudio, merge em MKV, um item (sem playlist).
+Galeria: gallery-dl grava dentro dessa pasta, nas subpastas do próprio extrator.
+Live: streamlink grava um arquivo novo; não abre player e não sobrescreve.
+Live desde o início (YouTube/Twitch, experimental): yt-dlp --live-from-start.
+
+--cookies aceita firefox, chrome, chromium, brave, edge, safari, opera,
+vivaldi ou whale e só então vira --cookies-from-browser. Um caminho de
+arquivo em --cookies é repassado ao motor. Não há cookies no config global.
+Não há arquivo de "já baixei" automático. Um erro do yt-dlp não chama gallery-dl.
+
+Áudio: dl URL -x --audio-format mp3
+Playlist: dl URL --yes-playlist
+Ajuda dos motores: yt-dlp --help, gallery-dl --help, streamlink --help.
+EOF
+}
+
+is_browser() {
+  case "$1" in
+    firefox|chrome|chromium|brave|edge|safari|opera|vivaldi|whale) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+require_bin() {
+  if [[ ! -x "$1" ]]; then
+    print -u2 "dl: binário ausente: $1"
+    exit 127
+  fi
+}
+
+# How many following words an option consumes. A value is never a router flag
+# and never an audio/format switch. --replace-in-metadata takes three words.
+typeset -A seen takes
+
+load_takes() {
+  takes=()
+  local spec
+  local -a specs
+  if [[ "$mode" == "live" ]]; then
+    specs=(
+      -o:1 --output:1
+      -f:0 --force:0 --skip:0
+      --player:1 --player-args:1 --title:1 --loglevel:1 --logfile:1
+      --http-header:1 --http-cookie:1 --url:1
+    )
+  elif [[ "$mode" == "gallery" ]]; then
+    specs=(
+      -d:1 --destination:1
+      -D:1 --directory:1
+      -o:1 --option:1
+      --cookies:1 --cookies-from-browser:1
+      --range:1 --filter:1 --chapter-filter:1
+      -u:1 --username:1 -p:1 --password:1
+      --download-archive:1
+    )
+  else
+    specs=(
+      -x:0 --extract-audio:0
+      -f:1 --format:1
+      --merge-output-format:1
+      -o:1 --output:1
+      --yes-playlist:0 --no-playlist:0
+      --audio-format:1 --audio-quality:1
+      --cookies:1 --cookies-from-browser:1
+      --max-filesize:1 --min-filesize:1
+      --download-archive:1 --batch-file:1 -a:1
+      --exec:1 --parse-metadata:1
+      --replace-in-metadata:3 --alias:2 --print-to-file:2
+      --postprocessor-args:1 --ppa:1
+      --format-sort:1 -S:1
+      --extractor-args:1 --proxy:1
+      --username:1 -u:1 --password:1 --video-password:1
+      --sub-langs:1 --ffmpeg-location:1
+      --external-downloader:1 --external-downloader-args:1
+      --sponsorblock-remove:1 --sponsorblock-mark:1
+      --cache-dir:1 --impersonate:1 --js-runtimes:1
+      --retries:1 --fragment-retries:1 --concurrent-fragments:1 -N:1
+      --limit-rate:1 -r:1 --throttled-rate:1
+      --sleep-interval:1 --max-sleep-interval:1
+      --paths:1 -P:1 --config-locations:1
+      --preset-alias:1 -t:1
+      --match-filter:1 --convert-subs:1
+      --geo-bypass-country:1 --xff:1
+      --date:1 --dateafter:1 --datebefore:1
+      --max-downloads:1 --playlist-start:1 --playlist-end:1 --playlist-items:1
+      --download-sections:1
+    )
+  fi
+  for spec in "${specs[@]}"; do
+    takes[${spec%%:*}]="${spec##*:}"
+  done
+}
+
+# Sets REPLY to the number of following arguments this token consumes.
+following_count() {
+  local a="$1" rest short
+  REPLY=0
+  if [[ "$a" != -* || "$a" == "-" ]]; then
+    return
+  fi
+  if [[ "$a" == --*=* ]]; then
+    # --opt=VALUE already holds the first argument. Extra nargs still follow.
+    local key="${a%%=*}"
+    local got="${takes[$key]:-0}"
+    if (( got > 1 )); then
+      REPLY=$((got - 1))
+    fi
+    return
+  fi
+  if [[ "$a" == --* ]]; then
+    REPLY="${takes[$a]:-0}"
+    return
+  fi
+  rest="${a[2,-1]}"
+  while [[ -n "$rest" ]]; do
+    short="-${rest[1]}"
+    rest="${rest[2,-1]}"
+    if [[ -n "${takes[$short]:-}" && "${takes[$short]}" != 0 ]]; then
+      if [[ -z "$rest" ]]; then
+        REPLY="${takes[$short]}"
+      fi
+      return
+    fi
+  done
+}
+
+scan_forward() {
+  seen=()
+  load_takes
+  local i=1 a rest short n=${#forward} need=0
+  while (( i <= n )); do
+    a="${forward[$i]}"
+    if [[ "$a" == "--" ]]; then
+      break
+    elif [[ "$a" == --*=* ]]; then
+      seen[${a%%=*}]=1
+      following_count "$a"
+      need="$REPLY"
+      while (( need > 0 && i < n )); do
+        i=$((i + 1))
+        need=$((need - 1))
+      done
+    elif [[ "$a" == --* ]]; then
+      seen[$a]=1
+      following_count "$a"
+      need="$REPLY"
+      while (( need > 0 && i < n )); do
+        i=$((i + 1))
+        need=$((need - 1))
+      done
+    elif [[ "$a" == -?* ]]; then
+      rest="${a[2,-1]}"
+      while [[ -n "$rest" ]]; do
+        short="-${rest[1]}"
+        rest="${rest[2,-1]}"
+        seen[$short]=1
+        if [[ -n "${takes[$short]:-}" && "${takes[$short]}" != 0 ]]; then
+          if [[ -z "$rest" ]]; then
+            need="${takes[$short]}"
+            while (( need > 0 && i < n )); do
+              i=$((i + 1))
+              need=$((need - 1))
+            done
+          fi
+          break
+        fi
+      done
+    fi
+    i=$((i + 1))
+  done
+}
+
+flagged() {
+  local name
+  for name in "$@"; do
+    if [[ -n "${seen[$name]:-}" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+if (( $# == 0 )); then
+  usage
+  exit 2
+fi
+
+mode="video"
+browser=""
+forward=()
+load_takes
+
+orig=("$@")
+i=1
+n=${#orig}
+while (( i <= n )); do
+  a="${orig[$i]}"
+  if [[ "$a" == "--" ]]; then
+    if (( i < n )); then
+      forward+=("${(@)orig[$((i + 1)),-1]}")
+    fi
+    break
+  fi
+  if [[ "$a" == "-h" || "$a" == "--help" ]]; then
+    usage
+    exit 0
+  fi
+  if [[ "$a" == "--gallery" || "$a" == "--live" || "$a" == "--live-from-start" ]]; then
+    next="video"
+    case "$a" in
+      --gallery) next="gallery" ;;
+      --live) next="live" ;;
+      --live-from-start) next="live-from-start" ;;
+    esac
+    if [[ "$mode" != "video" && "$mode" != "$next" ]]; then
+      print -u2 "dl: use apenas um entre --gallery, --live e --live-from-start"
+      exit 2
+    fi
+    mode="$next"
+    load_takes
+    i=$((i + 1))
+    continue
+  fi
+  if [[ "$a" == "--cookies" ]] && (( i < n )) && is_browser "${orig[$((i + 1))]}"; then
+    browser="${orig[$((i + 1))]}"
+    i=$((i + 2))
+    continue
+  fi
+  forward+=("$a")
+  following_count "$a"
+  need="$REPLY"
+  while (( need > 0 && i < n )); do
+    i=$((i + 1))
+    forward+=("${orig[$i]}")
+    need=$((need - 1))
+  done
+  i=$((i + 1))
+done
+
+if (( ${#forward} == 0 )); then
+  print -u2 "dl: falta a URL"
+  usage
+  exit 2
+fi
+
+mkdir -p -- "$DEST" || exit 1
+
+case "$mode" in
+  gallery)
+    require_bin "$GALLERY"
+    cmd=("$GALLERY" -d "$DEST")
+    if [[ -n "$browser" ]]; then
+      cmd+=(--cookies-from-browser "$browser")
+    fi
+    cmd+=("${forward[@]}")
+    exec "${cmd[@]}"
+    ;;
+  live)
+    require_bin "$STREAMLINK"
+    if [[ -n "$browser" ]]; then
+      print -u2 "dl: --cookies NAVEGADOR não é repassado ao streamlink. Para YouTube ou Twitch use dl --live-from-start. Para outro site, passe o arquivo de cookies que o plugin do streamlink aceitar."
+      exit 2
+    fi
+    cmd=("$STREAMLINK")
+    scan_forward
+    if ! flagged -o --output; then
+      # Extension is the container streamlink writes (often MPEG-TS), not a remux.
+      cmd+=(--output "$DEST/live-{id}-{time:%Y%m%d-%H%M%S}.ts")
+    fi
+    if ! flagged --skip -f --force; then
+      cmd+=(--skip)
+    fi
+    cmd+=("${forward[@]}")
+    last="${forward[-1]}"
+    if [[ "$last" == http://* || "$last" == https://* ]]; then
+      cmd+=(best)
+    fi
+    exec "${cmd[@]}"
+    ;;
+  video|live-from-start)
+    require_bin "$YTDLP"
+    cmd=("$YTDLP" --no-update)
+    if [[ -n "$browser" ]]; then
+      cmd+=(--cookies-from-browser "$browser")
+    fi
+    if [[ "$mode" == "live-from-start" ]]; then
+      cmd+=(--live-from-start)
+    fi
+    scan_forward
+    if ! flagged -x --extract-audio; then
+      if ! flagged -f --format; then
+        cmd+=(-f "bv*+ba/b")
+      fi
+      if ! flagged --merge-output-format; then
+        cmd+=(--merge-output-format mkv)
+      fi
+    fi
+    if ! flagged --yes-playlist --no-playlist; then
+      cmd+=(--no-playlist)
+    fi
+    if ! flagged -o --output; then
+      cmd+=(-o "$DEST/$TEMPLATE")
+    fi
+    cmd+=("${forward[@]}")
+    exec "${cmd[@]}"
+    ;;
+esac
