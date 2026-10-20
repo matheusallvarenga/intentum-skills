@@ -13,7 +13,9 @@ Sugestão de tag por unidade: `limpeza-armazenamento-mac-v1.1.5`. É convenção
 
 ## Release desta unidade
 
-Tag `video-downloader-v2.2.0`: release publicada do Video Downloader 2.2.0. Notas em [video-downloader-v2.2.0](releases/video-downloader-v2.2.0.md). Hosts permanecem `not-tested`. Nenhum host carregou o pacote. Os motores externos não entram no ZIP.
+Tag `video-downloader-v2.2.0`: release publicada do Video Downloader 2.2.0. Notas em [video-downloader-v2.2.0](releases/video-downloader-v2.2.0.md).
+
+Unidade 2.2.1: preparação no clone, sem tag, ZIP nem SHA-256. Notas em [video-downloader-v2.2.1](releases/video-downloader-v2.2.1.md). Claude Code: `manual-verified` (ensaio estreito de 12/10/2026). Os outros hosts desta unidade continuam `not-tested`. Os motores externos não entram no ZIP.
 
 ## Validação local do bootstrap
 

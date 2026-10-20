@@ -2,7 +2,7 @@
 name: video-downloader
 license: Apache-2.0
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
   author: "Matheus Allvarenga — INTENTUM"
   short-description: "Download público com pergunta só quando falta decisão"
 description: Baixa vídeo, áudio, galeria ou live pública depois de resolver URL, modo e pasta. Investiga o que a mensagem já diz e pergunta uma decisão por vez. Não baixa DRM.

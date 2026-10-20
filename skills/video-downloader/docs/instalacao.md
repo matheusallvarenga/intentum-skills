@@ -9,4 +9,4 @@ O script usa `$HOME`. A configuração global do yt-dlp, se existir, fica só co
 
 Atualização dos motores, quando você decidir: o atualizador de cada instalador, não o atualizador embutido do binário standalone do yt-dlp.
 
-A origem publicada é a tag `video-downloader-v2.2.0` em https://github.com/matheusallvarenga/intentum-skills, pasta `skills/video-downloader`. Nenhum host carregou este pacote.
+A origem publicada é a tag `video-downloader-v2.2.0` em https://github.com/matheusallvarenga/intentum-skills, pasta `skills/video-downloader`. Este clone prepara a 2.2.1 (guia visual e evidência de host); ainda não há tag nem ZIP dessa unidade. O Claude Code teve uma verificação manual estreita em 12/10/2026. Os outros hosts não carregaram este pacote.

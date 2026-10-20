@@ -150,7 +150,7 @@ class CatalogValidationTests(unittest.TestCase):
     def test_private_references_in_all_supported_text_types(self):
         # Build synthetic references at runtime: no scanner exemption for tests.
         references = ["/" + "Users/example", "/" + "Users/example/file", "/" + "home/example", "events" + ".jsonl"]
-        for suffix in (".md", ".mmd", ".json", ".yaml", ".yml", ".py", ".txt", ".sh", ".toml", ".csv", ""):
+        for suffix in (".md", ".mmd", ".json", ".yaml", ".yml", ".py", ".txt", ".sh", ".toml", ".csv", ".html", ""):
             for reference in references:
                 with self.subTest(suffix=suffix, reference=reference):
                     file = self.root / ("fixture" + suffix)

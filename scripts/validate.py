@@ -11,7 +11,7 @@ from urllib.parse import unquote
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 VERSION = r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)"
 STATUSES = {"not-tested", "structural-only", "manual-verified", "automated-verified"}
-TEXT_SUFFIXES = {".md", ".mmd", ".json", ".yaml", ".yml", ".py", ".txt", ".sh", ".toml", ".csv"}
+TEXT_SUFFIXES = {".md", ".mmd", ".json", ".yaml", ".yml", ".py", ".txt", ".sh", ".toml", ".csv", ".html"}
 OPERATIONAL_SUFFIXES = (".log", ".jsonl", ".zip", ".tar.gz", ".pem", ".key")
 PRIVATE_REFERENCE = re.compile(r"/(?:Users|home)/[A-Za-z0-9_][A-Za-z0-9_.-]*(?=/|\s|$|[\"'`)\]])|events\.jsonl")
 

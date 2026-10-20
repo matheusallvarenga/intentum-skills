@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Downloader: baixar sem gastar token</title>
+  <meta name="description" content="Passo a passo para baixar vídeo público no Mac com o comando dl, sem chamar uma LLM, e o ensaio de quando usar o agente.">
+  <style>
+    :root {
+      --bg: #070709;
+      --ink: #f4efe6;
+      --quiet: #d9cfc3;
+      --gold: #ae813d;
+      --gold-ink: #1a1208;
+      --line: #2a2826;
+      --danger: #e7b7a4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+    }
+    .arrive { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .arrive { animation: none; }
+    }
+    a { color: var(--gold); }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+    header.top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: baseline;
+      padding: 1.25rem 0 0.5rem;
+      font-size: 0.92rem;
+    }
+    header.top strong { letter-spacing: 0.01em; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: end;
+      padding: 1.5rem 0 2.5rem;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      font-weight: 650;
+      margin: 0 0 0.8rem;
+      text-wrap: balance;
+    }
+    .lede { max-width: 38rem; color: var(--quiet); font-size: 1.15rem; margin: 0; text-wrap: pretty; }
+    figure { margin: 0; }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    figcaption { color: var(--quiet); font-size: 0.85rem; margin-top: 0.45rem; }
+    .paths {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      min-height: 16rem;
+    }
+    .path-main, .path-side { padding: clamp(1.4rem, 3vw, 2.4rem); }
+    .path-main { background: var(--gold); color: var(--gold-ink); }
+    .path-side { background: #121214; color: var(--ink); }
+    .path-main h2, .path-side h2 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .path-main p, .path-side p { margin: 0.4rem 0 0; max-width: 40rem; }
+    .jump {
+      display: inline-block;
+      margin-top: 1.1rem;
+      background: var(--gold-ink);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .path-side a.jump { background: var(--gold); color: var(--gold-ink); }
+    main section { padding: 3.2rem 0; }
+    h2.block {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      letter-spacing: -0.03em;
+      margin: 0 0 0.6rem;
+      text-wrap: balance;
+    }
+    .measure { max-width: 68ch; }
+    ol.steps { list-style: none; margin: 1.6rem 0 0; padding: 0; counter-reset: step; }
+    ol.steps > li {
+      display: grid;
+      grid-template-columns: 3.2rem 1fr;
+      gap: 0.8rem;
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--line);
+    }
+    ol.steps > li::before {
+      counter-increment: step;
+      content: counter(step);
+      font-size: 1.6rem;
+      font-weight: 650;
+      color: var(--gold);
+      letter-spacing: -0.03em;
+    }
+    pre, code { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; }
+    .cmd {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      margin: 0.7rem 0 0.3rem;
+      background: #101012;
+      border-radius: 10px;
+      overflow: auto;
+    }
+    .cmd pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      flex: 1;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    button.copy {
+      border: 0;
+      background: transparent;
+      color: var(--gold);
+      padding: 0 0.9rem;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+    }
+    button.copy:hover { color: var(--ink); }
+    .note { color: var(--quiet); margin: 0.35rem 0 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.2rem;
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.75rem 0.6rem 0.75rem 0;
+      border-top: 1px solid var(--line);
+    }
+    th { color: var(--gold); font-weight: 600; }
+    .dialogue { display: grid; gap: 0.8rem; margin-top: 1.2rem; }
+    .you, .agent {
+      max-width: 40rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+    }
+    .you { background: #1c1a17; margin-left: auto; }
+    .agent { background: #14120e; border: 1px solid var(--line); }
+    .who { display: block; font-size: 0.78rem; color: var(--gold); margin-bottom: 0.25rem; }
+    .stop { color: var(--danger); }
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--quiet);
+      border-top: 1px solid var(--line);
+    }
+    @media (max-width: 800px) {
+      .hero, .paths { grid-template-columns: 1fr; }
+      ol.steps > li { grid-template-columns: 2.2rem 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <strong>INTENTUM · Video Downloader · 2.2.1</strong>
+      <a href="../README.md">Voltar ao pacote</a>
+    </header>
+    <p class="note">Guia da unidade 2.2.1, ainda em preparação no clone. No GitHub este HTML aparece como fonte. O ZIP da tag <code>video-downloader-v2.2.0</code> não contém este guia. <code>dl-export</code> fica nesta máquina e não entra no ZIP.</p>
+    <section class="hero arrive">
+      <div>
+        <h1>Baixe o vídeo no Terminal. A LLM fica fechada.</h1>
+        <p class="lede">O comando <code>dl</code> grava vídeo, áudio, galeria ou live pública nesta máquina. Não abre Claude, Codex nem Grok, e não consome cota de modelo. O agente só entra quando você quer que alguém pergunte o que ainda falta.</p>
+      </div>
+      <figure>
+        <img src="mesa.jpg" width="1280" height="720" alt="">
+        <figcaption>Imagem gerada com Grok Imagine. A instrução de pasta está no passo 2.</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <div class="paths">
+    <div class="path-main">
+      <h2>Sem token</h2>
+      <p>Você cola o endereço e o Terminal faz o resto. Um item, melhor qualidade, MKV, pasta padrão.</p>
+      <a class="jump" href="#terminal">Ir para os comandos</a>
+    </div>
+    <div class="path-side">
+      <h2>Com agente</h2>
+      <p>Uma conversa nova. Ele pergunta só o que a mensagem não disse.</p>
+      <a class="jump" href="#agente">Ver as três falas</a>
+    </div>
+  </div>
+
+  <main>
+    <section id="terminal">
+      <div class="wrap">
+        <h2 class="block">O caminho que não gasta modelo</h2>
+        <p class="measure">Abra o aplicativo Terminal. Cada linha abaixo é um pedido inteiro. As aspas impedem que o Terminal interprete <code>&amp;</code> e <code>?</code> do endereço. Troque o URL de exemplo pelo seu.</p>
+        <ol class="steps" role="list">
+          <li>
+            <div>
+              <strong>Confira se o comando existe.</strong>
+              <div class="cmd"><pre tabindex="0"><code>command -v dl && dl --help</code></pre><button class="copy" type="button" aria-label="Copiar: command -v dl e a ajuda">Copiar</button></div>
+              <p class="note">Se aparecerem o caminho do comando e a ajuda, continue. Se nada aparecer ou houver erro, siga a <a href="instalacao.md">instalação</a> antes de baixar. Se a ajuda disser que o binário está ausente, o motor não está em <code>~/.local/bin</code>. yt-dlp, gallery-dl, streamlink, ffmpeg e Deno ficam fora deste repositório.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Baixe um vídeo público na melhor qualidade.</strong>
+              <div class="cmd"><pre tabindex="0"><code>dl "https://www.youtube.com/watch?v=jNQXAC9IVRw"</code></pre><button class="copy" type="button" aria-label="Copiar o download de exemplo">Copiar</button></div>
+              <p class="note">Isso pede a melhor faixa de vídeo mais o melhor áudio, junta em MKV e grava um item só em <code>~/Movies/yt-downloaded-videos</code>. O nome leva o título e o id. O exemplo dura 19 segundos. O arquivo esperado é <code>Me at the zoo [jNQXAC9IVRw].mkv</code>. Se ele já existir, o motor avisa e não substitui.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Escolha somente uma alternativa.</strong>
+              <p class="note">Copie apenas o comando desejado e substitua URL pelo endereço, mantendo as aspas. O número do teto pode ser 360, 720, 1080, 1440 ou 2160. O MKV continua, porque essa linha não é extração de áudio.</p>
+              <p class="note">Extrair MP3</p>
+              <div class="cmd"><pre tabindex="0"><code>dl "URL" -x --audio-format mp3</code></pre><button class="copy" type="button" aria-label="Copiar extração de MP3">Copiar</button></div>
+              <p class="note">Até 720p, ainda em MKV</p>
+              <div class="cmd"><pre tabindex="0"><code>dl "URL" -f "bv*[height&lt;=720]+ba/b"</code></pre><button class="copy" type="button" aria-label="Copiar teto de 720p">Copiar</button></div>
+              <p class="note">Galeria</p>
+              <div class="cmd"><pre tabindex="0"><code>dl --gallery "URL"</code></pre><button class="copy" type="button" aria-label="Copiar download de galeria">Copiar</button></div>
+              <p class="note">Playlist inteira</p>
+              <div class="cmd"><pre tabindex="0"><code>dl "URL" --yes-playlist</code></pre><button class="copy" type="button" aria-label="Copiar download da playlist inteira">Copiar</button></div>
+              <p class="note">Tentar de novo com IPv4, depois de um HTTP 403 em casa</p>
+              <div class="cmd"><pre tabindex="0"><code>dl "URL" -4</code></pre><button class="copy" type="button" aria-label="Copiar nova tentativa em IPv4">Copiar</button></div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Abra a pasta e confira o arquivo.</strong>
+              <div class="cmd"><pre tabindex="0"><code>open "$HOME/Movies/yt-downloaded-videos"</code></pre><button class="copy" type="button" aria-label="Copiar abertura da pasta de vídeos">Copiar</button></div>
+              <p class="note">QuickTime muitas vezes não toca AV1 dentro de MKV. VLC e IINA tocam. Antes de playlist, 4K ou live, olhe o espaço com <code>df -h /</code>.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Separe o que você vai assistir do que você vai transcrever.</strong>
+              <p class="note">O MKV em AV1 fica como original. O comando abaixo, nesta máquina, grava ao lado dois arquivos: um MP4 H.264 em até 1080p, para o QuickTime, e um WAV mono a 16 kHz, que é a entrada direta de uma transcrição. Ele não regrava o 4K e não apaga o MKV.</p>
+              <div class="cmd"><pre tabindex="0"><code>dl-export</code></pre><button class="copy" type="button" aria-label="Copiar o comando dl-export">Copiar</button></div>
+              <p class="note">Sem argumentos, ele percorre a pasta padrão. Para um arquivo só: <code>dl-export "caminho/do/video.mkv"</code>. Se o MP4 ou o WAV já existirem e não estiverem vazios, esse arquivo é pulado. O comando fica nesta máquina, em <code>~/.local/bin</code>, e não entra no ZIP da skill.</p>
+            </div>
+          </li>
+        </ol>
+
+        <table>
+          <caption>Cada pedido, uma flag</caption>
+          <thead>
+            <tr><th scope="col">Pedido</th><th scope="col">O que acontece</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Áudio</td><td><code>-x</code> extrai o áudio e não herda o MKV.</td></tr>
+            <tr><td>Teto</td><td>Limita a altura. O merge em MKV permanece.</td></tr>
+            <tr><td>Galeria</td><td><code>--gallery</code> chama o gallery-dl. As imagens ficam em subpastas do extrator, dentro da pasta padrão.</td></tr>
+            <tr><td>Playlist</td><td>Sem <code>--yes-playlist</code>, só entra um item. A flag baixa a lista inteira.</td></tr>
+            <tr><td>403 em casa</td><td>Repita a mesma linha com <code>-4</code>. Isso força IPv4. Cookies vêm depois, e só se você pedir.</td></tr>
+            <tr><td>Live</td><td><code>dl --live "URL"</code> grava até você interromper. O Mac precisa ficar acordado. YouTube desde o início é <code>dl --live-from-start "URL"</code>.</td></tr>
+            <tr><td>Cookies</td><td>Cookies de navegador só entram quando você os solicita e informa o navegador, por exemplo <code>dl --cookies firefox "URL"</code>. Com <code>--live</code>, essa opção é recusada com código 2 quando o streamlink está instalado. <code>--live-from-start</code> usa yt-dlp e pode receber cookies. Esse caso não foi ensaiado. Não cole cookie na conversa.</td></tr>
+            <tr><td>DRM</td><td>Netflix, Disney+, Prime Video e Max ficam de fora. O comando não quebra proteção.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="agente">
+      <div class="wrap">
+        <h2 class="block">Quando a conversa ajuda</h2>
+        <p class="measure">Abra uma sessão nova e chame a skill <code>video-downloader</code>. Ela olha a mensagem antes de perguntar. Sem pasta na frase, vale <code>~/Movies/yt-downloaded-videos</code>. A pergunta de modo é a única com cinco opções. As outras ficam em duas ou três. As três falas abaixo mostram pedidos com informações diferentes. Se você já informar o link e «melhor qualidade», pode começar pela terceira. A terceira repete o URL para valer também numa conversa nova.</p>
+        <div class="dialogue">
+          <div class="you"><span class="who">Você</span>Quero baixar um vídeo.</div>
+          <div class="agent"><span class="who">Comportamento esperado</span>Pede só o link. Não baixa. Não pergunta a pasta.</div>
+          <div class="you"><span class="who">Você</span>https://www.youtube.com/watch?v=jNQXAC9IVRw</div>
+          <div class="agent"><span class="who">Comportamento esperado</span>Pergunta o modo. A primeira opção é vídeo na melhor qualidade, em MKV. Depois vêm só áudio, teto, galeria e live, na mesma lista. A pasta continua a padrão.</div>
+          <div class="you"><span class="who">Você</span>Baixa https://www.youtube.com/watch?v=jNQXAC9IVRw na melhor qualidade.</div>
+          <div class="agent"><span class="who">Comportamento esperado</span>Confirma o plano numa frase e executa <code>dl</code>. Não pergunta a pasta: vale a padrão.</div>
+        </div>
+        <p class="measure" style="margin-top:1.4rem">Uma playlist pedida por inteiro autoriza a lista e ainda pede o modo. Recusa ou silêncio não dispara download. Cookies ou live recusados encerram esse pedido. Recusar a playlist não autoriza baixar um item: isso só ocorre se o pedido de um item continuar explicitamente autorizado. Caso contrário, o agente para.</p>
+        <p class="stop measure">Essa conversa gasta cota do modelo. O Terminal, acima, não gasta.</p>
+      </div>
+    </section>
+
+    <section id="ensaio">
+      <div class="wrap">
+        <h2 class="block">O que o ensaio de 12/10/2026 mostrou</h2>
+        <p class="measure">O Claude Code 2.1.296, modelo claude-opus-5-5, carregou a cópia publicada desta pasta numa sessão de projeto temporária. «Quero baixar um vídeo» pediu só o link. O URL sozinho abriu os cinco modos. A frase com melhor qualidade executou <code>dl</code> no vídeo de exemplo. O arquivo já estava na pasta, não foi sobrescrito, e o comando saiu com código 0. Depois, «Não.» encerrou o pedido de playlist sem executar <code>dl</code>.</p>
+        <p class="measure">Isso é um ensaio de uma sessão. Não promove os outros hosts. O registro curto está em <a href="revisao.md">revisao.md</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <p>O texto deste guia é conteúdo original Apache-2.0, Matheus Allvarenga. A imagem da mesa foi gerada com Grok Imagine e fica fora dessa declaração de licença. yt-dlp, gallery-dl, streamlink, ffmpeg e Deno permanecem de fora e conservam as licenças deles. <a href="uso.md">Uso do agente</a> · <a href="seguranca.md">Limites</a> · <a href="../references/roteador.md">Roteador</a></p>
+    </footer>
+  </div>
+  <p id="copy-status" role="status" style="position:absolute;left:-9999px"></p>
+  <script>
+    function announce(message) {
+      const status = document.getElementById("copy-status");
+      status.textContent = "";
+      status.textContent = message;
+    }
+    document.querySelectorAll("button.copy").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const code = button.parentElement.querySelector("code");
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          button.textContent = "Copiado";
+          announce("Comando copiado.");
+        } catch (error) {
+          button.textContent = "Selecione a linha";
+          announce("Não foi possível copiar automaticamente. Selecione o comando e copie manualmente.");
+        }
+        setTimeout(() => { button.textContent = "Copiar"; }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
