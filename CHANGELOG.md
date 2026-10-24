@@ -1,9 +1,9 @@
 # Changelog do repositório
 
-## Video Downloader 2.2.1 — 2026-10-19 — preparação no clone
+## Video Downloader 2.2.1 — 2026-10-20 — publicação
 
 - Patch documental: guia visual (`docs/guia.html` + `docs/mesa.jpg`), evidência estreita do Claude Code e o validador passa a varrer `.html`.
-- O protocolo e o `scripts/dl` não mudam. Tag publicada permanece `video-downloader-v2.2.0`. SHA-256 e ZIP desta unidade ainda não existem.
+- O protocolo e o `scripts/dl` não mudam. Tag `video-downloader-v2.2.1`. ZIP e SHA-256 na release, fora do Git.
 - Claude Code: `manual-verified` no ensaio de 12/10/2026. Os outros hosts desta unidade continuam `not-tested`.
 
 ## Video Downloader 2.2.0 — 2026-10-11 — publicação

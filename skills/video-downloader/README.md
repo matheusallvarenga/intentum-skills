@@ -6,7 +6,7 @@ Skill para um agente baixar vídeo, áudio, galeria ou live pública com o coman
 
 Na abordagem INTENTUM, **clareza** é o link, o modo e a pasta. **Conhecimento** é o que cada modo grava e o que ele não alcança. **Atitude** é executar o comando já decidido e conferir o arquivo.
 
-**Versão do pacote: 2.2.1 · preparação no clone · 19/10/2026.** A tag publicada permanece `video-downloader-v2.2.0` até autorização de publicação desta unidade. Autor: Matheus Allvarenga / INTENTUM.
+**Versão do pacote: 2.2.1 · tag `video-downloader-v2.2.1` · 20/10/2026.** Esta é a release publicada desta unidade. Autor: Matheus Allvarenga / INTENTUM.
 
 [Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Issues](https://github.com/matheusallvarenga/intentum-skills/issues)
 

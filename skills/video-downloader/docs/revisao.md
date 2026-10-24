@@ -1,6 +1,6 @@
 # Revisão
 
-Estado em 19/10/2026: clone preparado como 2.2.1 (guia visual, evidência de host, validador com `.html`). A tag publicada permanece `video-downloader-v2.2.0`. SHA-256 e ZIP da 2.2.1 ainda não existem.
+Estado em 20/10/2026: tag `video-downloader-v2.2.1` publicada. O guia visual entra neste pacote. ZIP e SHA-256 estão na release do GitHub.
 
 | Host | Estado | Escopo |
 |---|---|---|

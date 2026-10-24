@@ -10,11 +10,11 @@ O comando `dl` desta pasta é o roteador já auditado na instalação local em 2
 
 Nenhum host carregou este pacote. Esta entrada é a publicação autorizada da tag `video-downloader-v2.2.0`. Os hosts permanecem `not-tested`.
 
-## 2.2.1 — 2026-10-19 — preparação no clone
+## 2.2.1 — 2026-10-20 — publicação autorizada
 
 Patch documental. O protocolo de pergunta e o `scripts/dl` são os da 2.2.0.
 
 - Guia visual em `docs/guia.html`, com `docs/mesa.jpg`. No GitHub o HTML aparece como fonte, não como página renderizada.
 - `dl-export` continua só nesta máquina (`~/.local/bin`) e não entra no ZIP.
 - Claude Code passou a `manual-verified` no ensaio estreito de 12/10/2026, descrito em `docs/revisao.md`. Os outros hosts permanecem `not-tested`.
-- A tag publicada continua `video-downloader-v2.2.0`. Esta entrada não cria tag, ZIP nem SHA-256.
+- Tag `video-downloader-v2.2.1`. O ZIP e o SHA-256 ficam na release do GitHub, fora do Git.
