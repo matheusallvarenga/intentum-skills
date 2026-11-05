@@ -19,7 +19,7 @@ Publicar na branch main o pacote `skills/video-downloader` 2.2.2 (só texto de p
 - Licença Apache-2.0; titular Matheus Allvarenga (pessoa). INTENTUM é marca e não é endosso.
 - DRM continua fora. Os motores externos não entram no pacote.
 - ZIP: `video-downloader-v2.2.2.zip`.
-- SHA-256: `ca7c28a9f1c22daf6f06c3f30f14872d8e3ed3892ba887acb125a2f8cf7418ba`.
+- SHA-256: `e9933f37e52d491feff0af648baecc2fc63f8f3a3ad271eff096f85581475dec`.
 - [Instalação](../../skills/video-downloader/docs/instalacao.md), [revisão](../../skills/video-downloader/docs/revisao.md), [guia](../../skills/video-downloader/docs/guia.html) e [segurança](../../skills/video-downloader/docs/seguranca.md).
 
 ## Evidências e limites
