@@ -13,7 +13,7 @@ flowchart TD
     mode -->|"Sim"| dest{"Pediu outra pasta sem dizer qual?"}
     dest -->|"Sim"| askDir["Perguntar a pasta, com a padrão recomendada"]
     askDir --> dest
-    dest -->|"Não falou de pasta, ou disse qual"| liveUrl{"Modo vídeo ou teto, e a mensagem indica URL ainda ao vivo?"}
+    dest -->|"Não falou de pasta, ou disse qual"| liveUrl{"Modo vídeo ou teto, e o URL parece live ou ainda não é VOD?"}
     liveUrl -->|"Não"| plan["Confirmar o plano numa frase. Pasta omitida é a padrão."]
     liveUrl -->|"Sim"| askVod["Perguntar: esperar VOD (recomendado), gravar agora, ou desde o início"]
     askVod -->|"Esperar VOD, recusa ou silêncio"| stopWait["Parar sem dl. Se esperou o VOD, repetir o pedido quando sair."]

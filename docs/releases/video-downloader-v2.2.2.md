@@ -8,7 +8,7 @@ Publicar na branch main o pacote `skills/video-downloader` 2.2.2 (só texto de p
 
 ## Conteúdo da versão
 
-- URL ainda ao vivo, modo vídeo ou teto: perguntar esperar o VOD (recomendado), gravar agora ou desde o início. «Melhor qualidade» e o teto não gravam live. Sem indício na mensagem, o agente trata como VOD.
+- URL que parece live, modo vídeo ou teto: confirmar que já é VOD. Sem confirmação, perguntar esperar o VOD (recomendado), gravar agora ou desde o início. «Melhor qualidade» e o teto não gravam live.
 - Espaço livre: volume da pasta de destino, não só o disco de sistema.
 - Leftover `.part` ou faixa solta só some com «sim».
 - Resume: não cravar o format id da tentativa anterior; 403 em casa continua `-4` antes de cookies.
@@ -19,7 +19,7 @@ Publicar na branch main o pacote `skills/video-downloader` 2.2.2 (só texto de p
 - Licença Apache-2.0; titular Matheus Allvarenga (pessoa). INTENTUM é marca e não é endosso.
 - DRM continua fora. Os motores externos não entram no pacote.
 - ZIP: `video-downloader-v2.2.2.zip`.
-- SHA-256: `0f5bf670b59a602c9737d4ec5925b29dcf869507277538b948cf9e28dd673bf3`.
+- SHA-256: `ca7c28a9f1c22daf6f06c3f30f14872d8e3ed3892ba887acb125a2f8cf7418ba`.
 - [Instalação](../../skills/video-downloader/docs/instalacao.md), [revisão](../../skills/video-downloader/docs/revisao.md), [guia](../../skills/video-downloader/docs/guia.html) e [segurança](../../skills/video-downloader/docs/seguranca.md).
 
 ## Evidências e limites

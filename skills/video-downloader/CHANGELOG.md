@@ -8,7 +8,7 @@ Patch documental sobre a 2.2.1. O `scripts/dl` não muda.
 - Espaço: `df` no volume da pasta de destino, não só no disco de sistema.
 - Leftover `.part` ou faixa solta só some com «sim».
 - Resume: não cravar o format id da tentativa anterior; 403 em casa continua `-4` antes de cookies. A regra de resume fica fora da lista de autorizações.
-- Sem indício na mensagem de que o URL ainda está ao vivo, o agente trata como VOD. O teto de qualidade segue a mesma pergunta de esperar o VOD quando há indício.
+- Caminho `/live/` ou «ao vivo»: confirmar que já é VOD antes do plano de vídeo. Sem essa confirmação, perguntar esperar o VOD. O teto segue a mesma pergunta.
 - Whisper, diarização e pacote para IA continuam fora desta unidade.
 
 Tag `video-downloader-v2.2.2`. O ZIP e o SHA-256 ficam na release do GitHub, fora do Git. Não reetiqueta 2.2.0 nem 2.2.1.

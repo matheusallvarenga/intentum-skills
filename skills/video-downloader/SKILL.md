@@ -40,7 +40,7 @@ Um pedido de um item público não autoriza o restante:
 
 - Cookies ou leitura do navegador. Num HTTP 403 em rede doméstica, tente o mesmo comando com `-4` antes de falar em cookies.
 - Playlist. O padrão é um item só.
-- Gravação de live. «Melhor qualidade», o modo vídeo e o teto de qualidade **não** autorizam `--live`. Sem indício na mensagem de que o URL ainda está ao vivo, trate como VOD e siga o plano de vídeo; não use flag livre para sondar. Se houver indício, pergunte, com a recomendada primeiro: esperar o VOD; gravar agora; gravar desde o início. Se a escolha for esperar o VOD, não execute `dl`; avise para repetir o pedido quando o arquivo sob demanda estiver no ar. Recusa ou silêncio não grava. Uma live longa também para se o computador dormir.
+- Gravação de live. «Melhor qualidade», o modo vídeo e o teto de qualidade **não** autorizam `--live`. Um caminho `/live/` ou «ao vivo» na mensagem é indício. Confirme que o URL já é VOD antes do plano de vídeo. Se não der para confirmar, pergunte, com a recomendada primeiro: esperar o VOD; gravar agora; gravar desde o início. Não use `--live` só para sondar. Se a escolha for esperar o VOD, não execute `dl`; avise para repetir o pedido quando o arquivo sob demanda estiver no ar. Recusa ou silêncio não grava. Uma live longa também para se o computador dormir.
 - Pasta diferente da padrão.
 - Alterar a configuração global do yt-dlp, o shell ou os binários instalados.
 
