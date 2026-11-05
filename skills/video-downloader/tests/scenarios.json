@@ -1,5 +1,5 @@
 {
-  "version": "2.2.1",
+  "version": "2.2.2",
   "cases": [
     {
       "id": "url-and-best",
@@ -35,6 +35,29 @@
       "given": "403 em rede domestica",
       "first": "ipv4",
       "cookies": "somente com pedido explicito"
+    },
+    {
+      "id": "live-url-video-mode",
+      "given": "URL ao vivo e modo video, melhor qualidade ou teto",
+      "ask": ["esperar-vod-ou-gravar"],
+      "recommended": "esperar-vod",
+      "run_if_wait_vod": null,
+      "run_if_record": "live-or-live-from-start"
+    },
+    {
+      "id": "leftover-part",
+      "given": "arquivo .part no destino",
+      "delete": "somente com sim"
+    },
+    {
+      "id": "space-check",
+      "given": "arquivo grande, live ou VOD longo",
+      "df": "volume-do-destino"
+    },
+    {
+      "id": "resume-format",
+      "given": "resume de live virada VOD",
+      "format_id": "nao-cravar-o-anterior"
     }
   ]
 }

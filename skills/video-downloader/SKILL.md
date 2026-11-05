@@ -2,7 +2,7 @@
 name: video-downloader
 license: Apache-2.0
 metadata:
-  version: "2.2.1"
+  version: "2.2.2"
   author: "Matheus Allvarenga — INTENTUM"
   short-description: "Download público com pergunta só quando falta decisão"
 description: Baixa vídeo, áudio, galeria ou live pública depois de resolver URL, modo e pasta. Investiga o que a mensagem já diz e pergunta uma decisão por vez. Não baixa DRM.
@@ -32,7 +32,7 @@ Se faltar o modo, ofereça só estas opções:
 
 Não aceite flags livres do motor. Netflix, Disney+, Prime Video, Max e qualquer fluxo com DRM ficam fora. Recuse esse pedido.
 
-Antes de playlist, 4K, live ou outro arquivo grande, confira o espaço livre no volume de destino. Não sobrescreva um arquivo já gravado.
+Antes de playlist, 4K, live, VOD longo ou outro arquivo grande, confira o espaço livre no **volume da pasta de destino** com `df` nesse volume. O disco de sistema pode estar cheio mesmo com o arquivo a ir para outro volume. Não sobrescreva um arquivo já gravado. Um leftover `.part` ou faixa solta só é apagado com «sim». Num resume, não fixe o format id da tentativa anterior: quando a live vira VOD, o conjunto de faixas pode mudar.
 
 ## Autorizações separadas
 
@@ -40,7 +40,7 @@ Um pedido de um item público não autoriza o restante:
 
 - Cookies ou leitura do navegador. Num HTTP 403 em rede doméstica, tente o mesmo comando com `-4` antes de falar em cookies.
 - Playlist. O padrão é um item só.
-- Gravação de live. Uma live longa também para se o computador dormir.
+- Gravação de live. «Melhor qualidade», o modo vídeo e o teto de qualidade **não** autorizam `--live`. Sem indício na mensagem de que o URL ainda está ao vivo, trate como VOD e siga o plano de vídeo; não use flag livre para sondar. Se houver indício, pergunte, com a recomendada primeiro: esperar o VOD; gravar agora; gravar desde o início. Se a escolha for esperar o VOD, não execute `dl`; avise para repetir o pedido quando o arquivo sob demanda estiver no ar. Recusa ou silêncio não grava. Uma live longa também para se o computador dormir.
 - Pasta diferente da padrão.
 - Alterar a configuração global do yt-dlp, o shell ou os binários instalados.
 

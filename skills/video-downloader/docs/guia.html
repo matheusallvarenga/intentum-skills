@@ -187,10 +187,10 @@
 <body>
   <div class="wrap">
     <header class="top">
-      <strong>INTENTUM · Video Downloader · 2.2.1</strong>
+      <strong>INTENTUM · Video Downloader · 2.2.2</strong>
       <a href="../README.md">Voltar ao pacote</a>
     </header>
-    <p class="note">Guia da unidade 2.2.1. No GitHub este HTML aparece como fonte. <code>dl-export</code> fica nesta máquina e não entra no ZIP.</p>
+    <p class="note">Guia da unidade 2.2.2. No GitHub este HTML aparece como fonte. <code>dl-export</code> fica nesta máquina e não entra no ZIP. A tag publicada no GitHub ainda pode ser a 2.2.1 até o envio desta versão.</p>
     <section class="hero arrive">
       <div>
         <h1>Baixe o vídeo no Terminal. A LLM fica fechada.</h1>
@@ -256,7 +256,7 @@
             <div>
               <strong>Abra a pasta e confira o arquivo.</strong>
               <div class="cmd"><pre tabindex="0"><code>open "$HOME/Movies/yt-downloaded-videos"</code></pre><button class="copy" type="button" aria-label="Copiar abertura da pasta de vídeos">Copiar</button></div>
-              <p class="note">QuickTime muitas vezes não toca AV1 dentro de MKV. VLC e IINA tocam. Antes de playlist, 4K ou live, olhe o espaço com <code>df -h /</code>.</p>
+              <p class="note">QuickTime muitas vezes não toca AV1 dentro de MKV. VLC e IINA tocam. Antes de playlist, 4K, live ou VOD longo, olhe o espaço no volume da pasta de destino, por exemplo <code>df -h "$HOME/Movies"</code>. Um leftover <code>.part</code> só some se você disser que sim.</p>
             </div>
           </li>
           <li>
@@ -280,7 +280,7 @@
             <tr><td>Galeria</td><td><code>--gallery</code> chama o gallery-dl. As imagens ficam em subpastas do extrator, dentro da pasta padrão.</td></tr>
             <tr><td>Playlist</td><td>Sem <code>--yes-playlist</code>, só entra um item. A flag baixa a lista inteira.</td></tr>
             <tr><td>403 em casa</td><td>Repita a mesma linha com <code>-4</code>. Isso força IPv4. Cookies vêm depois, e só se você pedir.</td></tr>
-            <tr><td>Live</td><td><code>dl --live "URL"</code> grava até você interromper. O Mac precisa ficar acordado. YouTube desde o início é <code>dl --live-from-start "URL"</code>.</td></tr>
+            <tr><td>Live</td><td>No Terminal, <code>dl "URL"</code> baixa o que o site estiver a servir, inclusive HLS ao vivo. Esperar o VOD é regra do agente, não do comando. Para gravar com streamlink: <code>dl --live "URL"</code>, até você interromper; o Mac precisa ficar acordado. YouTube desde o início: <code>dl --live-from-start "URL"</code>. Num resume, não fixe o format id da tentativa anterior.</td></tr>
             <tr><td>Cookies</td><td>Cookies de navegador só entram quando você os solicita e informa o navegador, por exemplo <code>dl --cookies firefox "URL"</code>. Com <code>--live</code>, essa opção é recusada com código 2 quando o streamlink está instalado. <code>--live-from-start</code> usa yt-dlp e pode receber cookies. Esse caso não foi ensaiado. Não cole cookie na conversa.</td></tr>
             <tr><td>DRM</td><td>Netflix, Disney+, Prime Video e Max ficam de fora. O comando não quebra proteção.</td></tr>
           </tbody>
@@ -300,7 +300,7 @@
           <div class="you"><span class="who">Você</span>Baixa https://www.youtube.com/watch?v=jNQXAC9IVRw na melhor qualidade.</div>
           <div class="agent"><span class="who">Comportamento esperado</span>Confirma o plano numa frase e executa <code>dl</code>. Não pergunta a pasta: vale a padrão.</div>
         </div>
-        <p class="measure" style="margin-top:1.4rem">Uma playlist pedida por inteiro autoriza a lista e ainda pede o modo. Recusa ou silêncio não dispara download. Cookies ou live recusados encerram esse pedido. Recusar a playlist não autoriza baixar um item: isso só ocorre se o pedido de um item continuar explicitamente autorizado. Caso contrário, o agente para.</p>
+        <p class="measure" style="margin-top:1.4rem">Uma playlist pedida por inteiro autoriza a lista e ainda pede o modo. Recusa ou silêncio não dispara download. Cookies ou live recusados encerram esse pedido. Recusar a playlist não autoriza baixar um item: isso só ocorre se o pedido de um item continuar explicitamente autorizado. Caso contrário, o agente para. Sem indício na mensagem de que o URL ainda está ao vivo, o agente trata como VOD. Melhor qualidade e teto não autorizam gravar live.</p>
         <p class="stop measure">Essa conversa gasta cota do modelo. O Terminal, acima, não gasta.</p>
       </div>
     </section>

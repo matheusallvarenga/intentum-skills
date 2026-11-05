@@ -13,4 +13,6 @@
 
 A pasta padrão é `$HOME/Movies/yt-downloaded-videos`. O nome do vídeo e do áudio é `%(title)s [%(id)s].%(ext)s`.
 
+Antes de arquivo grande, o espaço é medido no volume dessa pasta. «Melhor qualidade» e o teto não escolhem a linha Live. Sem indício de URL ao vivo na mensagem, o agente segue a linha de vídeo. Leftover `.part` não entra no roteador: só some com «sim».
+
 Um valor de opção não troca o motor. Playlist só com a flag explícita. Cookies de navegador não vão para o streamlink. A configuração global do yt-dlp guarda o caminho de saída e não o formato.

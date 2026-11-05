@@ -14,7 +14,9 @@ O que ainda falta, fora essa pasta omitida, entra numa pergunta, com a recomenda
 
 Modos fechados: vídeo na melhor qualidade em MKV; só áudio; teto de 360p a 2160p; galeria; live, ou live desde o início.
 
-Um item público não autoriza cookies, a playlist inteira, gravar uma live nem outra pasta. Cada um desses pedidos é uma pergunta separada. Recusa ou silêncio não dispara o download. Cookies ou live recusados param. Playlist recusada fica em um item, ou para.
+Um item público não autoriza cookies, a playlist inteira, gravar uma live nem outra pasta. «Melhor qualidade» e o teto não gravam live. Sem indício na mensagem de que o URL ainda está ao vivo, o agente trata como VOD. Com indício, pergunta se espera o VOD (recomendado), grava agora ou desde o início. Cada um desses pedidos é uma pergunta separada. Recusa ou silêncio não dispara o download. Cookies ou live recusados param. Playlist recusada fica em um item, ou para.
+
+Antes de arquivo grande, o espaço é medido no volume da pasta de destino. Um leftover `.part` só some com «sim». Se a escolha for esperar o VOD, o agente não executa `dl`.
 
 Exemplos:
 

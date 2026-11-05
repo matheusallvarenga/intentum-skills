@@ -26,7 +26,7 @@ flowchart TD
 
 ## Primeira unidade
 
-`skills/limpeza-armazenamento-mac` foi a primeira unidade incluída. `skills/video-downloader` entrou em 11/10/2026. Nas duas, o modo de perguntar foi adaptado ao procedimento, sem depender de outra skill de entrevista.
+`skills/limpeza-armazenamento-mac` foi a primeira unidade incluída. `skills/video-downloader` entrou em 11/10/2026. Nas duas, o modo de perguntar foi adaptado ao procedimento, sem depender de outra skill de entrevista. A 2.2.2 desta unidade é patch documental (live vs VOD, espaço no destino, leftover); o `scripts/dl` permanece o da 2.2.0.
 
 ## Versionamento
 

@@ -1,6 +1,6 @@
 # Revisão
 
-Estado em 20/10/2026: tag `video-downloader-v2.2.1` publicada. O guia visual entra neste pacote. ZIP e SHA-256 estão na release do GitHub.
+Estado em 27/10/2026: 2.2.2 em preparação local. A tag publicada continua `video-downloader-v2.2.1`. O `scripts/dl` não muda. ZIP e SHA-256 da 2.2.2 ainda não existem.
 
 | Host | Estado | Escopo |
 |---|---|---|
@@ -9,7 +9,7 @@ Estado em 20/10/2026: tag `video-downloader-v2.2.1` publicada. O guia visual ent
 | Grok Build | Não testado neste pacote | A skill local foi usada em conversa; isso não é carga desta pasta |
 | ChatGPT, Claude, Grok Bot, Hermes | Não testado | Sem ensaio |
 
-O que a auditoria de 30/09/2026 sustentou, na instalação local: vídeo MKV, áudio sem esse merge, galeria explícita, live explícita, cookies só no pedido, sem troca automática de motor. Live de ponta a ponta não foi gravada.
+O que a auditoria de 30/09/2026 sustentou, na instalação local: vídeo MKV, áudio sem esse merge, galeria explícita, live explícita, cookies só no pedido, sem troca automática de motor. O ensaio de 12/10/2026 não gravou live. A 2.2.2 documenta esperar o VOD quando o URL ainda está ao vivo e o modo é vídeo; isso não é ensaio E2E de gravação.
 
 ## Ensaio de 12/10/2026
 

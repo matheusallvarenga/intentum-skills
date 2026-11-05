@@ -25,7 +25,7 @@ Essa organização é uma aplicação editorial ao catálogo. Cada procedimento 
 | Recurso | Finalidade | Estado |
 |---|---|---|
 | [Limpeza de armazenamento do Mac](skills/limpeza-armazenamento-mac/README.md) | Diagnóstico do disco, perguntas guiadas, backups e limpeza por lotes aprovados | v1.1.5; estrutura e instalação por cópia verificadas; sem teste destrutivo E2E |
-| [Video Downloader](skills/video-downloader/README.md) | Download público com pergunta só quando falta link, modo ou pasta | v2.2.1, tag `video-downloader-v2.2.1`; Claude Code com verificação manual estreita em 12/10/2026 |
+| [Video Downloader](skills/video-downloader/README.md) | Download público com pergunta só quando falta link, modo ou pasta | v2.2.2 em preparação local; tag publicada `video-downloader-v2.2.1`; Claude Code com verificação manual estreita em 12/10/2026 |
 
 > Use $limpeza-armazenamento-mac para diagnosticar meu armazenamento. Não mova nem exclua arquivos nesta etapa.
 
