@@ -1,6 +1,6 @@
 # Revisão
 
-Estado em 27/10/2026: 2.2.2 em preparação local. A tag publicada continua `video-downloader-v2.2.1`. O `scripts/dl` não muda. ZIP e SHA-256 da 2.2.2 ainda não existem.
+Estado em 05/11/2026: 2.2.2 publicada. Tag `video-downloader-v2.2.2`. O `scripts/dl` é o da 2.2.1. O ZIP e o SHA-256 ficam na release, fora do Git.
 
 | Host | Estado | Escopo |
 |---|---|---|

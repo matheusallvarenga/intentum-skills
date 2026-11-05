@@ -1,9 +1,9 @@
 # Changelog do repositório
 
-## Video Downloader 2.2.2 — 2026-10-27 — preparação local
+## Video Downloader 2.2.2 — 2026-11-05 — publicação
 
 - Patch documental: URL ao vivo vs VOD, `df` no volume de destino, leftover `.part` só com «sim», resume sem cravar format id.
-- O `scripts/dl` não muda. Sem tag, ZIP ou push nesta preparação. Não reetiqueta 2.2.0 nem 2.2.1.
+- O `scripts/dl` não muda. Tag `video-downloader-v2.2.2`. ZIP e SHA-256 na release, fora do Git. Não reetiqueta 2.2.0 nem 2.2.1.
 - Claude Code permanece `manual-verified` no ensaio de 12/10/2026; o ramo esperar-VOD não entrou nesse ensaio. Os outros hosts desta unidade continuam `not-tested`.
 
 ## Video Downloader 2.2.1 — 2026-10-20 — publicação

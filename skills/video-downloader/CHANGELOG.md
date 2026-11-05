@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.2.2 — 2026-10-27 — preparação local
+## 2.2.2 — 2026-11-05 — publicação autorizada
 
 Patch documental sobre a 2.2.1. O `scripts/dl` não muda.
 
@@ -11,7 +11,7 @@ Patch documental sobre a 2.2.1. O `scripts/dl` não muda.
 - Sem indício na mensagem de que o URL ainda está ao vivo, o agente trata como VOD. O teto de qualidade segue a mesma pergunta de esperar o VOD quando há indício.
 - Whisper, diarização e pacote para IA continuam fora desta unidade.
 
-Sem tag nem ZIP até autorização de publicação. Não reetiqueta 2.2.0 nem 2.2.1.
+Tag `video-downloader-v2.2.2`. O ZIP e o SHA-256 ficam na release do GitHub, fora do Git. Não reetiqueta 2.2.0 nem 2.2.1.
 
 ## 2.2.1 — 2026-10-20 — publicação autorizada
 

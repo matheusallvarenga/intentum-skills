@@ -1,10 +1,10 @@
 # Video Downloader — 2.2.2
 
-Estado: preparação local · 27/10/2026. Sem tag, ZIP ou push até autorização de publicação. Não reetiqueta `video-downloader-v2.2.0` nem `video-downloader-v2.2.1`.
+Estado: publicação autorizada desta unidade · 05/11/2026. Tag `video-downloader-v2.2.2`. Não reetiqueta `video-downloader-v2.2.0` nem `video-downloader-v2.2.1`.
 
 ## Escopo
 
-Atualizar na branch main o pacote `skills/video-downloader` para 2.2.2 (só texto de protocolo e guias). O `scripts/dl` permanece o da 2.2.0. Depois da autorização: commit, Gage (`aiox-devops`) *pre-push/*push, tag anotada `video-downloader-v2.2.2` no commit da publicação, release com ZIP da pasta e SHA-256. Sem force push. O ZIP não entra no Git.
+Publicar na branch main o pacote `skills/video-downloader` 2.2.2 (só texto de protocolo e guias). O `scripts/dl` permanece o da 2.2.0. Tag anotada `video-downloader-v2.2.2` no commit desta publicação e release com ZIP da pasta e SHA-256. Sem force push. O ZIP não entra no Git. A tag e a release só seguem com o job `validate` verde.
 
 ## Conteúdo da versão
 
@@ -18,8 +18,8 @@ Atualizar na branch main o pacote `skills/video-downloader` para 2.2.2 (só text
 - Codex, ChatGPT, Claude, Grok, Grok Bot e Hermes permanecem `not-tested`.
 - Licença Apache-2.0; titular Matheus Allvarenga (pessoa). INTENTUM é marca e não é endosso.
 - DRM continua fora. Os motores externos não entram no pacote.
-- ZIP (após publicação): `video-downloader-v2.2.2.zip`.
-- SHA-256: TBD.
+- ZIP: `video-downloader-v2.2.2.zip`.
+- SHA-256: `0f5bf670b59a602c9737d4ec5925b29dcf869507277538b948cf9e28dd673bf3`.
 - [Instalação](../../skills/video-downloader/docs/instalacao.md), [revisão](../../skills/video-downloader/docs/revisao.md), [guia](../../skills/video-downloader/docs/guia.html) e [segurança](../../skills/video-downloader/docs/seguranca.md).
 
 ## Evidências e limites

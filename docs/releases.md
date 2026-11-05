@@ -17,7 +17,7 @@ Tag `video-downloader-v2.2.0`: release publicada do Video Downloader 2.2.0. Nota
 
 Tag `video-downloader-v2.2.1`: release publicada do Video Downloader 2.2.1. Notas em [video-downloader-v2.2.1](releases/video-downloader-v2.2.1.md). Claude Code: `manual-verified` (ensaio estreito de 12/10/2026). Os outros hosts desta unidade continuam `not-tested`. Os motores externos não entram no ZIP.
 
-Preparação local `video-downloader` 2.2.2: notas em [video-downloader-v2.2.2](releases/video-downloader-v2.2.2.md). Sem tag nem ZIP até autorização de publicação. Não reetiqueta 2.2.0 nem 2.2.1.
+Tag `video-downloader-v2.2.2`: release publicada do Video Downloader 2.2.2. Notas em [video-downloader-v2.2.2](releases/video-downloader-v2.2.2.md). O `scripts/dl` é o da 2.2.0. Não reetiqueta 2.2.0 nem 2.2.1.
 
 ## Validação local do bootstrap
 
