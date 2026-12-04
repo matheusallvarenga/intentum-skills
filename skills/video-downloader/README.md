@@ -6,7 +6,7 @@ Skill para um agente baixar vídeo, áudio, galeria ou live pública com o coman
 
 Na abordagem INTENTUM, **clareza** é o link, o modo e a pasta. **Conhecimento** é o que cada modo grava e o que ele não alcança. **Atitude** é executar o comando já decidido e conferir o arquivo.
 
-**Versão do pacote: 2.2.1 · tag `video-downloader-v2.2.1` · 20/10/2026.** Esta é a release publicada desta unidade. Autor: Matheus Allvarenga / INTENTUM.
+**Versão do pacote: 2.2.2 · publicação autorizada · 05/11/2026.** Tag `video-downloader-v2.2.2`. Autor: Matheus Allvarenga / INTENTUM.
 
 [Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Issues](https://github.com/matheusallvarenga/intentum-skills/issues)
 
@@ -32,7 +32,7 @@ Não baixa Netflix, Disney+, Prime Video, Max nem outro fluxo com DRM. Não lê 
 |---|---|
 | Comando `dl` desta pasta | Obrigatório |
 | yt-dlp noturno com extra default, gallery-dl, streamlink, ffmpeg e Deno | Dependências externas, cada uma com a licença dela |
-| Pasta de destino com espaço livre | Obrigatório antes de arquivo grande, playlist ou live |
+| Pasta de destino com espaço livre | Obrigatório antes de arquivo grande, playlist, live ou VOD longo; conferir o volume dessa pasta |
 | macOS no computador da pessoa | Onde o fluxo foi operado; o procedimento de decisão vale em outro host que tenha os mesmos comandos |
 
 A compatibilidade por agente está em [docs/revisao.md](docs/revisao.md). Em 12/10/2026 o Claude Code carregou esta pasta numa sessão. Os outros hosts continuam sem esse ensaio.

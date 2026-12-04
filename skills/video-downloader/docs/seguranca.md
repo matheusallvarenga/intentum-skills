@@ -4,7 +4,9 @@ O download grava arquivo. Ele só começa quando o link e o modo estão definido
 
 Cookies exigem um pedido explícito e o nome do navegador. Um erro HTTP 403 não abre o chaveiro. Em rede doméstica, a primeira tentativa é o mesmo download forçando IPv4.
 
-Playlist e live são autorizações próprias. Live longa depende de o computador permanecer acordado e de haver espaço livre.
+Playlist e live são autorizações próprias. «Melhor qualidade» e o teto não gravam live. Um caminho `/live/` exige confirmar que já é VOD antes de `dl` sem `--live`. Live longa depende de o computador permanecer acordado e de haver espaço livre no volume de destino.
+
+Um leftover `.part` ou faixa solta não é apagado sem «sim». Num resume, o format id da tentativa anterior não fica fixo.
 
 DRM fica fora. A skill não pede senha, cookie exportado na conversa nem token.
 

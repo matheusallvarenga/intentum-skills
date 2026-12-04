@@ -44,7 +44,7 @@
       "slug": "video-downloader",
       "kind": "skill",
       "path": "skills/video-downloader",
-      "version": "2.2.1",
+      "version": "2.2.2",
       "description": "Download público de vídeo, áudio, galeria ou live, com pergunta só quando falta decisão.",
       "license": "Apache-2.0",
       "compatibility": {
@@ -62,11 +62,11 @@
         },
         "claude-code": {
           "status": "manual-verified",
-          "evidence": "Em 2026-10-12, Claude Code 2.1.296 com claude-opus-5-5 carregou uma cópia temporária da pasta da tag 2.2.0. O protocolo da 2.2.1 é o mesmo. Pedido sem link perguntou só o link. URL sem modo ofereceu os cinco modos. Melhor qualidade executou dl no vídeo jNQXAC9IVRw; o arquivo já existia e não foi sobrescrito, saída 0. Recusa depois de um pedido de playlist parou. Sem cookies, sem live gravada, sem os outros hosts."
+          "evidence": "Em 2026-10-12, Claude Code 2.1.296 com claude-opus-5-5 carregou uma cópia temporária da pasta da tag 2.2.0. O scripts/dl da 2.2.2 é o mesmo. Pedido sem link perguntou só o link. URL sem modo ofereceu os cinco modos. Melhor qualidade executou dl no vídeo jNQXAC9IVRw; o arquivo já existia e não foi sobrescrito, saída 0. Recusa depois de um pedido de playlist parou. Sem cookies, sem live gravada, sem ensaio do ramo esperar-VOD da 2.2.2, sem os outros hosts."
         },
         "grok": {
           "status": "not-tested",
-          "evidence": "A skill local foi usada em conversa. Isso não é carga desta pasta do catálogo. A unidade 2.2.1 ainda não teve ensaio de descoberta neste host."
+          "evidence": "A skill local foi usada em conversa. Isso não é carga desta pasta do catálogo. A unidade 2.2.2 ainda não teve ensaio de descoberta neste host."
         },
         "grok-bot": {
           "status": "not-tested",

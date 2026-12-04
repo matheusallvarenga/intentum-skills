@@ -17,6 +17,8 @@ Tag `video-downloader-v2.2.0`: release publicada do Video Downloader 2.2.0. Nota
 
 Tag `video-downloader-v2.2.1`: release publicada do Video Downloader 2.2.1. Notas em [video-downloader-v2.2.1](releases/video-downloader-v2.2.1.md). Claude Code: `manual-verified` (ensaio estreito de 12/10/2026). Os outros hosts desta unidade continuam `not-tested`. Os motores externos não entram no ZIP.
 
+Tag `video-downloader-v2.2.2`: release publicada do Video Downloader 2.2.2. Notas em [video-downloader-v2.2.2](releases/video-downloader-v2.2.2.md). O `scripts/dl` é o da 2.2.0. Não reetiqueta 2.2.0 nem 2.2.1.
+
 ## Validação local do bootstrap
 
 `python3 scripts/validate.py` passou. Cinco cenários negativos em cópias temporárias foram recusados: slug duplicado, caminho fora do escopo, versão divergente, ausência de evidência de compatibilidade e link local quebrado. A execução do workflow no GitHub ainda depende do primeiro push; não foi declarada como aprovada.
