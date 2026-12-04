@@ -1,0 +1,35 @@
+%% BEGIN DIAGRAM AUL-F02 v1.0.0
+%% AUL-F02 v1.0.0 | 2026-10-29 | Contrato documental da skill 1.0.1
+flowchart TD
+    start(["Etapa solicitada e escopo autorizado"])
+    contract["Nova tentativa: contrato, inputs e dependências por hash; outputs exclusivos"]
+    pin["Supervisor fixa contrato fora dos outputs; revisão usa artefato do produtor pinado"]
+    dispatch["Agente nativo ou CLI disponível e autorizada; observar sessão ou processo real"]
+    returned{"Retorno observável e interpretável?"}
+    failure(["Preservar falha, timeout e efeitos; AUL-F03 antes de nova tentativa"])
+    receipt["Guardar resposta bruta e recibo; supervisor fixa hash do processo CLI"]
+    check["Verificar contrato, pins, artefatos, schema, findings e limitações"]
+    mechanical{"Integridade mecânica válida?"}
+    invalid(["Bloquear aceite; registrar evidência e nova tentativa sem editar histórico"])
+    independent["Revisor independente recebe artefato/hash ou delta explícito; produtor não aprova conteúdo"]
+    findings{"Achado grave atual ou resolução apenas autodeclarada?"}
+    blocked["Gate de conteúdo aberto; preservar achados; falta de recurso não resolve"]
+    correction{"Correção delimitada possível e autorizada?"}
+    new["Nova versão e tentativa; invalidar derivados/revisões atingidos; revisar novo hash"]
+    content["Registrar decisão de conteúdo separada: revisor, alcance e evidência"]
+    acoustic{"Revisão perceptiva exigida foi realmente feita no alcance pedido?"}
+    fidelity["Registrar nível: amostragem ou integral; intervalos, responsável e limites"]
+    unverified["Fidelidade pendente; ASR, hash e consenso não certificam áudio"]
+    result(["Parecer: estado técnico, gate de conteúdo e fidelidade separados"])
+    start --> contract --> pin --> dispatch --> returned
+    returned -->|"Não"| failure
+    returned -->|"Sim"| receipt --> check --> mechanical
+    mechanical -->|"Não"| invalid
+    mechanical -->|"Sim: não é aceite de conteúdo"| independent --> findings
+    findings -->|"Sim"| blocked --> correction
+    correction -->|"Sim"| new --> contract
+    correction -->|"Não"| result
+    findings -->|"Não"| content --> acoustic
+    acoustic -->|"Sim"| fidelity --> result
+    acoustic -->|"Não ou não solicitada"| unverified --> result
+%% END DIAGRAM AUL-F02 v1.0.0

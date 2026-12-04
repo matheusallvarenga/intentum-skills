@@ -8,10 +8,11 @@ O validador usa Python 3.9+ e biblioteca padrão. Ele lê o catálogo e document
 
 ```sh
 python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s skills/arquivamento-de-aulas/tests -v
 python3 scripts/validate.py
 ```
 
-O workflow de CI executa esses dois comandos. A licença `PENDING` é aceita no desenvolvimento. Os 27 testes usam diretórios temporários e dados sintéticos, incluindo casos válidos, tipos incorretos, arquivos ausentes, versões divergentes, links inválidos ou com capitalização incorreta, caminhos externos, links simbólicos, privacidade e licença pendente. As asserções de rejeição conferem a mensagem pertinente, não apenas a presença de algum erro. A remoção automática se limita aos diretórios temporários criados pelo próprio teste.
+O workflow de CI executa os testes raiz, a suíte dos helpers de Arquivamento de aulas e a validação do catálogo. A suíte da unidade usa fixtures/subprocessos locais, não modelos nem mídia pessoal; seus resultados e limites pertencem à versão testada. A licença `PENDING` é aceita no desenvolvimento. Os 27 testes usam diretórios temporários e dados sintéticos, incluindo casos válidos, tipos incorretos, arquivos ausentes, versões divergentes, links inválidos ou com capitalização incorreta, caminhos externos, links simbólicos, privacidade e licença pendente. As asserções de rejeição conferem a mensagem pertinente, não apenas a presença de algum erro. A remoção automática se limita aos diretórios temporários criados pelo próprio teste.
 
 ## Verificação adicional para publicação
 

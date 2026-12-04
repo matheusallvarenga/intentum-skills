@@ -1,5 +1,16 @@
 # Changelog do repositório
 
+## Arquivamento de aulas 1.0.1 — 2026-10-29 — preparação local
+
+- Claude Code Companion autenticado: sete casos textuais e fonte explícita conferidos com claude-opus-5-5; novas ressalvas documentadas, pendentes antes da publicação. Sem ASR/E2E ou invocação nativa comprovados.
+
+- Ensaio complementar Grok via companion: carga explícita e sete casos textuais; Claude Companion bloqueado por ausência de login. Evidências e limites documentados, sem promover descoberta automática ou E2E.
+
+- Nova unidade autocontida, derivada da versão local 1.0.0 com testes antecedentes preservados e correções de supervisão/gates identificadas na revisão.
+- Documentação pública, triagem guiada, matriz de hosts, diagramas identificados e critérios de homologação acústica separados.
+- Licença Apache-2.0 e avisos; nenhum modelo, mídia, gravação ou log pessoal distribuído.
+- Compatibilidade descrita por evidência do pacote, sem herdar automaticamente ensaios da instalação pessoal. Sem commit, push, tag ou release nesta preparação.
+
 ## Video Downloader 2.2.1 — 2026-10-20 — publicação
 
 - Patch documental: guia visual (`docs/guia.html` + `docs/mesa.jpg`), evidência estreita do Claude Code e o validador passa a varrer `.html`.

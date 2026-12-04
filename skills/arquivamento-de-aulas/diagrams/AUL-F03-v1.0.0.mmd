@@ -1,0 +1,34 @@
+%% BEGIN DIAGRAM AUL-F03 v1.0.0
+%% AUL-F03 v1.0.0 | 2026-10-29 | Contrato documental da skill 1.0.1
+flowchart TD
+    start(["Retomada, interrupção ou mudança de versão/ferramenta"])
+    inspect["Ler checkpoint; conferir processo real, logs, arquivos e efeitos externos"]
+    active{"Processo ainda ativo?"}
+    observe(["Observar ou aguardar conforme escopo; não redisparar"])
+    reconcile["Reconciliar pins confiáveis, fonte, contratos e saídas atuais"]
+    uncertain{"Escrita externa incerta?"}
+    remote["Conferir conta, pasta e objeto no destino antes de repetir por outro canal"]
+    confirmed{"Efeito confirmado?"}
+    pending(["Preservar estado; registrar bloqueio e próxima ação"])
+    changed{"Fonte, derivado, contrato ou ferramenta mudou?"}
+    invalidate["Preservar histórico; invalidar cadeia afetada e delimitar nova versão"]
+    reuse["Reutilizar somente etapas verificadas e ainda válidas"]
+    authorized{"Próxima ação coberta por recursos e autorização?"}
+    attempt["Nova pasta/ID para correção, timeout ou interrupção; não repinar histórico"]
+    run["Executar etapa delimitada e AUL-F02; gravar checkpoint antes e depois"]
+    review["Rever SKILL e referências; atualizar docs e diagramas quando contrato mudar"]
+    verify["Validar estrutura, links, versões e cenários por host; registrar limites"]
+    end(["Estado reconciliado e entrega explícita; manutenção futura sem agendamento automático"])
+    start --> inspect --> active
+    active -->|"Sim"| observe
+    active -->|"Não"| reconcile --> uncertain
+    uncertain -->|"Sim"| remote --> confirmed
+    confirmed -->|"Não"| pending
+    confirmed -->|"Sim"| changed
+    uncertain -->|"Não"| changed
+    changed -->|"Sim"| invalidate --> reuse
+    changed -->|"Não"| reuse
+    reuse --> authorized
+    authorized -->|"Não"| pending
+    authorized -->|"Sim"| attempt --> run --> review --> verify --> end
+%% END DIAGRAM AUL-F03 v1.0.0

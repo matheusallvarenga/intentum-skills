@@ -1,0 +1,4 @@
+interface:
+  display_name: "Arquivamento de aulas"
+  short_description: "Orquestre aulas, transcrição e auditoria dos arquivos"
+  default_prompt: "Use $arquivamento-de-aulas para orquestrar este lote com processamento local, revisão independente, semântica, chunks e auditoria final."

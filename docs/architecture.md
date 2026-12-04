@@ -26,7 +26,7 @@ flowchart TD
 
 ## Primeira unidade
 
-`skills/limpeza-armazenamento-mac` foi a primeira unidade incluída. `skills/video-downloader` entrou em 11/10/2026. Nas duas, o modo de perguntar foi adaptado ao procedimento, sem depender de outra skill de entrevista.
+`skills/limpeza-armazenamento-mac` foi a primeira unidade incluída. `skills/video-downloader` entrou em 11/10/2026. Nas duas, o modo de perguntar foi adaptado ao procedimento, sem depender de outra skill de entrevista. `skills/arquivamento-de-aulas` é a terceira unidade, em preparação local 1.0.1 em 29/10/2026, com núcleo compartilhado, helpers portáteis e documentação específica por host. Não herda os estados de compatibilidade das duas anteriores.
 
 ## Versionamento
 

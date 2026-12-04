@@ -77,6 +77,44 @@
           "evidence": "Nenhuma validação de execução neste host."
         }
       }
+    },
+    {
+      "slug": "arquivamento-de-aulas",
+      "kind": "skill",
+      "path": "skills/arquivamento-de-aulas",
+      "version": "1.0.1",
+      "description": "Captura assistida, transcrição local e arquivo de aulas com revisão, semântica, chunks e destinos verificáveis.",
+      "license": "Apache-2.0",
+      "compatibility": {
+        "codex": {
+          "status": "manual-verified",
+          "evidence": "CLI 0.165.0: cópia de projeto 1.0.1 lida por caminho explícito e três casos textuais sintéticos AUL-01/03/07 observados; sem mídia, ASR ou exclusão pelo host. Modelo não exposto no JSONL; descoberta implícita/seleção automática não comprovadas. Ver docs/revisao.md."
+        },
+        "chatgpt": {
+          "status": "not-tested",
+          "evidence": "Guia de adaptação e limites documentados; sem descoberta, invocação ou comportamento observado neste host para 1.0.1. Não presume acesso ao computador ou equivalência com CLI."
+        },
+        "claude": {
+          "status": "not-tested",
+          "evidence": "Guia de adaptação e limites documentados; sem descoberta, invocação ou comportamento observado neste host para 1.0.1. Não presume acesso ao computador ou equivalência com CLI."
+        },
+        "claude-code": {
+          "status": "manual-verified",
+          "evidence": "2026-10-29: Claude Code 2.1.312 via Companion autenticado, metadados claude-opus-5-5; carga explícita da cópia 1.0.1 e sete casos textuais sintéticos observados, somente Read/Glob/Grep. Sem invocação pela ferramenta Skill, descoberta da origem, ASR ou E2E comprovados. Parecer exige tratar ressalvas antes da publicação. Ver docs/revisao.md."
+        },
+        "grok": {
+          "status": "manual-verified",
+          "evidence": "Em 2026-10-29, Grok 1.0.70 via companion leu explicitamente quatro arquivos da cópia 1.0.1; sete casos textuais sintéticos observados. Metadados: grok-4.7-build, esforço medium. inspect indicou projectTrusted=false; descoberta inicial/automática não comprovada. Sem ASR, cópia de mídia ou teste E2E. AUL-12 omitiu opção de verificação parcial. Ver docs/revisao.md."
+        },
+        "grok-bot": {
+          "status": "not-tested",
+          "evidence": "Guia de adaptação e limites documentados; sem descoberta, invocação ou comportamento observado neste host para 1.0.1. Não presume acesso ao computador ou equivalência com CLI."
+        },
+        "hermes": {
+          "status": "not-tested",
+          "evidence": "Guia de adaptação e limites documentados; sem descoberta, invocação ou comportamento observado neste host para 1.0.1. Não presume acesso ao computador ou equivalência com CLI."
+        }
+      }
     }
   ]
 }

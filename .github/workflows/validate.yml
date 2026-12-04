@@ -15,5 +15,7 @@ jobs:
           persist-credentials: false
       - name: Test catalog validator with synthetic fixtures
         run: python3 -m unittest discover -s tests -v
+      - name: Test lesson archive helpers with synthetic fixtures
+        run: python3 -m unittest discover -s skills/arquivamento-de-aulas/tests -v
       - name: Validate documentation and catalog
         run: python3 scripts/validate.py

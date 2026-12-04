@@ -20,3 +20,8 @@ Tag `video-downloader-v2.2.1`: release publicada do Video Downloader 2.2.1. Nota
 ## Validação local do bootstrap
 
 `python3 scripts/validate.py` passou. Cinco cenários negativos em cópias temporárias foram recusados: slug duplicado, caminho fora do escopo, versão divergente, ausência de evidência de compatibilidade e link local quebrado. A execução do workflow no GitHub ainda depende do primeiro push; não foi declarada como aprovada.
+
+
+## Preparação de Arquivamento de aulas
+
+A unidade 1.0.1 está preparada localmente; [escopo e condições](releases/arquivamento-de-aulas-v1.0.1.md). Não há tag, asset ou release desta unidade criada por essa preparação. Licença, validação e parecer não substituem a decisão de publicação do mantenedor.

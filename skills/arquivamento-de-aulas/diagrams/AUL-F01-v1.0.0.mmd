@@ -1,0 +1,48 @@
+%% BEGIN DIAGRAM AUL-F01 v1.0.0
+%% AUL-F01 v1.0.0 | 2026-10-29 | Contrato documental da skill 1.0.1
+flowchart TD
+    start(["Pedido e arquivos existentes"])
+    scope["Confirmar aula, etapas, saídas e destinos; registrar autorizações"]
+    ready{"Identidade e recursos confirmados?"}
+    pending(["Preservar fonte e registrar bloqueio ou decisão pendente"])
+    capture{"Captura solicitada e necessária?"}
+    get["Captura autorizada; conferir arquivo final no disco"]
+    media["Inventariar mídia, streams, duração e SHA-256; validar decodificação"]
+    valid{"Mídia íntegra e identificada?"}
+    steps{"Transcrição ou derivados solicitados?"}
+    audio["Extrair sem sobrescrita; preservar áudio de arquivo e offsets"]
+    asr["Descobrir motor e modelo locais; testar trecho; uma aula por vez"]
+    available{"Runtime local funciona?"}
+    raw["ASR local: salvar JSON bruto, parâmetros, versões e hash"]
+    review["Registrar revisão real contra áudio e intervalos; sem escuta: rascunho"]
+    derived{"Semântica ou chunks solicitados?"}
+    know["Normalizar; gerar derivados com texto e segmentos rastreáveis"]
+    gates["Aplicar AUL-F02: contratos, revisão independente e gates"]
+    accepted{"Gates solicitados satisfeitos?"}
+    draft["Delimitar rascunho técnico e achados abertos; não certificar"]
+    archive["Copiar somente destinos autorizados, sem substituir; conferir cada um"]
+    destinations{"Todas as etapas e destinos solicitados verificados?"}
+    partial(["Entrega parcial: índice, evidências, pendências e próxima ação"])
+    done(["Conclusão técnica no escopo; declaração acústica separada e fundamentada"])
+    start --> scope --> ready
+    ready -->|"Não"| pending
+    ready -->|"Sim"| capture
+    capture -->|"Sim"| get --> media
+    capture -->|"Não: arquivo existente"| media
+    media --> valid
+    valid -->|"Não"| pending
+    valid -->|"Sim"| steps
+    steps -->|"Não"| archive
+    steps -->|"Sim"| audio --> asr --> available
+    available -->|"Não: sem baixar ou enviar áudio por fallback"| pending
+    available -->|"Sim"| raw --> review --> derived
+    derived -->|"Sim"| know --> gates
+    derived -->|"Não"| gates
+    gates --> accepted
+    accepted -->|"Sim"| archive
+    accepted -->|"Não"| draft
+    draft -->|"Entrega anotada dentro do escopo autorizado"| archive
+    archive --> destinations
+    destinations -->|"Não"| partial
+    destinations -->|"Sim"| done
+%% END DIAGRAM AUL-F01 v1.0.0

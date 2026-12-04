@@ -2,6 +2,8 @@
 
 O objetivo do catálogo é atender os agentes usados pela INTENTUM sem confundir portabilidade de instruções com acesso técnico às ferramentas.
 
+As evidências históricas da tabela abaixo são da unidade de limpeza do Mac. Elas não se transferem para outra skill. Para Arquivamento de aulas, consulte a [matriz específica do pacote](../skills/arquivamento-de-aulas/docs/compatibilidade.md); o [catálogo](../catalog.json) registra o estado de cada unidade/host.
+
 | Agente | Evidência neste repositório | Como tratar inicialmente |
 |---|---|---|
 | Codex | CLI 0.154.0: descoberta e carga explícita da 1.1.4; diagnóstico sintético por ferramenta restrita | [Verificação manual delimitada](../docs/reviews/final-2026-10-02.md); sem ativação implícita ou limpeza destrutiva E2E |

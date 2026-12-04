@@ -1,0 +1,42 @@
+%% BEGIN DIAGRAM AUL-S01 v1.0.0
+%% AUL-S01 v1.0.0 | 2026-10-29 | Contrato documental da skill 1.0.1
+sequenceDiagram
+    actor U as Usuário
+    participant O as Orquestrador/supervisor
+    participant L as Ferramentas locais
+    participant P as Produtor agente/CLI
+    participant R as Revisor independente
+    participant D as Cada destino autorizado
+    U->>O: Pedido, fonte, etapas e destinos autorizados
+    O->>L: Inventariar, preservar mídia e hashes; capturar apenas se solicitado
+    L-->>O: Arquivo final e evidência observada
+    opt Transcrição solicitada e runtime local verificado
+        O->>L: Extrair áudio e executar ASR com modelo local
+        L-->>O: Áudio, JSON bruto, parâmetros e hashes
+        O->>L: Normalizar e gerar chunks solicitados
+        L-->>O: Texto, segmentos, referências e validação mecânica
+    end
+    opt Delegação solicitada e recurso autorizado disponível
+        O->>O: Contrato, entradas mínimas e pins fora dos outputs
+        O->>P: Tarefa delimitada; fonte somente leitura; saída exclusiva
+        P-->>O: Artefatos e resposta bruta ou falha/timeout
+        O->>O: Observar processo/job e conferir recibo, hashes e schema
+        alt Falha, timeout ou retorno inválido
+            O->>O: Preservar tentativa e reconciliar efeitos conforme AUL-F03
+        else Retorno mecânico válido
+            O->>R: Contrato de revisão do artefato/hash ou delta e dependências fixadas
+            R-->>O: Parecer independente, findings, limites e evidências
+            O->>O: Conferir cadeia e decidir conteúdo separadamente
+        end
+    end
+    O->>O: Registrar nível real de escuta, incertezas e gates abertos
+    Note over O,R: Major/critical não fecha por timeout, consenso ou falta de recurso
+    loop Cada destino solicitado, com alcance da entrega delimitado
+        O->>D: Copiar arquivos autorizados sem substituição silenciosa
+        O->>D: Reabrir e conferir objeto/arquivos, bytes e hashes disponíveis
+        D-->>O: Evidência daquele destino ou limite/falha observado
+        O->>O: Registrar estado individual; um destino não confirma outro
+    end
+    O-->>U: Índice, estado técnico, revisão acústica e pendências separados
+    Note over U,D: Originais preservados; limpeza separada; nenhuma certificação automática
+%% END DIAGRAM AUL-S01 v1.0.0
