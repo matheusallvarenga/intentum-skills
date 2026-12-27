@@ -120,61 +120,61 @@
       "slug": "newsletter-archiving",
       "kind": "skill",
       "path": "skills/newsletter-archiving",
-      "version": "1.2.1",
-      "description": "Arquivamento guiado de newsletters com PDF, nota no Obsidian, materiais e transcrições opcionais.",
+      "version": "1.3.0",
+      "description": "Arquiva newsletters no Obsidian com PDF, materiais e transcrições. Perfis Universal, InfinityOS e Personalizado.",
       "license": "Apache-2.0",
       "compatibility": {
         "codex": {
           "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "evidence": "2026-12-27 · 1.3.0 · Codex CLI · CX13 · Astra 6.3. Primeira rodada na 0.180.0-alpha.5.1. Na repetição, essa CLI e a 0.163.0 não iniciaram o servidor local por restrição de permissão."
         },
         "chatgpt": {
           "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "evidence": "2026-12-27 · 1.3.0 · ChatGPT · Sessão de trabalho. Testes locais do mantenedor separados. Sem invocação nativa independente pelo ChatGPT."
         },
         "claude": {
-          "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "status": "manual-verified",
+          "evidence": "2026-12-27 · 1.3.0 · Claude Desktop · CA13R · Opus 5.6. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. VM Linux aarch64, pasta em leitura. Coletor opcional ausente na rodada inicial. Sem prova de execução nativa no macOS."
         },
         "claude-code": {
-          "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "status": "manual-verified",
+          "evidence": "2026-12-27 · 1.3.0 · Claude Code 2.1.358 · CC13R · Fable 5.2. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. Avisos locais de regras de permissão e cancelamento de hook ao sair, após a suíte."
         },
         "grok": {
-          "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "status": "manual-verified",
+          "evidence": "2026-12-27 · 1.3.0 · Grok CLI 2.0.25 · GR13R · Grok 4.7. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. 11 erros de inicialização de hooks informados pelo cliente. A suíte terminou sem falhas."
         },
         "grok-build": {
-          "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "status": "manual-verified",
+          "evidence": "2026-12-27 · 1.3.0 · Grok Build · GX13R · Grok 4.7 High. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. macOS. Comandos aprovados individualmente. Busca de memória e limpeza adicional recusadas na rodada inicial."
         },
         "grok-bot": {
-          "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "status": "manual-verified",
+          "evidence": "2026-12-27 · 1.3.0 · Grok Bot · GB13R · modelo não exibido. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. 15,268 s no macOS. No ensaio inicial indicou ausência no catálogo nativo."
         },
         "antigravity": {
-          "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "status": "manual-verified",
+          "evidence": "2026-12-27 · 1.3.0 · Antigravity Desktop · AA13R · Gemini Neon Medium. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. 7,798 s em macOS, sem rede no ambiente dos testes. Leitura pontual das referências."
         },
         "antigravity-cli": {
           "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "evidence": "2026-12-27 · 1.3.0 · Antigravity CLI 1.6.4 · AG13B e AG13R · Gemini 4 Neon Low. Na revisão, sandbox-exec retornou 71 antes da execução. A primeira rodada foi concluída em 11,793 s."
         },
         "gemini": {
           "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "evidence": "2026-12-27 · 1.3.0 · Gemini Desktop · GMAPP13 · Neon Alto. O modo Chat informou bloqueio de leitura local. Sem execução."
         },
         "gemini-cli": {
           "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "evidence": "2026-12-27 · 1.3.0 · Gemini CLI · GM13B. Falha de acesso #3501 na inicialização. Sem execução. Nenhum login adicional autorizado."
         },
         "claude-duet": {
           "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "evidence": "2026-12-27 · 1.3.0 · Claude Duet · Sem envio. Campo principal ocupado por rascunho. Sem conversa independente disponível para o ensaio."
         },
         "hermes": {
           "status": "not-tested",
-          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+          "evidence": "2026-12-27 · 1.3.0 · Hermes · Fora da rodada local. Sem sessão de teste identificada para a candidata."
         }
       }
     }

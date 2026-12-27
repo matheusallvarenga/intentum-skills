@@ -10,7 +10,7 @@
 
 ## Planejar destinos
 
-- Nota no cofre em `persons/<autor>/<publicacao>/<base>.md`. Procurar primeiro a pasta existente. Exemplo fictício para Ana Luz em `persons/ana-luz/cartas`. Confirmar destinos novos na prévia.
+- Aplicar a [pasta do perfil](profiles.md). Exemplo InfinityOS em `persons/<autor>/<publicacao>/<base>.md`. Procurar primeiro a pasta existente. Exemplo fictício para Ana Luz em `persons/ana-luz/cartas`. Confirmar destinos novos na prévia.
 - Gerar a base com data editorial, título e sufixo. Usar dia de dois dígitos, mês entre Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez e últimos dois dígitos do ano. Exemplo `04Dez26-mare-leitura-2-newsletter`. Normalizar o título com NFKD, retirar acentos, converter para minúsculas e trocar grupos não alfanuméricos por um hífen. Remover hífens das pontas. Não renomear legados. Apresentar exceções para títulos sem transliteração simples, nomes longos ou colisões.
 - Confirmar que a raiz indicada é o volume montado esperado. Nunca criar uma pasta que simule o disco. Sem extras salvar em `<volume>/<autor>/<base>.pdf`. Com extras usar `<volume>/<autor>/<base>/<base>.pdf`. Dentro da pasta da edição organizar os demais itens por tema ou tipo, por exemplo `imagens/`, `materiais/`. Se já houver PDF na outra disposição, pedir decisão antes de mover ou duplicar.
 - Não usar títulos da web como caminhos diretos. Rejeitar componentes absolutos, travessias de pasta e links simbólicos. Não reutilizar pastas de autores homônimos sem conferir a identidade.

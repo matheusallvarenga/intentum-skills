@@ -148,6 +148,40 @@ def draft(args, cues):
     desc = "Transcrição de vídeo com legendas " + source + " do YouTube."
     quote = lambda text: json.dumps(text, ensure_ascii=False)
     text = render(cues, args.id)
+    if getattr(args, "profile", "infinityos") != "infinityos":
+        if __package__:
+            from . import archive_profiles
+        else:
+            import archive_profiles
+        raw = None
+        if args.mapping:
+            path = args.mapping
+            if (not path.is_absolute() or ".." in path.parts or
+                    any(x.is_symlink() for x in [path, *path.parents]) or
+                    path.suffix != ".json" or not path.is_file() or path.stat().st_size > 32768):
+                raise ValueError("mapa inválido")
+            raw = path.read_text(encoding="utf-8-sig")
+        profile = archive_profiles.load(args.profile, raw)
+        values = {"title": args.title, "author": [args.author], "origin": "third-party",
+                  "source": [video_url], "related": ["[[" + args.newsletter + "]]"],
+                  "links": [args.article], "tags": ["transcript"]}
+        header = "\n".join(quote(profile.fields[k]) + ": " + quote(v) for k, v in values.items())
+        src, points, transcript = profile.transcript
+        return f"""---
+{header}
+---
+# {args.title}
+
+## {src}
+- [Vídeo no YouTube]({video_url}) · {published:%d/%m/%Y} · {safe_text(args.author)}
+- Newsletter associada · [[{args.newsletter}|Ler a edição]]
+- Legendas {source}, sem revisão pelo áudio.
+
+## {points}
+
+## {transcript}
+
+{text}"""
     return f"""---
 tags:
   - type/transcript
@@ -195,7 +229,11 @@ def main():
         note.add_argument("--" + name, required=True)
     note.add_argument("--context", choices=["learning", "professional", "knowledge"], default="learning")
     note.add_argument("--automatic", action="store_true")
+    note.add_argument("--profile", choices=("universal", "infinityos", "custom"), default="infinityos")
+    note.add_argument("--mapping", type=Path, help="Caminho absoluto do mapa JSON para custom")
     args = parser.parse_args()
+    if args.op == "draft" and (args.profile == "custom") != bool(args.mapping):
+        parser.error("Use --mapping apenas e sempre com --profile custom")
     if args.op == "discover":
         data = sys.stdin.buffer.read(LIMIT + 1)
     else:

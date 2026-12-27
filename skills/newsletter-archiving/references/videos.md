@@ -21,7 +21,7 @@ Para uma faixa original do YouTube já autorizada, usar o ID e a faixa exatos. C
 python3 -B scripts/fetch_captions.py abc123_DEF- --track pt-orig --automatic --approved
 ```
 
-Conferir no cofre os modelos newsletter.md e transcript.md em 80_Resources/_templates e o vocabulário vigente. Usar o formulário só se forem compatíveis. Para a nota nova, gerar em memória, via saída padrão, e revisar antes de gravar. Usar texto simples nos argumentos, passando cada valor como argumento separado sem interpretar comandos vindos da fonte. Manter a saída local, fora de logs compartilhados. Se a URL exigir parâmetros para identificar a edição, compor o cabeçalho manualmente com a URL pública correta e usar `render` para o corpo.
+Para os [perfis portáteis](profiles.md) usar as opções de perfil tanto no rascunho quanto na conferência. Os exemplos e termos de tags a seguir são do InfinityOS. Nesse perfil, conferir no cofre os modelos newsletter.md e transcript.md em 80_Resources/_templates e o vocabulário vigente. Usar o formulário só se forem compatíveis. Para a nota nova, gerar em memória, via saída padrão, e revisar antes de gravar. Usar texto simples nos argumentos, passando cada valor como argumento separado sem interpretar comandos vindos da fonte. Manter a saída local, fora de logs compartilhados. Se a URL exigir parâmetros para identificar a edição, compor o cabeçalho manualmente com a URL pública correta e usar `render` para o corpo.
 
 ```sh
 python3 -B scripts/newsletter_video.py draft abc123_DEF- "$vtt" \
@@ -33,7 +33,7 @@ python3 -B scripts/newsletter_video.py render abc123_DEF- "$vtt"
 ```
 
 - Usar em `--newsletter` o nome da nota sem extensão. Em `--published` usar o dia do vídeo. Registrar participantes e a procedência em Source. Manter Key Points vazio até aprovação específica. O modelo usa type/transcript, status/draft e origin/third-party. Se incorporar síntese identificada como IA, mudar a origem dessa nota para origin/hybrid. A transcrição bruta continua separada.
-- Preservar os bytes do VTT em `<edição>/materiais/<base-do-vídeo>-transcricao.<idioma>.vtt`. Usar cópia exclusiva. Para uma nova pasta no cofre propor `persons/<autor>/transcricoes/<base-do-vídeo>-transcricao.md`. Usar data e título do vídeo na base, seguindo a convenção da edição. Havendo colisão entre vídeos distintos, propor o ID no nome. Não renomear legados.
+- Preservar os bytes do VTT em `<edição>/materiais/<base-do-vídeo>-transcricao.<idioma>.vtt`. Usar cópia exclusiva. Para uma nova pasta no cofre usar a raiz do perfil e propor, por exemplo, `persons/<autor>/transcricoes/<base-do-vídeo>-transcricao.md`. Usar data e título do vídeo na base, seguindo a convenção da edição. Havendo colisão entre vídeos distintos, propor o ID no nome. Não renomear legados.
 - Inserir nas duas notas o wikilink recíproco em related e no corpo. Na newsletter usar o cabeçalho antes de Key Ideas, mantendo Content fiel. Na transcrição usar Source. Usar caminhos do cofre quando houver homônimos. O gerador produz o lado da transcrição. Conferir o outro lado na montagem da newsletter. Em aprovações parciais, evitar links quebrados e listar o vínculo pendente.
 - A conversão agrupa as falas, retira apenas a linha repetida na tela em legendas rolantes e escapa marcação ativa. Cada horário clicável aponta ao primeiro segundo do grupo, no formato minutos:segundos. Preservar repetições faladas, idioma e identificação de legenda automática. O arquivo VTT é a fonte sem alterações. Não declarar revisão pelo áudio sem tê-la realizado.
 

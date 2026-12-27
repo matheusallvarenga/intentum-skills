@@ -156,7 +156,7 @@ class VideoArchiveTests(unittest.TestCase):
         r = json.loads(p.stdout)
         self.assertEqual(r["estado"], "revisao", r)
         self.assertEqual(r["videos"][0]["trechos"], 2)
-        self.assertEqual(r["versao"], "1.2")
+        self.assertEqual(r["versao"], "1.3.0")
         self.assertNotIn("Bom dia", p.stdout)
         self.assertEqual(self.run_check(*self.pair, "--confirm", r["recibo"])["estado"], "completo")
         self.assertEqual(self.snapshot(), before)

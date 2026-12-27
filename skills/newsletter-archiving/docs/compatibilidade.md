@@ -1,5 +1,29 @@
 # Compatibilidade e evidências
 
+## Candidata do catálogo 1.3.0 · 27/12/2026
+
+Foi solicitado a cada cliente acionado que lesse a unidade pelo caminho explícito a partir do Mac, informasse versão e prefixo da assinatura e rodasse a suíte sintética. O diagnóstico retornou `9b9247e3411b23c73eb79be97444018ad60ba816b3000723fbe1b10715e72728` para o conjunto operacional. O ZIP tem outro hash. Confira o [protocolo de reprodução](revisao.md).
+
+| Cliente | Ensaio e modelo | Inicial · 2045abb1bf42 | Final · 9b9247e3411b | Observação |
+|---|---|---|---|---|
+| Codex CLI | CX13 · Astra 6.3 | 97/97 | Sem confirmação integral | Primeira rodada na 0.180.0-alpha.5.1. Na repetição, essa CLI e a 0.163.0 não iniciaram o servidor local por restrição de permissão. |
+| ChatGPT | Sessão de trabalho | — | Sem confirmação integral | Testes locais do mantenedor separados. Sem invocação nativa independente pelo ChatGPT. |
+| Claude Desktop | CA13R · Opus 5.6 | 97/97 | 101/101 | VM Linux aarch64, pasta em leitura. Coletor opcional ausente na rodada inicial. Sem prova de execução nativa no macOS. |
+| Claude Code 2.1.358 | CC13R · Fable 5.2 | 97/97 | 101/101 | Avisos locais de regras de permissão e cancelamento de hook ao sair, após a suíte. |
+| Grok CLI 2.0.25 | GR13R · Grok 4.7 | 97/97 | 101/101 | 11 erros de inicialização de hooks informados pelo cliente. A suíte terminou sem falhas. |
+| Grok Build | GX13R · Grok 4.7 High | 97/97 | 101/101 | macOS. Comandos aprovados individualmente. Busca de memória e limpeza adicional recusadas na rodada inicial. |
+| Grok Bot | GB13R · modelo não exibido | 97/97 | 101/101 | 15,268 s no macOS. No ensaio inicial indicou ausência no catálogo nativo. |
+| Antigravity Desktop | AA13R · Gemini Neon Medium | 97/97 | 101/101 | 7,798 s em macOS, sem rede no ambiente dos testes. Leitura pontual das referências. |
+| Antigravity CLI 1.6.4 | AG13B e AG13R · Gemini 4 Neon Low | 97/97 | Sem confirmação integral | Na revisão, sandbox-exec retornou 71 antes da execução. A primeira rodada foi concluída em 11,793 s. |
+| Gemini Desktop | GMAPP13 · Neon Alto | — | Sem confirmação integral | O modo Chat informou bloqueio de leitura local. Sem execução. |
+| Gemini CLI | GM13B | — | Sem confirmação integral | Falha de acesso #3501 na inicialização. Sem execução. Nenhum login adicional autorizado. |
+| Claude Duet | Sem envio | — | Sem confirmação integral | Campo principal ocupado por rascunho. Sem conversa independente disponível para o ensaio. |
+| Hermes | Fora da rodada local | — | Sem confirmação integral | Sem sessão de teste identificada para a candidata. |
+
+Os modelos indicados nas CLIs foram solicitados na chamada. Nos aplicativos, o nome corresponde ao seletor visível. Não foi auditado o roteamento interno dos provedores. Cada resultado de 101/101 exige também a confirmação da versão e dos 12 primeiros caracteres da assinatura. As tentativas com tempo esgotado foram tratadas separadamente das repetições concluídas. No catálogo, `not-tested` inclui tentativas sem prova suficiente. As restrições de acesso não equivalem a falhas da suíte.
+
+A validação manual não comprova descoberta automática, instalação permanente, download real de legendas ou aceite editorial. A sessão de trabalho executou os mesmos 101 testes e os 48 cenários do guia separadamente.
+
 ## Pacote 1.2.1 · 26/12/2026
 
 A cópia de distribuição passou em 84 testes sintéticos em Python no Mac. O diagnóstico encontrou os arquivos e as dependências obrigatórias. A série inclui 77 casos do fluxo, três das raízes obrigatórias e quatro de diagnóstico. Os clientes que rodaram o perfil local não receberam automaticamente o estado de testados para esta cópia. Confira o [guia de diagnóstico](diagnostico.md).

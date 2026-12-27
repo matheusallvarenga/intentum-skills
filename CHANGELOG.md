@@ -1,5 +1,12 @@
 # Changelog do repositório
 
+## Newsletter Archiving 1.3.0 · 27/12/2026 · candidata local
+
+- V15 confere a montagem do disco também para subpastas em `/Volumes`. Quatro testes novos simulam os limites dessa verificação.
+- Três perfis, modelos portáteis, validação dos mapas e novos recibos.
+- Guia HTML offline, quatro diagramas, documentação por cliente e testes isolados de CI.
+- [Notas da candidata](docs/releases/newsletter-archiving-v1.3.0.md). Integração remota e publicação pendentes.
+
 ## Newsletter Archiving 1.2.1 · 26/12/2026
 
 - Novo [diagnóstico de acesso](skills/newsletter-archiving/docs/diagnostico.md) para distinguir descoberta, leitura da instalação e execução dos testes.

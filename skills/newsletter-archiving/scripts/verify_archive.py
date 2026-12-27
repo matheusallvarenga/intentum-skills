@@ -1,4 +1,4 @@
-"""Newsletter archiving 1.2. Verificação local sem escrita, sem rede, saída JSON."""
+"""Newsletter archiving 1.3.0. Verificação local sem escrita, sem rede, saída JSON."""
 
 import sys
 
@@ -6,9 +6,10 @@ sys.dont_write_bytecode = True
 import argparse
 import plistlib
 if __package__:
-    from . import newsletter_video as video
+    from . import newsletter_video as video, archive_profiles as profiles
 else:
     import newsletter_video as video
+    import archive_profiles as profiles
 import html
 from bisect import bisect_left
 import hashlib
@@ -116,7 +117,13 @@ def parse_args(argv=None):
         metavar="SHA256",
         help="Recibo conferido visual e editorialmente, após revisão da seleção",
     )
+    p.add_argument("--profile", choices=("infinityos", "universal", "custom"), default="infinityos")
+    p.add_argument("--mapping", help="Mapa JSON relativo à raiz do cofre, somente em custom")
     args = p.parse_args(argv)
+    if (args.profile == "custom") != (args.mapping is not None):
+        p.error("Use --mapping apenas e sempre com --profile custom")
+    if args.mapping is not None and (not relative_ok(args.mapping) or not args.mapping.endswith(".json")):
+        p.error("Use um mapa JSON relativo ao cofre")
     for root in (args.vault, args.archive_root):
         if not Path(root).expanduser().is_absolute() or not Path(root).expanduser().name or ".." in Path(root).parts:
             p.error("Informe raízes absolutas e específicas")
@@ -133,7 +140,7 @@ class StrictLoader(yaml.SafeLoader):
         return super().construct_mapping(node, deep)
 
 
-def split_note(text):
+def split_note(text, native=True):
     if not text.startswith("---\n"):
         return {}, text
     hdr, sep, body = text[4:].partition("\n---\n")
@@ -143,7 +150,7 @@ def split_note(text):
     if not isinstance(pairs, yaml.MappingNode):
         raise yaml.YAMLError("esperado mapeamento")
     for k, val in pairs.value:
-        if k.value == "updated" and val.style is not None:
+        if native and k.value == "updated" and val.style is not None:
             raise ValueError("updated deve ser literal sem aspas")
     data = yaml.load(hdr, Loader=StrictLoader)
     return data, body
@@ -222,6 +229,19 @@ def safe_root(root):
     return ".." not in root.parts and not any(
         p.is_symlink() for p in [root, *root.parents]
     )
+
+
+def mounted_archive(root):
+    """Check the containing macOS volume even for a nested archive root."""
+    parts = root.parts
+    if len(parts) < 2 or parts[1].casefold() != "volumes":
+        return True
+    if len(parts) < 3:
+        return False
+    try:
+        return Path(*parts[:3]).is_mount()
+    except OSError:
+        return False
 
 
 def check_extra(item):
@@ -440,7 +460,7 @@ def pdf_info(path, refs, day, visible, fail):
     return result
 
 
-def check_note(meta, body, note, day, vocab, fail):
+def check_native(meta, vocab, fail):
     if set(meta) != BASE:
         fail("V02", "Cabeçalho ausente ou incompatível com os 12 campos")
     for key in ("related", "links", "aliases", "author", "source"):
@@ -477,6 +497,15 @@ def check_note(meta, body, note, day, vocab, fail):
         "origin/hybrid",
     }:
         fail("V04", "Tipo ou origem incompatível com esta edição")
+
+def check_note(meta, body, note, day, vocab, fail, profile):
+    if profile.native:
+        check_native(meta, vocab, fail)
+        tags = meta.get("tags") if defined_list(meta.get("tags")) else []
+    else:
+        if not profile.valid(meta):
+            fail("V02", "Propriedades incompatíveis com o perfil")
+        tags = ["origin/hybrid"] if meta.get("origin") == "hybrid" else []
     m = NAME.fullmatch(note.name)
     if (
         not day
@@ -579,7 +608,7 @@ def check_links(vault, meta, body, fail):
             fail("V08", f"Wikilink sem destino único ({len(matches)} correspondências)")
 
 
-def check_duplicates(note, refs, day, title, fail):
+def check_duplicates(note, refs, day, title, fail, profile):
     if not note.parent.is_dir():
         return
     for other in note.parent.iterdir():
@@ -589,7 +618,7 @@ def check_duplicates(note, refs, day, title, fail):
             guarded(note.parent, other)
             with other.open(encoding="utf-8-sig") as src:
                 head = src.read(70000)
-            data, content = split_note(head)
+            data, content = profile.normalize(*split_note(head, profile.native))
             h1 = re.search(r"(?m)^# (.+)", content)
             other_title = data.get("title") or (h1[1] if h1 else "")
             same_day = day and (
@@ -636,7 +665,7 @@ def valid_transcript(meta, body, vocab, vid):
             and bool({"origin/third-party", "origin/hybrid"} & set(tags)))
 
 
-def check_videos(args, vault, note, meta, body, vocab, report, observe, fail):
+def check_videos(args, vault, note, meta, body, vocab, report, observe, fail, profile):
     found = video.discover(body + "\n" + "\n".join(
         meta["links"] if defined_list(meta.get("links")) else []))
     choices, texts = {}, {}
@@ -644,7 +673,7 @@ def check_videos(args, vault, note, meta, body, vocab, report, observe, fail):
     records = report["videos"] = []
     extras = list(args.extra or [])
     template = vault / "80_Resources/_templates/transcript.md"
-    if args.transcript:
+    if args.transcript and profile.native:
         try:
             model = observe(vault, template, "modelo_transcricao", True)
             m, b = split_note(re.sub(r"<%[^>]*%>", "2026-01-01", model))
@@ -675,19 +704,26 @@ def check_videos(args, vault, note, meta, body, vocab, report, observe, fail):
             extras.append(vtt)
         entry = {"id": vid, "modo": "transcricao", "nota": rel, "legenda": vtt}
         records.append(entry)
-        target = vault / "persons" / args.author_dir / rel
+        target = vault / profile.folder / args.author_dir / rel
         if (not relative_ok(args.author_dir) or "/" in args.author_dir
                 or len(Path(rel).parts) < 2 or target == note):
             fail("V18", "Transcrição fora da pasta do autor")
             continue
         try:
             raw = observe(vault, target, "transcricao/" + rel, True)
-            mt, bt = split_note(raw)
+            mt, bt = profile.normalize(*split_note(raw, profile.native), transcription=True)
+            if profile.native:
+                compatible = valid_transcript(mt, bt, vocab, vid)
+                hybrid = compatible and "origin/hybrid" in mt["tags"]
+            else:
+                compatible = (profile.valid(mt) and video.video_id(mt["source"][0]) == vid
+                              and bt.lstrip().startswith("# " + mt["title"] + "\n"))
+                hybrid = mt.get("origin") == "hybrid"
             parts = re.split(r"(?m)^## (Source|Key Points|Transcript)[ \t]*$", bt)
-            if (not valid_transcript(mt, bt, vocab, vid)
+            if (not compatible
                     or parts[1::2] != ["Source", "Key Points", "Transcript"]
                     or vid not in video.discover(visible_markdown(parts[2]))
-                    or (parts[4].strip() and "origin/hybrid" not in mt["tags"])):
+                    or (parts[4].strip() and not hybrid)):
                 raise ValueError
             texts[vtt] = parts[-1]
             check_links(vault, mt, visible_markdown(bt), fail)
@@ -729,7 +765,8 @@ def verify(args):
     volume = Path(args.archive_root).expanduser().absolute()
     issues = defaultdict(list)
     report = {
-        "versao": "1.2",
+        "versao": "1.3.0",
+        "perfil": args.profile,
         "nota": note.name,
         "pdf": {},
         "sha256": {},
@@ -755,61 +792,70 @@ def verify(args):
     vocab = set()
     if not safe_root(vault):
         raise ValueError("raiz do cofre inválida")
-    try:
-        t = observe(
-            vault, vault / "80_Resources/_templates/newsletter.md", "modelo", True
-        )
-        m, b = split_note(
-            t.replace(
-                '<% tp.file.creation_date("YYYY-MM-DD") %>', "2026-01-01"
-            ).replace(
-                '<% tp.file.last_modified_date("YYYY-MM-DD HH:mm") %>',
-                "2026-01-01 00:00",
+    mapping = None
+    if args.mapping:
+        path = vault / args.mapping
+        guarded(vault, path)
+        if path.stat().st_size > 32768:
+            raise ValueError("mapa muito grande")
+        mapping = observe(vault, path, "mapa", True)
+    profile = profiles.load(args.profile, mapping)
+    if profile.native:
+        try:
+            t = observe(
+                vault, vault / "80_Resources/_templates/newsletter.md", "modelo", True
             )
-        )
-        if (
-            set(m) != BASE
-            or m.get("type") != ["newsletter"]
-            or m.get("status") != ["draft"]
-            or not defined_list(m.get("tags"))
-            or not {"origin/third-party", "type/newsletter", "status/draft"}
-            <= set(m["tags"])
-            or re.findall(r"(?m)^## (.+)$", b) != SECTIONS
-        ):
-            fail("V02", "Modelo de newsletter mudou, revisar antes de gravar")
-    except (OSError, ValueError, yaml.YAMLError, RecursionError):
-        fail("V02", "Modelo não localizado ou ilegível")
-    try:
-        rules = observe(
-            vault, vault / "80_Resources/tag-system.md", "vocabulario", True
-        )
-        vocab = set(re.findall(r"(?m)^\|\s*#([^\s|]+)\s*\|", rules))
-        if (
-            not {
-                "type/newsletter",
-                "status/draft",
-                "origin/hybrid",
-                "origin/third-party",
-            }
-            <= vocab
-        ):
-            fail("V03", "Vocabulário incompatível")
-    except (OSError, ValueError):
-        fail("V03", "Sistema de tags ausente ou ilegível")
+            m, b = split_note(
+                t.replace(
+                    '<% tp.file.creation_date("YYYY-MM-DD") %>', "2026-01-01"
+                ).replace(
+                    '<% tp.file.last_modified_date("YYYY-MM-DD HH:mm") %>',
+                    "2026-01-01 00:00",
+                )
+            )
+            if (
+                set(m) != BASE
+                or m.get("type") != ["newsletter"]
+                or m.get("status") != ["draft"]
+                or not defined_list(m.get("tags"))
+                or not {"origin/third-party", "type/newsletter", "status/draft"}
+                <= set(m["tags"])
+                or re.findall(r"(?m)^## (.+)$", b) != SECTIONS
+            ):
+                fail("V02", "Modelo de newsletter mudou, revisar antes de gravar")
+        except (OSError, ValueError, yaml.YAMLError, RecursionError):
+            fail("V02", "Modelo não localizado ou ilegível")
+        try:
+            rules = observe(
+                vault, vault / "80_Resources/tag-system.md", "vocabulario", True
+            )
+            vocab = set(re.findall(r"(?m)^\|\s*#([^\s|]+)\s*\|", rules))
+            if (
+                not {
+                    "type/newsletter",
+                    "status/draft",
+                    "origin/hybrid",
+                    "origin/third-party",
+                }
+                <= vocab
+            ):
+                fail("V03", "Vocabulário incompatível")
+        except (OSError, ValueError):
+            fail("V03", "Sistema de tags ausente ou ilegível")
     body = ""
     meta = {}
     day = None
     valid_path = False
     try:
         rel = note.relative_to(vault)
+        inside = rel.relative_to(profile.folder)
         if (
-            len(rel.parts) < 4
-            or rel.parts[0] != "persons"
+            len(inside.parts) < 3
             or not relative_ok(str(rel))
             or note.suffix != ".md"
         ):
             raise ValueError()
-        if rel.parts[1] != args.author_dir:
+        if inside.parts[0] != args.author_dir:
             fail("V15", "Autor no destino difere da pasta de autor no cofre")
         if any(
             (vault / Path(*rel.parts[:i])).is_symlink()
@@ -824,7 +870,7 @@ def verify(args):
         fail("V01", "Nota ausente, vazia, ilegível ou fora da pasta de publicação")
     if body:
         try:
-            meta, body = split_note(body)
+            meta, body = profile.normalize(*split_note(body, profile.native))
         except (ValueError, yaml.YAMLError, RecursionError):
             fail("V02", "YAML inválido, ambíguo ou com chave duplicada")
         try:
@@ -832,15 +878,15 @@ def verify(args):
         except ValueError:
             fail("V05", "Data impossível")
         body = visible_markdown(body)
-        check_note(meta, body, note, day, vocab, fail)
+        check_note(meta, body, note, day, vocab, fail, profile)
         check_links(vault, meta, body, fail)
     refs = sources(meta, body)
     title = meta.get("title", "")
     if valid_path:
-        check_duplicates(note, refs, day, title, fail)
+        check_duplicates(note, refs, day, title, fail, profile)
     if day:
         report["publicacao"] = day.isoformat()
-    extras, texts = check_videos(args, vault, note, meta, body, vocab, report, observe, fail)
+    extras, texts = check_videos(args, vault, note, meta, body, vocab, report, observe, fail, profile)
     pairs = {x["legenda"]: x for x in report["videos"] if "legenda" in x}
     selection = sorted(extras) if extras else ([] if args.no_extras else None)
     report["selecionados"] = selection
@@ -851,7 +897,7 @@ def verify(args):
     elif (
         not safe_root(volume)
         or not volume.is_dir()
-        or (volume.parent == Path("/Volumes") and not volume.is_mount())
+        or not mounted_archive(volume)
     ):
         fail("V15", "Volume indisponível ou não montado")
     else:
@@ -918,7 +964,7 @@ def verify(args):
         except OSError:
             fail("V14", "Arquivo desapareceu durante a conferência")
     basis = [
-        report["versao"],
+        report["versao"], report["perfil"], args.mapping,
         str(vault),
         str(note),
         str(volume),

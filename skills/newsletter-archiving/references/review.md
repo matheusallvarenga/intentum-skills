@@ -2,7 +2,7 @@
 
 ## Invocar em leitura
 
-Executar a partir da pasta da habilidade com Python 3, PyYAML e Poppler já disponíveis. O verificador lê arquivos locais e imprime JSON, sem baixar recursos, gravar relatórios ou alterar notas. Usar sempre `-B`. Os caminhos abaixo são exemplos fictícios. Definir as variáveis somente para a execução.
+Os exemplos usam InfinityOS. Para os demais [perfis](profiles.md), informar também `--profile`, o mapa quando aplicável e o caminho da nota no perfil. Executar a partir da pasta da habilidade com Python 3, PyYAML e Poppler já disponíveis. O verificador lê arquivos locais e imprime JSON, sem baixar recursos, gravar relatórios ou alterar notas. Usar sempre `-B`. Os caminhos abaixo são exemplos fictícios. Definir as variáveis somente para a execução.
 
 ```sh
 cofre="/exemplo/cofre"
@@ -47,7 +47,7 @@ Escolher apenas a variante pertinente. Sem seleção informada, a situação fic
 
 O verificador não acessa a rede, não valida a disponibilidade remota, não faz OCR e não determina autoria intelectual. PDF sem URL ou data extraível, data em outro idioma ou imagem exclusivamente vetorial podem exigir análise manual. Não suprimir alertas nem concluir automaticamente nesses casos. O índice de duplicatas é local à publicação. Investigar outras pastas por fonte quando houver indício de mudança de nome ou de publicação.
 
-Na v1.2 o recibo inclui as escolhas por vídeo, o modelo de transcrição e os hashes do Markdown e VTT quando selecionados. Refazer a revisão de recibos anteriores. O verificador nunca chama o coletor nem acessa a rede.
+Na v1.3.0 o recibo identifica o perfil, o mapa personalizado por caminho e hash quando usado, as escolhas por vídeo, o modelo de transcrição do InfinityOS quando necessário e os hashes do Markdown e VTT quando selecionados. Refazer a revisão de recibos anteriores. O verificador nunca chama o coletor nem acessa a rede.
 
 ## Registrar no chat
 

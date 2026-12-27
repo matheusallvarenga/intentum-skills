@@ -16,10 +16,11 @@ O workflow de CI executa os testes raiz, a suíte dos helpers de Arquivamento de
 
 ## Newsletter Archiving
 
-A suíte da unidade requer Python 3.10+, PyYAML e Poppler. Execute na raiz do catálogo. Os testes usam arquivos sintéticos, diretórios temporários e uma simulação do coletor de legendas. Essa validação complementar é local e independe do workflow de CI do catálogo.
+A suíte da unidade requer Python 3.10+, PyYAML e Poppler. Execute na raiz do catálogo. Os testes usam arquivos sintéticos, diretórios temporários e uma simulação do coletor de legendas. A partir da candidata 1.3.0, o trabalho separado `newsletters` na CI prepara Poppler e PyYAML no executor Linux e testa a unidade e o guia offline. O validador do catálogo continua usando a biblioteca padrão. A primeira execução remota depende do envio autorizado.
 
 ```sh
 python3 -B -m unittest discover -s skills/newsletter-archiving/tests -v
+node skills/newsletter-archiving/tests/test_guide.cjs
 ```
 
 Consulte o [escopo por cliente](../skills/newsletter-archiving/docs/compatibilidade.md) antes de atribuir compatibilidade.

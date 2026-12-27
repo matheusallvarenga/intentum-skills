@@ -12,7 +12,8 @@ FILES = (
     "scripts/verify_archive.py", "scripts/newsletter_video.py",
     "scripts/fetch_captions.py", "scripts/check_installation.py",
     "tests/test_verify_archive.py", "tests/test_video.py", "tests/test_installation.py",
-    "tests/test_portable.py",
+    "tests/test_portable.py", "tests/test_profiles.py", "scripts/archive_profiles.py",
+    "references/custom.example.json", "references/profiles.md", "VERSION",
 )
 PDF = ("pdfinfo", "pdftotext", "pdfimages")
 
@@ -39,6 +40,7 @@ def inspect_installation(root):
     deps.update({tool: bool(shutil.which(tool)) for tool in PDF})
     return {
         "arquivos_indisponiveis": blocked,
+        "assinatura": hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest(),
         "sha256": hashes,
         "dependencias_detectadas": deps,
         "coletor_opcional_detectado": bool(shutil.which("yt-dlp")),

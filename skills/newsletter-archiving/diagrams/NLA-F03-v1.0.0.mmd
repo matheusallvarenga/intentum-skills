@@ -1,0 +1,8 @@
+flowchart TD
+    A["Ler seleção e arquivos"] --> B{"Pendências?"}
+    B -->|Sim| C["Retomar só o autorizado"]
+    C --> A
+    B -->|Não| D["Revisar PDF, texto e extras"]
+    D --> E{"Mesmo recibo e revisão concluída?"}
+    E -->|Sim| F["Registrar conclusão"]
+    E -->|Não| G["Preservar arquivos e rever diferenças"]

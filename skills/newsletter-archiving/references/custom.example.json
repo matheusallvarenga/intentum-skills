@@ -1,0 +1,14 @@
+{
+  "folder": "Leituras/Boletins",
+  "fields": {
+    "title": "titulo",
+    "author": "autoria",
+    "source": "fonte",
+    "origin": "origem",
+    "related": "relacoes",
+    "links": "enderecos",
+    "tags": "etiquetas"
+  },
+  "sections": ["Ideias", "Reflexão", "Conteúdo"],
+  "transcript": ["Fonte", "Pontos principais", "Transcrição"]
+}
