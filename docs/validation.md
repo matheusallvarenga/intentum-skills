@@ -14,6 +14,16 @@ python3 scripts/validate.py
 
 O workflow de CI executa os testes raiz, a suíte dos helpers de Arquivamento de aulas e a validação do catálogo. A suíte da unidade usa fixtures/subprocessos locais, não modelos nem mídia pessoal; seus resultados e limites pertencem à versão testada. A licença `PENDING` é aceita no desenvolvimento. Os 27 testes usam diretórios temporários e dados sintéticos, incluindo casos válidos, tipos incorretos, arquivos ausentes, versões divergentes, links inválidos ou com capitalização incorreta, caminhos externos, links simbólicos, privacidade e licença pendente. As asserções de rejeição conferem a mensagem pertinente, não apenas a presença de algum erro. A remoção automática se limita aos diretórios temporários criados pelo próprio teste.
 
+## Newsletter Archiving
+
+A suíte da unidade requer Python 3.10+, PyYAML e Poppler. Execute na raiz do catálogo. Os testes usam arquivos sintéticos, diretórios temporários e uma simulação do coletor de legendas. Essa validação complementar é local e independe do workflow de CI do catálogo.
+
+```sh
+python3 -B -m unittest discover -s skills/newsletter-archiving/tests -v
+```
+
+Consulte o [escopo por cliente](../skills/newsletter-archiving/docs/compatibilidade.md) antes de atribuir compatibilidade.
+
 ## Verificação adicional para publicação
 
 ```sh

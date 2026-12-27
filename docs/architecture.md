@@ -4,6 +4,8 @@ O [papel no ecossistema](ecosystem.md) orienta a separação de responsabilidade
 
 ## Unidades
 
+[Newsletter Archiving](../skills/newsletter-archiving/README.md) separa a captura guiada, a coleta opcional de legendas e a verificação local de leitura. A edição distribuível recebe as raízes na chamada e preserva o perfil pessoal fora do catálogo.
+
 Uma skill contém `SKILL.md`, `VERSION`, README e recursos que sustentem seu uso. O manifesto global contém slug, tipo, caminho, versão, descrição, licença e compatibilidade. Um plugin acrescenta integrações específicas e não deve ocultar permissões. Adaptadores explicam diferenças entre hosts; não duplique o procedimento principal em sete cópias divergentes.
 
 ## ITM-A01 v1.0.1 — Estrutura do catálogo

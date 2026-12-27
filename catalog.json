@@ -115,6 +115,68 @@
           "evidence": "Guia de adaptação e limites documentados; sem descoberta, invocação ou comportamento observado neste host para 1.0.1. Não presume acesso ao computador ou equivalência com CLI."
         }
       }
+    },
+    {
+      "slug": "newsletter-archiving",
+      "kind": "skill",
+      "path": "skills/newsletter-archiving",
+      "version": "1.2.0",
+      "description": "Arquivamento guiado de newsletters com PDF, nota no Obsidian, materiais e transcrições opcionais.",
+      "license": "Apache-2.0",
+      "compatibility": {
+        "codex": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "chatgpt": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "claude": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "claude-code": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "grok": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "grok-build": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "grok-bot": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "antigravity": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "antigravity-cli": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "gemini": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "gemini-cli": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "claude-duet": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        },
+        "hermes": {
+          "status": "not-tested",
+          "evidence": "Sem ensaio deste pacote no cliente. Ver a distinção entre pacote e instalação de origem em skills/newsletter-archiving/docs/compatibilidade.md."
+        }
+      }
     }
   ]
 }

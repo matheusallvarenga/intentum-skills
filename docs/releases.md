@@ -11,6 +11,10 @@
 
 Sugestão de tag por unidade: `limpeza-armazenamento-mac-v1.1.5`. É convenção proposta, não tag criada. Apache-2.0 foi aprovada; push e release ainda exigem autorização separada.
 
+## Newsletter Archiving
+
+Consulte as [notas de preparação da versão 1.2.0](releases/newsletter-archiving-v1.2.0.md). A inclusão no catálogo e a criação de uma release são etapas independentes.
+
 ## Release desta unidade
 
 Tag `video-downloader-v2.2.0`: release publicada do Video Downloader 2.2.0. Notas em [video-downloader-v2.2.0](releases/video-downloader-v2.2.0.md).

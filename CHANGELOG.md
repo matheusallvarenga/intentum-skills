@@ -1,5 +1,11 @@
 # Changelog do repositório
 
+## Newsletter Archiving 1.2.0 · 26/12/2026
+
+- Nova unidade para arquivar newsletters no Obsidian, preservar o PDF e conferir os materiais autorizados.
+- Coleta opcional de legendas WebVTT e transcrições com vínculos recíprocos.
+- Verificador local de leitura. O pacote exige raízes explícitas e inclui [testes e limitações por cliente](skills/newsletter-archiving/docs/compatibilidade.md).
+
 ## Arquivamento de aulas 1.0.1 — 2026-10-29 — preparação local
 
 - Claude Code Companion autenticado: sete casos textuais e fonte explícita conferidos com claude-opus-5-5; novas ressalvas documentadas, pendentes antes da publicação. Sem ASR/E2E ou invocação nativa comprovados.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Newsletter archiving"
+  short_description: "Arquive newsletters, PDFs e transcrições no InfinityOS"
+  default_prompt: "Use $newsletter-archiving para preparar a edição, identificar vídeos e sugerir materiais e transcrições para minha revisão."
