@@ -1,5 +1,10 @@
 # Changelog do repositório
 
+## Newsletter Archiving 1.2.1 · 26/12/2026
+
+- Novo [diagnóstico de acesso](skills/newsletter-archiving/docs/diagnostico.md) para distinguir descoberta, leitura da instalação e execução dos testes.
+- Quatro novos cenários sintéticos. O formato de recibo permanece em 1.2.
+
 ## Newsletter Archiving 1.2.0 · 26/12/2026
 
 - Nova unidade para arquivar newsletters no Obsidian, preservar o PDF e conferir os materiais autorizados.

@@ -1,8 +1,12 @@
 # Compatibilidade e evidências
 
+## Pacote 1.2.1 · 26/12/2026
+
+A cópia de distribuição passou em 84 testes sintéticos em Python no Mac. O diagnóstico encontrou os arquivos e as dependências obrigatórias. A série inclui 77 casos do fluxo, três das raízes obrigatórias e quatro de diagnóstico. Os clientes que rodaram o perfil local não receberam automaticamente o estado de testados para esta cópia. Confira o [guia de diagnóstico](diagnostico.md).
+
 ## Pacote de distribuição
 
-Em 26/12/2026, o pacote passou nos 80 testes locais em Python, incluindo três específicos de distribuição. O verificador requer duas raízes explícitas. Os testes usam dados fictícios. A validação do catálogo e a execução em Python são verificações separadas da ativação em cada cliente. Para usar a unidade fora do catálogo, execute o comando do [README](../README.md).
+Em 26/12/2026, o pacote 1.2.0 passou nos 80 testes locais em Python, incluindo três específicos de distribuição. O verificador requer duas raízes explícitas. Os testes usam dados fictícios. A validação do catálogo e a execução em Python são verificações separadas da ativação em cada cliente. Para usar a unidade fora do catálogo, execute o comando do [README](../README.md).
 
 ## Instalação local 1.2 · 26/12/2026
 

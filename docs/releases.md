@@ -13,7 +13,7 @@ Sugestão de tag por unidade: `limpeza-armazenamento-mac-v1.1.5`. É convenção
 
 ## Newsletter Archiving
 
-Consulte as [notas de preparação da versão 1.2.0](releases/newsletter-archiving-v1.2.0.md). A inclusão no catálogo e a criação de uma release são etapas independentes.
+A versão 1.2.1 adiciona o [diagnóstico por cliente](../skills/newsletter-archiving/docs/diagnostico.md) à unidade. Consulte as [notas de preparação da versão 1.2.0](releases/newsletter-archiving-v1.2.0.md). A inclusão no catálogo e a criação de uma release são etapas independentes.
 
 ## Release desta unidade
 

@@ -66,6 +66,8 @@ V11 ignora exemplos de código e comentários. Inspecionar manualmente imagens v
 
 ## Ensaio isolado
 
+Antes de rodar a suíte, usar `python3 -B scripts/check_installation.py` a partir da raiz da unidade. A ausência de yt-dlp só afeta a coleta. Uma leitura bloqueada em `tests` exige resolver o acesso no cliente para poder contar a execução.
+
 No cliente em teste, anotar a descoberta antes de fornecer o caminho. Usar um diretório temporário privado como pasta de trabalho, sem trocar a configuração global. Substituir o caminho abaixo pelo da habilidade. Executar os dois comandos somente para a suíte sintética.
 
 ```sh

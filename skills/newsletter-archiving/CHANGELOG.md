@@ -1,5 +1,11 @@
 # Histórico da Newsletter Archiving
 
+## 1.2.1 · 26/12/2026
+
+- Diagnóstico local de leitura antes da suíte, com hashes por arquivo, dependências e indicação de bloqueios.
+- Guia para identificar a origem da instalação em cada cliente e repetir o teste com escopo limitado.
+- Quatro testes adicionais. O formato dos recibos continua em `1.2`. Nenhuma alteração no mecanismo de arquivamento.
+
 ## 1.2.0 · 26/12/2026
 
 - Identificação de vídeos repetidos pelo ID do YouTube e decisão explícita por vídeo.

@@ -21,6 +21,8 @@ A data do vídeo pode diferir da data da edição. O corpo editorial permanece i
 
 ## Preparação e testes
 
+Comece pelo [diagnóstico de acesso por cliente](docs/diagnostico.md). Registre a origem e compare os hashes apenas entre cópias do mesmo perfil e versão.
+
 Use Python 3.10 ou posterior com PyYAML e Poppler (`pdfinfo`, `pdftotext` e `pdfimages`). Para a coleta opcional, use uma instalação de `yt-dlp` com suporte a WebVTT. Confira o modelo e as tags do perfil InfinityOS antes de escrever em outro cofre. Nenhum comando abaixo instala dependências.
 
 Na raiz desta unidade, execute a suíte sintética e consulte a ajuda.
