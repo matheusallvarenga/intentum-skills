@@ -125,8 +125,8 @@
       "license": "Apache-2.0",
       "compatibility": {
         "codex": {
-          "status": "not-tested",
-          "evidence": "2026-12-27 · 1.3.0 · Codex CLI · CX13 · Astra 6.3. Primeira rodada na 0.180.0-alpha.5.1. Na repetição, essa CLI e a 0.163.0 não iniciaram o servidor local por restrição de permissão."
+          "status": "manual-verified",
+          "evidence": "2026-12-27 · 1.3.0 · Codex CLI · CX13P · Astra 6.3. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. 0.180.0-alpha.5.1, 5,664 s após reconexão. Tentativas anteriores de iniciar o servidor local esbarraram em permissões."
         },
         "chatgpt": {
           "status": "not-tested",
@@ -157,8 +157,8 @@
           "evidence": "2026-12-27 · 1.3.0 · Antigravity Desktop · AA13R · Gemini Neon Medium. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. 7,798 s em macOS, sem rede no ambiente dos testes. Leitura pontual das referências."
         },
         "antigravity-cli": {
-          "status": "not-tested",
-          "evidence": "2026-12-27 · 1.3.0 · Antigravity CLI 1.6.4 · AG13B e AG13R · Gemini 4 Neon Low. Na revisão, sandbox-exec retornou 71 antes da execução. A primeira rodada foi concluída em 11,793 s."
+          "status": "manual-verified",
+          "evidence": "2026-12-27 · 1.3.0 · Antigravity CLI 1.6.4 · AG13P · Gemini 4 Neon Low. Caminho explícito, assinatura 9b9247e3411b e 101/101 sintéticos. Sem prova de ativação automática ou fluxo real. 14,394 s após reconexão. Antes, sandbox-exec retornou 71 sem iniciar a suíte."
         },
         "gemini": {
           "status": "not-tested",

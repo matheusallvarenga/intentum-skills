@@ -1,7 +1,8 @@
 # Changelog do repositório
 
-## Newsletter Archiving 1.3.0 · 27/12/2026 · candidata local
+## Newsletter Archiving 1.3.0 · 27/12/2026 · candidata em revisão
 
+- Oito clientes concluíram os 101 testes sintéticos por caminho explícito com a mesma assinatura operacional. A revisão visual cobriu quatro larguras do guia e os quatro diagramas.
 - V15 confere a montagem do disco também para subpastas em `/Volumes`. Quatro testes novos simulam os limites dessa verificação.
 - Três perfis, modelos portáteis, validação dos mapas e novos recibos.
 - Guia HTML offline, quatro diagramas, documentação por cliente e testes isolados de CI.

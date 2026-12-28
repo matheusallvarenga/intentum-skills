@@ -4,9 +4,9 @@
 
 Arquive newsletters no Obsidian, preserve o PDF e escolha quais imagens, documentos e transcrições acompanharão a edição. O agente apresenta uma prévia e aguarda sua autorização. O verificador local lê os arquivos e aponta o que falta.
 
-**Versão 1.3.0 · candidata local** · Matheus Allvarenga / INTENTUM™ · Apache-2.0
+**Versão 1.3.0 · candidata em revisão** · Matheus Allvarenga / INTENTUM™ · Apache-2.0
 
-[Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Reportar problema](https://github.com/matheusallvarenga/intentum-skills/issues) · [Guia interativo offline](docs/guia.html)
+[Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Reportar problema](https://github.com/matheusallvarenga/intentum-skills/issues) · [Guia interativo offline](docs/guia.html) · [Testes em oito clientes e limites](docs/compatibilidade.md)
 
 ## Comece aqui
 
@@ -28,7 +28,7 @@ Arquive newsletters no Obsidian, preserve o PDF e escolha quais imagens, documen
 
 | Escolha | Arquivo |
 |---|---|
-| Edição sem extras | Nota Markdown e PDF de mesmo nome na pasta do autor no volume |
+| Edição sem extras | Nota no cofre e PDF com a mesma base de nome na pasta do autor no volume |
 | Recursos aprovados | PDF e materiais na pasta da edição no volume |
 | Vídeo como referência | Link na nota |
 | Transcrição aprovada | Nota vinculada com horários clicáveis e legenda original em WebVTT |
