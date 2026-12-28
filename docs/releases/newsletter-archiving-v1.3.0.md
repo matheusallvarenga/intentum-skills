@@ -1,6 +1,6 @@
 # Newsletter Archiving 1.3.0
 
-**Candidata em revisão · 27/12/2026** · Matheus Allvarenga / INTENTUM™ · Apache-2.0
+**Versão 1.3.0 · 28/12/2026** · Matheus Allvarenga / INTENTUM™ · Apache-2.0
 
 ## Alterações
 
@@ -18,8 +18,8 @@ Consulte a [revisão da candidata](../reviews/newsletter-archiving-1.3.0-prep-20
 
 Confira o [README](../../skills/newsletter-archiving/README.md), o [protocolo de revisão](../../skills/newsletter-archiving/docs/revisao.md) e os [testes do catálogo](../validation.md). Verifique o conteúdo da cópia limpa, as licenças, os links relativos e a ausência de dados privados. Para retornar à versão anterior, siga o [guia de manutenção](../../skills/newsletter-archiving/docs/manutencao.md).
 
-A candidata inclui apenas código e documentação do projeto e exemplos fictícios. Não distribui bibliotecas externas, mídias, credenciais, conteúdos de newsletters reais ou modelos pessoais. A suíte simula o coletor. A cobertura de uma legenda e a fidelidade do PDF exigem revisão humana. Os resultados de uma CLI não se estendem automaticamente ao aplicativo gráfico.
+O pacote inclui apenas código e documentação do projeto e exemplos fictícios. Não distribui bibliotecas externas, mídias, credenciais, conteúdos de newsletters reais ou modelos pessoais. A suíte simula o coletor. A cobertura de uma legenda e a fidelidade do PDF exigem revisão humana. Os resultados de uma CLI não se estendem automaticamente ao aplicativo gráfico.
 
-## Entrega futura
+## Download e instalação
 
-A candidata segue para revisão em branch separada. Após integração autorizada e CI aprovada, a versão poderá receber a tag `newsletter-archiving-v1.3.0` e um ZIP com SHA-256 fora do Git. Verificar o download após publicação. Nenhuma dessas ações é executada pelo pacote.
+Baixe o [pacote da versão e o SHA-256](https://github.com/matheusallvarenga/intentum-skills/releases/tag/newsletter-archiving-v1.3.0). Confira a integridade antes de extrair e siga o [guia de instalação](../../skills/newsletter-archiving/docs/instalacao.md).

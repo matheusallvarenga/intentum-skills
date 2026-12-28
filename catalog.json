@@ -164,10 +164,6 @@
           "status": "not-tested",
           "evidence": "2026-12-27 · 1.3.0 · Gemini Desktop · GMAPP13 · Neon Alto. O modo Chat informou bloqueio de leitura local. Sem execução."
         },
-        "gemini-cli": {
-          "status": "not-tested",
-          "evidence": "2026-12-27 · 1.3.0 · Gemini CLI · GM13B. Falha de acesso #3501 na inicialização. Sem execução. Nenhum login adicional autorizado."
-        },
         "claude-duet": {
           "status": "not-tested",
           "evidence": "2026-12-27 · 1.3.0 · Claude Duet · Sem envio. Campo principal ocupado por rascunho. Sem conversa independente disponível para o ensaio."

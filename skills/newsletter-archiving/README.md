@@ -4,7 +4,7 @@
 
 Arquive newsletters no Obsidian, preserve o PDF e escolha quais imagens, documentos e transcrições acompanharão a edição. O agente apresenta uma prévia e aguarda sua autorização. O verificador local lê os arquivos e aponta o que falta.
 
-**Versão 1.3.0 · candidata em revisão** · Matheus Allvarenga / INTENTUM™ · Apache-2.0
+**[Versão 1.3.0](https://github.com/matheusallvarenga/intentum-skills/releases/tag/newsletter-archiving-v1.3.0)** · Matheus Allvarenga / INTENTUM™ · Apache-2.0
 
 [Repositório oficial](https://github.com/matheusallvarenga/intentum-skills) · [Reportar problema](https://github.com/matheusallvarenga/intentum-skills/issues) · [Guia interativo offline](docs/guia.html) · [Testes em oito clientes e limites](docs/compatibilidade.md)
 

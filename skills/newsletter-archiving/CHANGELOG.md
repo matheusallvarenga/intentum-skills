@@ -1,6 +1,6 @@
 # Histórico da Newsletter Archiving
 
-## 1.3.0 · 27/12/2026 · candidata em revisão
+## 1.3.0 · 28/12/2026
 
 - Oito clientes concluíram os 101 testes sintéticos por caminho explícito com a mesma assinatura operacional. A revisão visual cobriu quatro larguras do guia e os quatro diagramas.
 - V15 confere a montagem do disco também para subpastas em `/Volumes`. Quatro testes novos simulam os limites dessa verificação.

@@ -1,6 +1,6 @@
 # Compatibilidade e evidências
 
-## Candidata do catálogo 1.3.0 · 27/12/2026
+## Testes da versão 1.3.0 · 27/12/2026
 
 Foi solicitado a cada cliente acionado que lesse a unidade pelo caminho explícito a partir do Mac, informasse versão e prefixo da assinatura e rodasse a suíte sintética. O diagnóstico retornou `9b9247e3411b23c73eb79be97444018ad60ba816b3000723fbe1b10715e72728` para o conjunto operacional. O ZIP tem outro hash. Confira o [protocolo de reprodução](revisao.md).
 
@@ -16,11 +16,12 @@ Foi solicitado a cada cliente acionado que lesse a unidade pelo caminho explíci
 | Antigravity Desktop | AA13R · Gemini Neon Medium | 97/97 | 101/101 | 7,798 s em macOS, sem rede no ambiente dos testes. Leitura pontual das referências. |
 | Antigravity CLI 1.6.4 | AG13P · Gemini 4 Neon Low | 97/97 | 101/101 | 14,394 s após reconexão. Antes, sandbox-exec retornou 71 sem iniciar a suíte. |
 | Gemini Desktop | GMAPP13 · Neon Alto | — | Sem confirmação integral | O modo Chat informou bloqueio de leitura local. Sem execução. |
-| Gemini CLI | GM13B | — | Sem confirmação integral | Falha de acesso #3501 na inicialização. Sem execução. Nenhum login adicional autorizado. |
 | Claude Duet | Sem envio | — | Sem confirmação integral | Campo principal ocupado por rascunho. Sem conversa independente disponível para o ensaio. |
 | Hermes | Fora da rodada local | — | Sem confirmação integral | Sem sessão de teste identificada para a candidata. |
 
-Oito clientes concluíram a revisão corrigida. Os ensaios CX13P e AG13P encerraram a rodada em 27/12/2026 sem falhas, erros ou testes ignorados. Os outros cinco clientes permanecem sem confirmação independente.
+Oito clientes concluíram a revisão corrigida. Os ensaios CX13P e AG13P encerraram a rodada em 27/12/2026 sem falhas, erros ou testes ignorados. ChatGPT, Gemini Desktop, Claude Duet e Hermes permanecem sem confirmação independente.
+
+Desde 28/12/2026, a matriz considera o Antigravity CLI para essa validação. O Gemini CLI fica fora do escopo. A tentativa histórica GM13B terminou na inicialização com erro de acesso #3501 e não executou a suíte.
 
 Os modelos indicados nas CLIs foram solicitados na chamada. Nos aplicativos, o nome corresponde ao seletor visível. Não foi auditado o roteamento interno dos provedores. Cada resultado de 101/101 exige também a confirmação da versão e dos 12 primeiros caracteres da assinatura. As tentativas com tempo esgotado foram tratadas separadamente das repetições concluídas. No catálogo, `not-tested` inclui tentativas sem prova suficiente. As restrições de acesso não equivalem a falhas da suíte.
 
