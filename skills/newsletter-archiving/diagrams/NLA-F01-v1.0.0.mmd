@@ -1,0 +1,8 @@
+flowchart TD
+    A["Confirmar edição e autoria"] --> B["Selecionar perfil e destinos"]
+    B --> C{"Há outra cópia?"}
+    C -->|Sim| D["Comparar sem substituir"]
+    C -->|Não| E["Preparar nota e PDF"]
+    D --> F["Apresentar diferenças"]
+    E --> G["Apresentar prévia"]
+    F --> G

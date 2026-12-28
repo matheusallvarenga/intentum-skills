@@ -1,0 +1,9 @@
+flowchart TD
+    A["Listar recursos por edição"] --> B["Agrupar vídeos por ID"]
+    B --> C{"Seleção aprovada?"}
+    C -->|Não| D["Manter prévia"]
+    C -->|Sim| E{"Transcrição escolhida?"}
+    E -->|Não| F["Manter referência"]
+    E -->|Sim| G{"Faixa original acessível?"}
+    G -->|Sim| H["Preservar VTT e vincular notas"]
+    G -->|Não| I["Registrar pendência"]

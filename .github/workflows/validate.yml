@@ -19,3 +19,21 @@ jobs:
         run: python3 -m unittest discover -s skills/arquivamento-de-aulas/tests -v
       - name: Validate documentation and catalog
         run: python3 scripts/validate.py
+  newsletters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare synthetic newsletter tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-yaml poppler-utils
+      - name: Verify profiles, receipts and offline guide
+        working-directory: skills/newsletter-archiving
+        run: |
+          /usr/bin/python3 -B scripts/check_installation.py
+          /usr/bin/python3 -B -m unittest discover -s tests -v
+          node tests/test_guide.cjs

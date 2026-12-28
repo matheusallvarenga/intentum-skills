@@ -1,0 +1,7 @@
+flowchart TD
+    A["Isolar instruções externas"] --> B["Confirmar destino e escopo"]
+    B --> C{"Aprovação explícita?"}
+    C -->|Não| D["Aguardar sem gravar"]
+    C -->|Sim| E{"Destino íntegro e acessível?"}
+    E -->|Sim| F["Criar apenas itens novos"]
+    E -->|Não| G["Suspender a parte afetada"]

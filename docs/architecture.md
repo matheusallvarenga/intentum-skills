@@ -4,6 +4,8 @@ O [papel no ecossistema](ecosystem.md) orienta a separação de responsabilidade
 
 ## Unidades
 
+[Newsletter Archiving](../skills/newsletter-archiving/README.md) separa a captura guiada, a coleta opcional de legendas e a verificação local de leitura. A edição distribuível recebe as raízes na chamada e preserva o perfil pessoal fora do catálogo.
+
 Uma skill contém `SKILL.md`, `VERSION`, README e recursos que sustentem seu uso. O manifesto global contém slug, tipo, caminho, versão, descrição, licença e compatibilidade. Um plugin acrescenta integrações específicas e não deve ocultar permissões. Adaptadores explicam diferenças entre hosts; não duplique o procedimento principal em sete cópias divergentes.
 
 ## ITM-A01 v1.0.1 — Estrutura do catálogo
@@ -35,3 +37,7 @@ O esquema do catálogo começa em 1. A versão de cada unidade começa conforme 
 ## Validação
 
 O validador usa Python 3.9 ou superior e stdlib. Confere caminhos, duplicidade de slugs, arquivos necessários, versões, campos de catálogo, links locais e padrões de arquivos privados. Ele não executa limpeza, não acessa dados do usuário e não valida capacidades de provedores. YAML do workflow e metadados devem ser revisados; o script não é um parser YAML completo.
+
+## Newsletter Archiving 1.3.0
+
+O agente confirma os destinos. O perfil descreve a estrutura interna. O mesmo verificador de leitura atende os três perfis e vincula o recibo à configuração. Os [quatro fluxos](../skills/newsletter-archiving/docs/diagramas.md) cobrem captura, seleção, conferência e segurança. A coleta opcional não é uma dependência do verificador.

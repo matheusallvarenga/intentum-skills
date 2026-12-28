@@ -16,6 +16,8 @@ As evidências históricas da tabela abaixo são da unidade de limpeza do Mac. E
 
 Esta matriz registra evidências do pacote, não descreve exaustivamente as capacidades atuais de cada produto. Há guias documentais para [Claude Code](claude-code.md) e [Grok Build](grok.md); não há conectores executáveis implementados aqui.
 
+Para Newsletter Archiving, consulte os [testes por cliente](../skills/newsletter-archiving/docs/compatibilidade.md). Abertura por caminho, descoberta pelo catálogo e execução da suíte são verificações distintas.
+
 ## Contrato de adaptação
 
 Documente: host/versão, localização de instalação, como carrega instruções, ferramentas equivalentes, limitações, forma de autorização, acesso a arquivos e teste realizado. Preserve a separação entre esclarecimento e autorização. Se faltar uma ferramenta, degrade para orientação transparente; nunca declare ação executada sem evidência.

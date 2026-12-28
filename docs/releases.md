@@ -11,6 +11,12 @@
 
 Sugestão de tag por unidade: `limpeza-armazenamento-mac-v1.1.5`. É convenção proposta, não tag criada. Apache-2.0 foi aprovada; push e release ainda exigem autorização separada.
 
+## Newsletter Archiving
+
+[Newsletter Archiving 1.3.0](releases/newsletter-archiving-v1.3.0.md) · 28/12/2026 · [ZIP e SHA-256](https://github.com/matheusallvarenga/intentum-skills/releases/tag/newsletter-archiving-v1.3.0).
+
+A versão 1.2.1 adiciona o [diagnóstico por cliente](../skills/newsletter-archiving/docs/diagnostico.md) à unidade. Consulte as [notas de preparação da versão 1.2.0](releases/newsletter-archiving-v1.2.0.md). A inclusão no catálogo e a criação de uma release são etapas independentes.
+
 ## Release desta unidade
 
 Tag `video-downloader-v2.2.0`: release publicada do Video Downloader 2.2.0. Notas em [video-downloader-v2.2.0](releases/video-downloader-v2.2.0.md).
